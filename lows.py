@@ -264,12 +264,19 @@ def report(px: dict, vol: dict) -> tuple[dict, dict]:
     today = ON.index[-1]
 
     # ---- setups: panic and recovery together -------------------------
+    # Each setup is also tagged with the long-term trend: was the S&P's
+    # 200-day average still rising (a correction inside an uptrend) or
+    # falling (an established bear market)? One common rule, picked before
+    # looking -- the failed setups cluster in the second group.
+    s200 = spx.reindex(ON.index).rolling(200).mean()
+    up = (s200 > s200.shift(21)).fillna(False)
     trig = setup & ~setup.shift(1, fill_value=False)
     setups = []
     for p in _dedupe(trig, EPISODE):
         d = ON.index[p]
         setups.append(_row(d, F, {"panic": round(float(p_share.iloc[p]) * 100),
-                                  "recovery": round(float(r_share.iloc[p]) * 100)}))
+                                  "recovery": round(float(r_share.iloc[p]) * 100),
+                                  "uptrend": bool(up.iloc[p])}))
 
     # ---- each condition on its own -----------------------------------
     lib = []
@@ -335,6 +342,9 @@ def report(px: dict, vol: dict) -> tuple[dict, dict]:
         "recovery_share": _r(r_share.iloc[-1] * 100, 0),
         "setup_now": bool(setup.iloc[-1]),
         "setups": setups, "setup_stats": _stats(setups),
+        "uptrend_now": bool(up.iloc[-1]),
+        "setup_stats_up": _stats([r for r in setups if r.get("uptrend")]),
+        "setup_stats_down": _stats([r for r in setups if not r.get("uptrend")]),
         "precedents": precedents, "precedent_stats": _stats(precedents),
         "precedent_note": prec_note,
         "library": lib, "baseline": _baseline(F),
