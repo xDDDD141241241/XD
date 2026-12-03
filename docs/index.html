@@ -160,10 +160,76 @@
   .tbl tr.base td{color:var(--muted);border-top:1px solid var(--rule)}
   .tbl tr.hot td:first-child{border-left:3px solid var(--danger);padding-left:6px}
   .tbl tr.total td{border-top:1px solid var(--rule);color:var(--muted)}
+  .tbl td:first-child{white-space:nowrap}
   .tbl td .sub{display:block;font-size:10px;color:var(--muted)}
   .tbl td.lbl{font-family:var(--body);font-size:12.5px}
   .hist h3{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
            color:var(--muted);margin:14px 0 2px;font-weight:600}
+
+
+  /* ---- zoomable charts ---- */
+  .zc-host{margin-top:6px;min-width:0}
+  .zc-bar{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:4px 0 5px}
+  .zc-bar button{font-family:var(--mono);font-size:10.5px;border:1px solid var(--rule);background:#fff;
+                 padding:2px 8px;cursor:pointer;color:var(--ink);line-height:1.5}
+  .zc-bar button:hover{border-color:var(--ink)}
+  .zc-bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .zc-hint{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:auto}
+  .zc-plot{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+  .zc-plot.drag{cursor:grabbing}
+  .zc-plot svg{display:block}
+  .zc-plot .halo{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .zc-tip{position:absolute;top:8px;pointer-events:none;background:#fff;border:1px solid var(--ink);
+          padding:6px 9px;font-family:var(--mono);font-size:11px;line-height:1.5;white-space:nowrap;
+          box-shadow:0 3px 10px rgba(14,20,27,.14);z-index:5}
+  .zc-tip .tt{font-weight:600;margin-bottom:2px}
+  .zc-tip .k{color:var(--muted)}
+  .zc-tip b{font-weight:600}
+  .zc-tip .tp{color:var(--calm);font-weight:600;margin-top:2px}
+  @media (max-width:620px){ .zc-hint{display:none} }
+
+  /* ---- breadth thrusts ---- */
+  .conf{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--panel);
+        border:1px solid var(--rule);padding:14px 16px;margin:4px 0 12px;font-size:13.5px}
+  .cnum{font-family:var(--display);font-weight:700;font-size:52px;line-height:.9;text-align:center;
+        font-variant-numeric:tabular-nums}
+  .cnum small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--muted);
+              letter-spacing:.08em;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .chip{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border:1px solid var(--rule);
+        color:var(--muted);background:#fff}
+  .chip.lit{background:var(--calm);border-color:var(--calm);color:#fff}
+  .chip.armed{border-color:var(--caution);color:var(--caution)}
+  .tdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--track);
+        margin-right:7px;vertical-align:0}
+  .tdot.fired{background:var(--calm)}
+  .tdot.armed{background:#fff;border:2px solid var(--caution);width:9px;height:9px}
+  h3.sh{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--ink);margin:22px 0 6px;font-weight:600}
+  details.thr{border-bottom:1px solid var(--rule);background:transparent}
+  details.thr:first-of-type{border-top:1px solid var(--rule)}
+  details.thr summary{cursor:pointer;padding:10px 2px;display:flex;flex-wrap:wrap;align-items:baseline;
+                      gap:4px 10px;list-style:none}
+  details.thr summary::-webkit-details-marker{display:none}
+  details.thr summary::after{content:'▸';margin-left:auto;color:var(--muted);font-size:12px;order:2}
+  details.thr[open] summary::after{content:'▾'}
+  details.thr .tn{font-weight:600;font-size:14px}
+  details.thr .tby{font-size:12px;color:var(--muted)}
+  details.thr .tnow{font-family:var(--mono);font-size:11px;color:var(--muted);flex-basis:100%;padding-left:16px;order:3}
+  details.thr .tbody{padding:2px 0 16px}
+  details.thr h3{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+                 color:var(--muted);margin:14px 0 2px;font-weight:600}
+
+  /* ---- finding lows ---- */
+  .lbox{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--panel);border:1px solid var(--rule);
+        padding:14px 16px;margin:4px 0 12px;font-size:13px}
+  .lcol .lh{font-family:var(--display);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .lcol .lh span{font-family:var(--mono);letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);margin-left:6px}
+  .lcol.p .lh{color:var(--danger)} .lcol.r .lh{color:var(--calm)}
+  .lcol ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;line-height:1.5}
+  .lv{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:10px;font-size:13.5px}
+  .v-worse{color:var(--danger)}
+  @media (max-width:620px){ .lbox{grid-template-columns:1fr} }
 
   @media (max-width:620px){
     .guide div{grid-template-columns:1fr;gap:0}
@@ -310,52 +376,6 @@ function loadGauges(file){
   return GAUGES;
 }
 
-function gaugeChart(G, g, id){
-  const n = G.dates.length, W = 880, PL = 34, PR = 10, PT = 8, H1 = 120, GAP = 14, H2 = 90;
-  const H = PT + H1 + GAP + H2 + 22, iw = W - PL - PR, T2 = PT + H1 + GAP;
-  const X = k => PL + k/(n-1)*iw;
-  const Y1 = v => PT + (100-v)/100*H1;
-  const sp = G.spy.map(v => v>0 ? Math.log(v) : null).filter(v=>v!=null);
-  const lo = Math.min(...sp), hi = Math.max(...sp);
-  const Y2 = v => T2 + (hi-Math.log(v))/(hi-lo||1)*H2;
-  const B = [[0,20],[20,40],[40,60],[60,80],[80,100]][g.today_bucket];
-
-  let p1 = '', pen = false;
-  g.reading.forEach((v,k) => { if(v==null){pen=false;return;}
-    p1 += (pen?'L':'M') + X(k).toFixed(1) + ' ' + Y1(v).toFixed(1) + ' '; pen = true; });
-  const p2 = G.spy.map((v,k) => (k?'L':'M') + X(k).toFixed(1) + ' ' + Y2(v).toFixed(1)).join(' ');
-
-  // shade the stretches when the gauge was in today's bucket, across both panels
-  let shade = '', s0 = null;
-  const inB = v => v!=null && v >= B[0] && (v < B[1] || B[1]===100);
-  for(let k=0;k<=n;k++){
-    const on = k<n && inB(g.reading[k]);
-    if(on && s0===null) s0 = k;
-    if(!on && s0!==null){ shade += `<rect x="${X(s0).toFixed(1)}" y="${PT}" width="${Math.max(X(k-1)-X(s0),1.2).toFixed(1)}"
-        height="${T2+H2-PT}" fill="var(--caution)" opacity=".13"/>`; s0 = null; }
-  }
-  const yrs = []; let last = '';
-  G.dates.forEach((d,k) => { const y = d.slice(0,4); if(y!==last){ last = y; if(k>0) yrs.push([y,k]); } });
-
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" data-chart="${id}" style="touch-action:pan-y"
-      role="img" aria-label="${g.label} reading and index price since ${G.dates[0]}">
-    <rect x="${PL}" y="${Y1(B[1]===100.01?100:B[1])}" width="${iw}" height="${Y1(B[0])-Y1(Math.min(B[1],100))}"
-      fill="var(--caution)" opacity=".10"/>
-    ${[0,50,100].map(v=>`<line x1="${PL}" y1="${Y1(v)}" x2="${W-PR}" y2="${Y1(v)}" stroke="var(--rule)" stroke-width=".6"/>
-      <text x="${PL-5}" y="${Y1(v)+3}" text-anchor="end" font-size="9" font-family="var(--mono)" fill="var(--muted)">${v}</text>`).join('')}
-    <rect x="${PL}" y="${T2}" width="${iw}" height="${H2}" fill="#fff" stroke="var(--rule)" stroke-width=".6"/>
-    ${shade}
-    ${yrs.map(([y,k])=>`<line x1="${X(k)}" y1="${PT}" x2="${X(k)}" y2="${T2+H2}" stroke="var(--rule)"
-        stroke-width=".6" stroke-dasharray="2 3"/>
-      <text x="${X(k)}" y="${H-6}" text-anchor="middle" font-size="9" font-family="var(--mono)" fill="var(--muted)">${y}</text>`).join('')}
-    <path d="${p1}" fill="none" stroke="#2C3A47" stroke-width="1"/>
-    <path d="${p2}" fill="none" stroke="var(--ink)" stroke-width="1.1"/>
-    <text x="${PL+4}" y="${PT+11}" font-size="9.5" font-family="var(--mono)" fill="var(--muted)">GAUGE READING, 0–100</text>
-    <text x="${PL+4}" y="${T2+12}" font-size="9.5" font-family="var(--mono)" fill="var(--muted)">INDEX (SPY, LOG SCALE)</text>
-    <line class="xh" x1="0" y1="${PT}" x2="0" y2="${T2+H2}" stroke="var(--ink)" stroke-width=".7" opacity="0"/>
-  </svg>`;
-}
-
 function bucketTable(G, g){
   const b = G.baseline;
   return `<div class="tbl"><table>
@@ -392,8 +412,7 @@ function openHistory(id, file){
     if(!g){ box.innerHTML = '<div class="rd">No history stored for this gauge.</div>'; return; }
     box.dataset.done = '1';
     box.innerHTML = `
-      <div class="rd" id="rd-${id}">Move across the chart to read any day.</div>
-      ${gaugeChart(G, g, id)}
+      <div class="zc-host" id="zc-g-${id}"></div>
       <p class="stamp" style="margin-top:4px">Shaded: days the gauge was in today's range (${
         ['0–20','20–40','40–60','60–80','80–100'][g.today_bucket]}).${g.lag?' Weekly data, shifted a week later to match publication.':''}</p>
       <h3>What the index did next, by reading</h3>
@@ -402,116 +421,614 @@ function openHistory(id, file){
         the gauge is not adding much on its own. “Spells” is the real sample size — neighbouring days are the same event.</p>
       <h3>Every spell in today's range, newest first</h3>
       ${episodeTable(g)}`;
-    const svg = box.querySelector('svg'), rd = document.getElementById('rd-' + id), xh = svg.querySelector('.xh');
-    const n = G.dates.length, PL = 34, iw = 880 - 34 - 10;
-    const move = ev => {
-      const pt = ev.touches ? ev.touches[0] : ev;
-      const r = svg.getBoundingClientRect();
-      const x = (pt.clientX - r.left) / r.width * 880;
-      const k = Math.max(0, Math.min(n-1, Math.round((x - PL) / iw * (n-1))));
-      const xx = PL + k/(n-1)*iw;
-      xh.setAttribute('x1', xx); xh.setAttribute('x2', xx); xh.setAttribute('opacity', '.5');
-      const v = g.value[k], rr = g.reading[k];
-      rd.textContent = `${G.dates[k]} · value ${v==null?'–':v} · reading ${rr==null?'–':rr} · SPY ${G.spy[k]}`
-        + ` · next month ${pc(G.fwd21[k])} · next 3 months ${pc(G.fwd63[k])}`;
-    };
-    svg.addEventListener('mousemove', move);
-    svg.addEventListener('touchmove', move, {passive:true});
+    gaugeZChart(document.getElementById('zc-g-' + id), G, g);
   }).catch(() => { box.innerHTML = '<div class="rd">History file not found yet — it appears after the next nightly run.</div>'; });
 }
 
-function thin(rows, key, target){
-  // 2700 daily points in 850px is three points per pixel -- a hairball no
-  // amount of styling fixes. Aggregate into buckets and keep the MAX of each,
-  // because for a risk gauge the peak of a week is the information and the
-  // mean of a week is not.
-  if(rows.length <= target) return rows;
-  const step = Math.ceil(rows.length/target), out=[];
-  for(let i=0;i<rows.length;i+=step){
-    const seg = rows.slice(i, i+step);
-    let best = seg[0];
-    for(const r of seg) if(r[key] > best[key]) best = r;
-    out.push({date: seg[Math.floor(seg.length/2)].date, [key]: best[key]});
+// ---------------------------------------------------------------------------
+// Zoomable chart: one shared date axis, several stacked panels.
+// Scroll or pinch to zoom, drag to move, double-click to reset, hover (or tap)
+// for the exact numbers. Drawn at the real pixel width, so text never shrinks.
+// ---------------------------------------------------------------------------
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD = s => { const [y,m,d] = s.split('-'); return `${+d} ${MON[+m-1]} ${y}`; };
+const fnum = v => v==null||!isFinite(v) ? '–'
+  : Math.abs(v)>=1000 ? v.toFixed(0) : Math.abs(v)>=100 ? v.toFixed(1)
+  : Math.abs(v)>=10 ? v.toFixed(2) : v.toFixed(3);
+function niceStep(r){ const e = Math.pow(10, Math.floor(Math.log10(r||1)));
+  const f = r/e; return (f<1.5?1:f<3?2:f<7?5:10)*e; }
+// first index whose date is on or after d
+function idxOf(dates, d){ let a=0, b=dates.length; while(a<b){ const m=(a+b)>>1;
+  if(dates[m] < d) a=m+1; else b=m; } return a < dates.length ? a : -1; }
+function spells(vals, test){ const out=[]; let s=null;
+  for(let k=0;k<=vals.length;k++){ const on = k<vals.length && test(vals[k]);
+    if(on && s===null) s=k; if(!on && s!==null){ out.push([s,k-1]); s=null; } } return out; }
+
+let ZC_UID = 0;
+function zchart(host, cfg){
+  const n = cfg.dates.length;
+  if(n < 2){ host.innerHTML = '<div class="rd">Not enough data to draw.</div>'; return; }
+  const uid = 'zc' + (++ZC_UID);
+  const RANGES = [['6M',126],['1Y',252],['3Y',756],['5Y',1260],['All',0]];
+  host.innerHTML = `<div class="zc-bar">
+      ${RANGES.filter(r => !r[1] || r[1] < n-20).map(r =>
+        `<button type="button" data-r="${r[1]}">${r[0]}</button>`).join('')}
+      <button type="button" data-z="0.6" aria-label="zoom in">+</button>
+      <button type="button" data-z="1.6" aria-label="zoom out">−</button>
+      <span class="zc-hint">scroll or pinch to zoom · drag to move · double-click resets</span></div>
+    <div class="zc-plot"><svg width="100%" role="img" aria-label="${cfg.aria||'chart'}"></svg>
+      <div class="zc-tip" hidden></div></div>`;
+  const plot = host.querySelector('.zc-plot'), svg = host.querySelector('svg'),
+        tip = host.querySelector('.zc-tip');
+  const PL = 48, PR = 12, PT = 6, GAP = 14, AX = 22, MIN = Math.min(20, n-1);
+  const H = PT + cfg.panels.reduce((a,p) => a + p.h, 0) + GAP*(cfg.panels.length-1) + AX;
+  svg.setAttribute('height', H);
+  let i0 = 0, i1 = n-1, hov = null, W = 600, queued = false;
+  if(cfg.last && cfg.last < n-1) i0 = n-1-cfg.last;
+  const iwNow = () => Math.max(50, W - PL - PR);
+  const kAt = cx => { const r = svg.getBoundingClientRect();
+    return i0 + ((cx - r.left) / r.width * W - PL) / iwNow() * (i1 - i0); };
+
+  function setRaw(a, b){
+    let s = b - a;
+    if(s < MIN){ const c = (a+b)/2; a = c - MIN/2; b = c + MIN/2; s = MIN; }
+    if(s >= n-1){ a = 0; b = n-1; }
+    if(a < 0){ b -= a; a = 0; }
+    if(b > n-1){ a -= b-(n-1); b = n-1; }
+    i0 = Math.max(0, a); i1 = Math.min(n-1, b);
+    host.querySelectorAll('[data-r]').forEach(x => x.classList.remove('on'));
+    draw();
   }
-  if(out[out.length-1].date !== rows[rows.length-1].date) out.push(rows[rows.length-1]);
-  return out;
+  function draw(){ if(queued) return; queued = true;
+    requestAnimationFrame(() => { queued = false; paint(); }); }
+
+  function linePath(v, k0, k1, X, Y){
+    // more points than pixels: keep each pixel column's low and high, in time
+    // order, so spikes survive and the line does not turn into a hairball
+    let d = '', pen = false;
+    if(k1 - k0 + 1 <= iwNow() * 1.5){
+      for(let k=k0;k<=k1;k++){ const a = v[k];
+        if(a==null || !isFinite(a)){ pen = false; continue; }
+        d += (pen?'L':'M') + X(k).toFixed(1) + ' ' + Y(a).toFixed(1); pen = true; }
+      return d;
+    }
+    let col = null, lo = null, hi = null;
+    const flush = () => { if(lo===null) return;
+      const pts = lo[0] <= hi[0] ? [lo, hi] : [hi, lo];
+      for(const [k,a] of pts){ d += (pen?'L':'M') + X(k).toFixed(1) + ' ' + Y(a).toFixed(1); pen = true; }
+      lo = hi = null; };
+    for(let k=k0;k<=k1;k++){ const a = v[k];
+      if(a==null || !isFinite(a)){ flush(); pen = false; col = null; continue; }
+      const c = Math.floor(X(k));
+      if(c !== col){ flush(); col = c; }
+      if(lo===null || a < lo[1]) lo = [k,a];
+      if(hi===null || a > hi[1]) hi = [k,a];
+    }
+    flush();
+    return d;
+  }
+
+  function xTicks(k0, k1, X){
+    const pps = iwNow() / Math.max(1, i1 - i0), out = [];
+    const D = cfg.dates;
+    if(21*pps < 20){                                   // years
+      const every = 252*pps < 34 ? 2 : 1;
+      for(let k=Math.max(1,k0);k<=k1;k++){ const y = +D[k].slice(0,4);
+        if(D[k].slice(0,4) !== D[k-1].slice(0,4) && y % every === 0) out.push([k, String(y)]); }
+    } else if(5*pps < 48){                             // months
+      const every = 21*pps < 36 ? 3 : 21*pps < 60 ? 2 : 1;
+      for(let k=Math.max(1,k0);k<=k1;k++){ if(D[k].slice(5,7) !== D[k-1].slice(5,7)){
+        const m = +D[k].slice(5,7);
+        if((m-1) % every === 0) out.push([k, m===1 ? D[k].slice(0,4) : MON[m-1]]); } }
+    } else {                                           // days
+      const step = Math.ceil(56 / pps);
+      for(let k=Math.ceil(k0/step)*step;k<=k1;k+=step){
+        const [y,m,d] = D[k].split('-'); out.push([k, `${+d} ${MON[+m-1]}`]); }
+    }
+    return out.filter(([k]) => X(k) >= PL && X(k) <= W-PR);
+  }
+
+  function paint(){
+    W = Math.max(320, Math.round(plot.clientWidth || 600));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const iw = iwNow(), X = k => PL + (k - i0) / (i1 - i0) * iw;
+    const k0 = Math.max(0, Math.floor(i0)), k1 = Math.min(n-1, Math.ceil(i1));
+    const xt = xTicks(k0, k1, X);
+    let y = PT, s = '<defs>', body = '';
+    const geo = [];
+    cfg.panels.forEach((p, pi) => {
+      const top = y, h = p.h, bot = y + h;
+      s += `<clipPath id="${uid}c${pi}"><rect x="${PL}" y="${top}" width="${iw}" height="${h}"/></clipPath>`;
+      let lo, hi; const log = !!p.log, tf = v => log ? Math.log(v) : v;
+      if(p.min != null){ lo = tf(p.min); hi = tf(p.max); }
+      else {
+        lo = Infinity; hi = -Infinity;
+        const take = v => { if(v==null || !isFinite(v) || (log && v<=0)) return;
+          const t = tf(v); if(t<lo) lo=t; if(t>hi) hi=t; };
+        (p.lines||[]).forEach(L => { for(let k=k0;k<=k1;k++) take(L.v[k]); });
+        (p.keep||[]).forEach(take);
+        if(!isFinite(lo)){ lo = 0; hi = 1; }
+        const pad = (hi - lo) * 0.07 || Math.abs(hi)*0.05 || 0.5; lo -= pad; hi += pad;
+      }
+      const Y = v => bot - (tf(v) - lo) / (hi - lo) * h;
+      geo.push({p, top, bot, Y});
+      body += `<rect x="${PL}" y="${top}" width="${iw}" height="${h}" fill="${p.bg||'#fff'}" stroke="var(--rule)" stroke-width=".7"/>`;
+      let g = `<g clip-path="url(#${uid}c${pi})">`;
+      (p.bands||[]).forEach(([a,b,c]) => {
+        g += `<rect x="${PL}" y="${Y(b)}" width="${iw}" height="${Math.max(0,Y(a)-Y(b))}" fill="${c}"/>`; });
+      if(p.shade !== false) (cfg.shade||[]).forEach(([a,b]) => { if(b < k0 || a > k1) return;
+        const xa = X(a - .5), xb = X(b + .5);
+        g += `<rect x="${xa.toFixed(1)}" y="${top}" width="${Math.max(1.2, xb-xa).toFixed(1)}" height="${h}" fill="${cfg.shadeColor||'var(--caution)'}" opacity=".14"/>`; });
+      xt.forEach(([k]) => { g += `<line x1="${X(k).toFixed(1)}" y1="${top}" x2="${X(k).toFixed(1)}" y2="${bot}" stroke="var(--rule)" stroke-width=".6" stroke-dasharray="2 3"/>`; });
+      // y ticks
+      let yt = p.ticks;
+      if(!yt){ const vlo = log ? Math.exp(lo) : lo, vhi = log ? Math.exp(hi) : hi;
+        const st = niceStep((vhi - vlo) / 3.2); yt = [];
+        for(let v = Math.ceil(vlo/st)*st; v <= vhi; v += st) yt.push(+v.toPrecision(10)); }
+      const tfm = p.tfmt || (v => Math.abs(v) >= 100 ? v.toFixed(0) : +v.toPrecision(3) + '');
+      yt.forEach(v => { const yy = Y(v); if(yy < top-1 || yy > bot+1) return;
+        g += `<line x1="${PL}" y1="${yy.toFixed(1)}" x2="${PL+iw}" y2="${yy.toFixed(1)}" stroke="var(--rule)" stroke-width=".5" opacity=".8"/>`;
+        body += `<text x="${PL-5}" y="${(yy+3).toFixed(1)}" text-anchor="end" font-size="10" font-family="var(--mono)" fill="var(--muted)">${tfm(v)}</text>`; });
+      (p.hlines||[]).forEach(L => { const yy = Y(L.v); if(yy < top || yy > bot) return;
+        g += `<line x1="${PL}" y1="${yy.toFixed(1)}" x2="${PL+iw}" y2="${yy.toFixed(1)}" stroke="${L.color}" stroke-width="1" stroke-dasharray="4 3" opacity=".8"/>`;
+        if(L.label) g += `<text x="${PL+iw-4}" y="${(yy-3).toFixed(1)}" text-anchor="end" font-size="9.5" font-family="var(--mono)" fill="${L.color}" class="halo">${L.label}</text>`; });
+      (cfg.vmarks||[]).forEach(m => { if(m.k < k0 || m.k > k1) return;
+        g += `<line x1="${X(m.k).toFixed(1)}" y1="${top}" x2="${X(m.k).toFixed(1)}" y2="${bot}" stroke="${m.color}" stroke-width=".9" stroke-dasharray="3 3" opacity=".55"/>`; });
+      (p.lines||[]).forEach(L => { g += `<path d="${linePath(L.v, k0, k1, X, Y)}" fill="none" stroke="${L.color}" stroke-width="${L.w||1.2}" stroke-linejoin="round" ${L.op?`opacity="${L.op}"`:''}/>`; });
+      (p.lanes||[]).forEach((L, li) => { const cy = top + 10 + li*((h-8)/p.lanes.length) + 6;
+        g += `<line x1="${PL}" y1="${cy}" x2="${PL+iw}" y2="${cy}" stroke="var(--track)" stroke-width="1"/>`;
+        L.ks.forEach(k => { if(k < k0-1 || k > k1+1) return;
+          g += `<circle cx="${X(k).toFixed(1)}" cy="${cy}" r="4.2" fill="${L.color}" stroke="#fff" stroke-width="1"/>`; });
+        g += `<text x="${PL+5}" y="${cy-5}" font-size="9.5" font-family="var(--mono)" fill="var(--ink)" class="halo">${L.label}</text>`; });
+      (p.marks||[]).forEach(m => { if(m.k < k0 || m.k > k1) return; const x = X(m.k);
+        g += m.dir === 'down'
+          ? `<path d="M${x-4.5} ${top} L${x+4.5} ${top} L${x} ${top+8} Z" fill="${m.color}"/>`
+          : `<path d="M${x-4.5} ${bot} L${x+4.5} ${bot} L${x} ${bot-8} Z" fill="${m.color}"/>`; });
+      g += '</g>';
+      body += g;
+      if(p.label) body += `<text x="${PL+6}" y="${top+13}" font-size="10" font-family="var(--mono)" letter-spacing=".04em" fill="${p.labelColor||'var(--muted)'}" class="halo">${p.label}</text>`;
+      y = bot + GAP;
+    });
+    s += '</defs>';
+    const yEnd = y - GAP;
+    xt.forEach(([k, t]) => { body += `<text x="${X(k).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" font-family="var(--mono)" fill="var(--muted)">${t}</text>`; });
+
+    // hover: crosshair, dots on every line, and the tooltip
+    if(hov != null && hov >= k0 && hov <= k1){
+      const x = X(hov);
+      body += `<line x1="${x.toFixed(1)}" y1="${PT}" x2="${x.toFixed(1)}" y2="${yEnd}" stroke="var(--ink)" stroke-width=".8" opacity=".55"/>`;
+      geo.forEach(({p, top, bot, Y}) => (p.lines||[]).forEach(L => { const v = L.v[hov];
+        if(v==null || !isFinite(v)) return; const yy = Y(v); if(yy < top || yy > bot) return;
+        body += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.2" fill="${L.color}" stroke="#fff" stroke-width="1.2"/>`; }));
+      tip.innerHTML = cfg.tip(hov); tip.hidden = false;
+      const tw = tip.offsetWidth;
+      tip.style.left = (x + 14 + tw < W ? x + 14 : Math.max(0, x - 14 - tw)) + 'px';
+    } else tip.hidden = true;
+    svg.innerHTML = s + body;
+  }
+
+  // ---- interaction ----
+  const ptrs = new Map(); let drag = null, pinch = null, moved = false;
+  const hover = cx => { hov = Math.max(0, Math.min(n-1, Math.round(kAt(cx)))); draw(); };
+  plot.addEventListener('pointerdown', e => {
+    if(e.button > 0) return;
+    ptrs.set(e.pointerId, e.clientX); moved = false;
+    try{ plot.setPointerCapture(e.pointerId); }catch(_){}
+    if(ptrs.size === 1) drag = {x: e.clientX, a: i0, b: i1};
+    if(ptrs.size === 2){ const [p,q] = [...ptrs.values()];
+      pinch = {d: Math.abs(p-q) || 1, a: i0, b: i1, c: kAt((p+q)/2)}; drag = null; }
+  });
+  plot.addEventListener('pointermove', e => {
+    if(ptrs.has(e.pointerId)) ptrs.set(e.pointerId, e.clientX);
+    if(pinch && ptrs.size === 2){ const [p,q] = [...ptrs.values()];
+      const sp = (pinch.b - pinch.a) * pinch.d / (Math.abs(p-q) || 1), f = (pinch.c - pinch.a) / (pinch.b - pinch.a);
+      moved = true; setRaw(pinch.c - f*sp, pinch.c + (1-f)*sp); return; }
+    if(drag){ const dx = e.clientX - drag.x;
+      if(Math.abs(dx) > 4) moved = true;
+      if(moved){ const sh = -dx / iwNow() * (drag.b - drag.a);
+        plot.classList.add('drag'); setRaw(drag.a + sh, drag.b + sh); } }
+    if(e.pointerType === 'mouse') hover(e.clientX);
+  });
+  const end = e => { ptrs.delete(e.pointerId);
+    if(!moved && e.type === 'pointerup') hover(e.clientX);
+    if(ptrs.size < 2) pinch = null;
+    if(!ptrs.size){ drag = null; plot.classList.remove('drag'); } };
+  plot.addEventListener('pointerup', end);
+  plot.addEventListener('pointercancel', end);
+  plot.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse' && !drag){ hov = null; draw(); } });
+  plot.addEventListener('wheel', e => {
+    e.preventDefault();
+    const sp = i1 - i0, scale = e.deltaMode ? 20 : 1;
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){
+      const sh = e.deltaX * scale / iwNow() * sp; setRaw(i0 + sh, i1 + sh); return; }
+    const f = Math.exp(Math.max(-60, Math.min(60, e.deltaY * scale)) * 0.004);
+    const c = kAt(e.clientX), fr = (c - i0) / sp, ns = sp * f;
+    setRaw(c - fr*ns, c + (1-fr)*ns);
+    if(e.pointerType !== 'touch') hover(e.clientX);
+  }, {passive: false});
+  plot.addEventListener('dblclick', () => setRaw(0, n-1));
+  host.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
+    const r = +b.dataset.r; setRaw(r ? n-1-r : 0, n-1); b.classList.add('on'); }));
+  host.querySelectorAll('[data-z]').forEach(b => b.addEventListener('click', () => {
+    const c = (i0+i1)/2, ns = (i1-i0) * +b.dataset.z; setRaw(c - ns/2, c + ns/2); }));
+  if(window.ResizeObserver) new ResizeObserver(draw).observe(plot);
+  else window.addEventListener('resize', draw);
+  paint();
 }
+
+// mount a chart only when it scrolls into view -- a page of a dozen charts
+// over 3,000 sessions each should not all be drawn on load
+function whenVisible(el, fn){
+  if(!('IntersectionObserver' in window)) return fn();
+  const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); fn(); } },
+    {rootMargin: '300px'});
+  io.observe(el);
+}
+
+// ---------------------------------------------------------------------------
+// The charts on this page, built on zchart above
+// ---------------------------------------------------------------------------
+const C_INK = '#0E141B', C_SLATE = '#2C3A47', C_CALM = '#2A7F62', C_DANGER = '#B02A24',
+      C_CAUTION = '#C07A1E', C_BLUE = '#3B5B86';
+const tipRow = (k, v) => `<div><span class="k">${k}</span> <b>${v}</b></div>`;
 
 function historyPanel(d){
   const hAll = (d.history||[]).filter(x => Number.isFinite(x.score));
   if(hAll.length < 60) return '';
-  const h = thin(hAll, 'score', 320);
-  const th = thin((d.top_history||[]).filter(x => Number.isFinite(x.top)), 'top', 320);
-
-  // Two stacked panels sharing one x-axis. The two series answer different
-  // questions on different scales; overlaying them made both unreadable.
-  const W=880, PL=34, PR=10, PT=10, GAP=16;
-  const H1=185, H2=86, H=PT+H1+GAP+H2+26;
-  const iw=W-PL-PR;
-  const t0=new Date(hAll[0].date).getTime(), t1=new Date(hAll[hAll.length-1].date).getTime();
-  const X = ms => PL + (ms-t0)/(t1-t0)*iw;
-  const Y1 = v => PT + (100-v)/100*H1;
-  const T2 = PT+H1+GAP;
-  const Y2 = v => T2 + (100-v)/100*H2;
-
-  const band=(a,b,c)=>`<rect x="${PL}" y="${Y1(b)}" width="${iw}" height="${Y1(a)-Y1(b)}" fill="${c}"/>`;
-  const line=(pts,acc,Yf)=>pts.map((x,i)=>(i?'L':'M')+X(new Date(x.date).getTime()).toFixed(1)
-      +' '+Yf(acc(x)).toFixed(1)).join(' ');
-
-  const yrs=[]; for(let y=new Date(t0).getFullYear(); y<=new Date(t1).getFullYear(); y++){
-    const ms=new Date(y+'-01-01').getTime(); if(ms>=t0&&ms<=t1) yrs.push([y,ms]); }
-  const piv=((d.pivots&&d.pivots.pivots)||[]).filter(p=>{
-    const ms=new Date(p.date).getTime(); return ms>=t0&&ms<=t1; });
-  const last=h[h.length-1];
-  const inRange = x => { const ms=new Date(x.date).getTime(); return ms>=t0&&ms<=t1; };
-  const tp = th.filter(inRange);
-  const lastT = tp.length?tp[tp.length-1]:null;
-
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
-      aria-label="Stress score and topping risk over ${hAll.length} sessions">
-    ${band(0,35,'#E4EFE9')}${band(35,60,'#F5EEE0')}${band(60,80,'#F7E4E1')}${band(80,100,'#EFD3D0')}
-    ${[0,35,60,80,100].map(v=>`<line x1="${PL}" y1="${Y1(v)}" x2="${W-PR}" y2="${Y1(v)}"
-        stroke="var(--rule)" stroke-width=".6"/>
-      <text x="${PL-5}" y="${Y1(v)+3}" text-anchor="end" font-size="9"
-        font-family="var(--mono)" fill="var(--muted)">${v}</text>`).join('')}
-
-    <rect x="${PL}" y="${T2}" width="${iw}" height="${H2}" fill="#FBFCFD" stroke="var(--rule)" stroke-width=".6"/>
-    ${[0,50,100].map(v=>`<text x="${PL-5}" y="${Y2(v)+3}" text-anchor="end" font-size="9"
-        font-family="var(--mono)" fill="var(--muted)">${v}</text>`).join('')}
-    <line x1="${PL}" y1="${Y2(60)}" x2="${W-PR}" y2="${Y2(60)}" stroke="var(--danger)"
-      stroke-width=".6" stroke-dasharray="3 3" opacity=".5"/>
-
-    ${yrs.map(([y,ms])=>`<line x1="${X(ms)}" y1="${PT}" x2="${X(ms)}" y2="${T2+H2}"
-        stroke="var(--rule)" stroke-width=".6" stroke-dasharray="2 3" opacity=".7"/>
-      <text x="${X(ms)}" y="${H-8}" text-anchor="middle" font-size="9"
-        font-family="var(--mono)" fill="var(--muted)">${y}</text>`).join('')}
-
-    ${piv.map(p=>{const x=X(new Date(p.date).getTime()); const low=p.kind==='low';
-      const c=low?'var(--calm)':'var(--danger)';
-      return `<line x1="${x}" y1="${low?PT:T2}" x2="${x}" y2="${low?PT+H1:T2+H2}"
-          stroke="${c}" stroke-width=".8" stroke-dasharray="3 3" opacity=".5"/>
-        <path d="${low?`M${x-4} ${PT+H1} L${x+4} ${PT+H1} L${x} ${PT+H1-7} Z`
-                     :`M${x-4} ${T2} L${x+4} ${T2} L${x} ${T2+7} Z`}"
-          fill="${c}"><title>${p.name} — ${p.verdict}</title></path>`;}).join('')}
-
-    <path d="${line(h,x=>x.score,Y1)}" fill="none" stroke="#2C3A47" stroke-width="1.3"/>
-    <circle cx="${X(new Date(last.date).getTime())}" cy="${Y1(last.score)}" r="3.4" fill="var(--ink)"/>
-    ${tp.length>10?`<path d="${line(tp,x=>x.top,Y2)}" fill="none" stroke="var(--danger)"
-        stroke-width="1.1" opacity=".85"/>
-      <circle cx="${X(new Date(lastT.date).getTime())}" cy="${Y2(lastT.top)}" r="3.2"
-        fill="var(--danger)"/>`:''}
-
-    <text x="${PL+4}" y="${PT+12}" font-size="9.5" font-family="var(--mono)"
-      fill="var(--muted)">STRESS SCORE</text>
-    <text x="${PL+4}" y="${T2+13}" font-size="9.5" font-family="var(--mono)"
-      fill="var(--danger)" opacity=".8">TOPPING RISK</text>
-  </svg>
+  return `<div class="zc-host" id="zc-main"></div>
   <p class="lede" style="margin-top:8px">
     Upper panel is the stress score, which peaks at lows — green triangles.
-    Lower panel is topping risk, which is what tops are judged on — red triangles.
+    Middle panel is topping risk, which is what tops are judged on — red triangles.
     They are deliberately on separate axes; they answer different questions.
     ${d.score_percentile!=null?`Today's stress reads higher than <strong>${d.score_percentile}%</strong>
-    of sessions since ${hAll[0].date}. Peaks are preserved; the line is bucketed so ${hAll.length} sessions fit legibly.`:''}</p>`;
+    of sessions since ${hAll[0].date}.`:''}</p>`;
+}
+
+function mountMain(d){
+  const host = document.getElementById('zc-main'); if(!host) return;
+  const hAll = (d.history||[]).filter(x => Number.isFinite(x.score));
+  const dates = hAll.map(x => x.date), score = hAll.map(x => x.score);
+  const topBy = {}; (d.top_history||[]).forEach(x => { if(Number.isFinite(x.top)) topBy[x.date] = x.top; });
+  const top = dates.map(t => topBy[t] ?? null);
+  const spy = hAll.map(x => Number.isFinite(x.spy) ? x.spy : null);
+  const hasSpy = spy.filter(v => v != null).length > hAll.length * 0.5;
+  const piv = ((d.pivots && d.pivots.pivots) || []).map(p => ({...p, k: idxOf(dates, p.date)}))
+    .filter(p => p.k >= 0);
+  const pivAt = {}; piv.forEach(p => { pivAt[p.k] = p; });
+  const panels = [
+    {h: 170, label: 'STRESS SCORE', min: 0, max: 100, ticks: [0,35,60,80,100],
+     bands: [[0,35,'#E4EFE9'],[35,60,'#F5EEE0'],[60,80,'#F7E4E1'],[80,100,'#EFD3D0']],
+     lines: [{v: score, color: C_SLATE, w: 1.3}],
+     marks: piv.filter(p => p.kind === 'low').map(p => ({k: p.k, color: C_CALM}))},
+    {h: 80, label: 'TOPPING RISK', labelColor: C_DANGER, min: 0, max: 100, ticks: [0,50,100],
+     hlines: [{v: 60, color: C_DANGER}], lines: [{v: top, color: C_DANGER, w: 1.2}],
+     marks: piv.filter(p => p.kind !== 'low').map(p => ({k: p.k, color: C_DANGER, dir: 'down'}))},
+  ];
+  if(hasSpy) panels.push({h: 100, label: 'INDEX (SPY, LOG SCALE)', log: true,
+    lines: [{v: spy, color: C_INK, w: 1.2}]});
+  zchart(host, {dates, panels, aria: 'Stress score, topping risk and index over time',
+    vmarks: piv.map(p => ({k: p.k, color: p.kind === 'low' ? C_CALM : C_DANGER})),
+    tip: k => `<div class="tt">${fmtD(dates[k])}</div>`
+      + tipRow('stress', `${score[k]} · ${band(score[k]).key.toLowerCase()}`)
+      + (top[k] != null ? tipRow('topping risk', top[k]) : '')
+      + (hasSpy && spy[k] != null ? tipRow('SPY', spy[k].toFixed(2)) : '')
+      + (pivAt[k] ? `<div class="tp">${pivAt[k].kind === 'low' ? '▲' : '▼'} ${pivAt[k].name}</div>` : '')});
+}
+
+function gaugeZChart(host, G, g){
+  const B = [[0,20],[20,40],[40,60],[60,80],[80,100]][g.today_bucket];
+  const inB = v => v != null && v >= B[0] && (v < B[1] || B[1] === 100);
+  zchart(host, {dates: G.dates, aria: `${g.label} reading and index price`,
+    shade: spells(g.reading, inB),
+    panels: [
+      {h: 110, label: 'GAUGE READING, 0–100', min: 0, max: 100, ticks: [0,50,100],
+       bands: [[B[0], Math.min(B[1],100), 'rgba(192,122,30,.10)']],
+       lines: [{v: g.reading, color: C_SLATE, w: 1.2}]},
+      {h: 80, label: 'RAW VALUE', lines: [{v: g.value, color: C_BLUE, w: 1.1}], shade: false},
+      {h: 100, label: 'INDEX (SPY, LOG SCALE)', log: true, lines: [{v: G.spy, color: C_INK, w: 1.2}]},
+    ],
+    tip: k => `<div class="tt">${fmtD(G.dates[k])}</div>`
+      + tipRow('value', fnum(g.value[k])) + tipRow('reading', g.reading[k] ?? '–')
+      + tipRow('SPY', G.spy[k] != null ? G.spy[k].toFixed(2) : '–')
+      + tipRow('next month', pc(G.fwd21[k])) + tipRow('next 3 months', pc(G.fwd63[k]))});
+}
+
+// ---- breadth thrusts ------------------------------------------------------
+const thrUnit = (it, v) => v == null ? '–' : it.unit === '×' ? `${(+v).toFixed(2)}×` : `${(+v).toFixed(1)}%`;
+function thrStatus(it, T){
+  if(it.fired_today) return ['fired', 'fired today'];
+  if(it.sessions_since != null && it.sessions_since < T.window)
+    return ['fired', `fired ${it.sessions_since} session${it.sessions_since===1?'':'s'} ago`];
+  if(it.armed) return ['armed', 'set-up in place'];
+  return ['quiet', 'quiet'];
+}
+const pctOf = (p, n) => p == null ? '–' : `${p}%<span class="sub">of ${n}</span>`;
+
+function thrustPanel(d){
+  const T = d.thrust_panel;
+  if(!T || !T.items || !T.items.length) return '';
+  const b = T.baseline, C = T.confluence, since = yr(T.since);
+  const nameOf = id => (T.items.find(x => x.id === id) || {}).name || id;
+  const cc = C.count >= T.cluster_min ? C_CALM : C.count ? C_CAUTION : 'var(--muted)';
+  const summary = T.items.map(it => { const [cls, say] = thrStatus(it, T); const s = it.stats;
+    return `<tr><td class="lbl"><span class="tdot ${cls}"></span>${it.name}<span class="sub">${say}</span></td>
+      <td>${thrUnit(it, it.value)}</td><td>${thrUnit(it, it.threshold)}</td>
+      <td>${it.last_fired || '–'}</td><td>${s.n}</td>
+      <td>${pctOf(s.pos126, s.done126)}</td><td>${pc(s.med126)}</td>
+      <td>${pctOf(s.pos252, s.done252)}</td><td>${pc(s.med252)}</td></tr>`; }).join('');
+  const clusters = (C.events||[]).slice().reverse();
+  const evTable = (rows, first) => `<div class="tbl"><table>
+      <tr><th>${first[0]}</th><th>${first[1]}</th><th>SPY</th><th>1 month</th><th>3 months</th>
+          <th>6 months</th><th>12 months</th><th>Worst dip, 3m</th></tr>
+      ${rows.map(r => `<tr><td>${r.date}</td><td class="${first[2]||''}">${first[3](r)}</td>
+        <td>${r.spy ?? '–'}</td>${['r21','r63','r126','r252','dd'].map(h =>
+          `<td>${r[h] == null ? '<span class="sub">not yet</span>' : pc(r[h])}</td>`).join('')}</tr>`).join('')}
+    </table></div>`;
+  const verdictLine = s => s.done126 < 3
+    ? `Only ${s.done126} completed six-month case${s.done126===1?'':'s'} since ${since} — too few to judge.`
+    : `Six months later the index was higher in <b>${s.pos126}%</b> of ${s.done126} cases (any day: ${b.pos126}%),
+       typical change ${pc(s.med126)} (any day ${pc(b.med126)}).`
+      + (s.done252 >= 3 ? ` Twelve months later: higher in <b>${s.pos252}%</b> of ${s.done252}, typical ${pc(s.med252)}
+       (any day ${b.pos252}%, ${pc(b.med252)}).` : '');
+
+  return `<section id="thrusts">
+    <h2>Breadth thrusts</h2>
+    <p class="lede">A thrust is a short burst where nearly everything rises at once — the market
+      flipping from heavy selling to heavy buying within days. Each of these is a published rule
+      from a different researcher. The idea behind Milton Berg's work is that <b>one</b> of these
+      firing is interesting, while <b>several different ones firing within a few weeks</b> is the
+      rare event. That count is the first thing below.</p>
+
+    <div class="conf">
+      <div class="cnum" style="color:${cc}">${C.count}<small>of ${C.of}</small></div>
+      <div><b>different thrusts fired in the last ${T.window} sessions</b> (about a month).
+        ${C.count >= T.cluster_min ? 'That is a cluster — the rare case.'
+          : C.count ? `A cluster needs ${T.cluster_min}.` : 'None at the moment, which is the normal state.'}
+        <div class="chips">${T.items.map(it => { const [cls] = thrStatus(it, T);
+          return `<span class="chip ${C.ids.includes(it.id) ? 'lit' : cls === 'armed' ? 'armed' : ''}">${it.name}</span>`; }).join('')}</div>
+        <div class="stamp" style="margin-top:6px">as of ${T.as_of} · green = fired inside the window ·
+          amber outline = set-up in place, waiting for the thrust</div>
+      </div>
+    </div>
+
+    <div class="zc-host" id="zc-thr-overview"><div class="rd">chart loads when you scroll here…</div></div>
+    <p class="stamp" style="margin-top:4px">Top: the index, with dashed green lines where ${T.cluster_min} or more
+      different thrusts fired within a month. Middle: one row per thrust, a dot each time it fired.
+      Bottom: how many were lit on each day.</p>
+
+    <h3 class="sh">All six at a glance</h3>
+    <div class="tbl"><table>
+      <tr><th>Thrust</th><th>Today</th><th>Needs</th><th>Last fired</th><th>Times</th>
+          <th>Higher 6 months later</th><th>Typical 6-month change</th>
+          <th>Higher 12 months later</th><th>Typical 12-month change</th></tr>
+      ${summary}
+      <tr class="base"><td>Any day since ${since}</td><td></td><td></td><td></td><td>–</td>
+        <td>${b.pos126}%</td><td>${pc(b.med126)}</td><td>${b.pos252}%</td><td>${pc(b.med252)}</td></tr>
+    </table></div>
+    <p class="stamp" style="margin-top:6px">A thrust only earns attention if its row is clearly better
+      than “any day”. The index rises most of the time, so “higher a year later” on its own proves little.</p>
+
+    <h3 class="sh">Clusters: ${T.cluster_min}+ different thrusts within ${T.window} sessions</h3>
+    ${clusters.length ? evTable(clusters, ['Date', 'Which fired', 'lbl', r => r.ids.map(nameOf).join(', ')])
+      : `<p class="lede">None since ${since}.</p>`}
+    ${clusters.length ? `<p class="stamp" style="margin-top:6px">${verdictLine(C.stats)}</p>` : ''}
+
+    <h3 class="sh">Each thrust on its own</h3>
+    <p class="lede">Open one to see the rule in plain words, its full history chart, and every time it fired.</p>
+    ${T.items.map(it => { const [cls, say] = thrStatus(it, T);
+      return `<details class="thr" data-thrust="${it.id}">
+      <summary><span class="tdot ${cls}"></span><span class="tn">${it.name}</span>
+        <span class="tby">${it.author}</span>
+        <span class="tnow">${thrUnit(it, it.value)} · needs ${it.unit==='×'?'':'>'}${thrUnit(it, it.threshold)} · ${say}</span></summary>
+      <div class="tbody">
+        <div class="guide">
+          <div><b>The rule</b>${it.rule}</div>
+          <div><b>In plain words</b>${it.plain}</div>
+          ${it.armed_say ? `<div class="w"><b>Right now</b>${it.armed_say}</div>` : ''}
+        </div>
+        <div class="zc-host" id="zc-thr-${it.id}"></div>
+        <h3>Every time it fired since ${since}, newest first</h3>
+        ${it.events.length ? evTable(it.events.slice().reverse(), ['Date', 'Reading', '', r => thrUnit(it, r.value)])
+          : `<p class="lede">Never fired since ${since}.</p>`}
+        <p class="stamp" style="margin-top:6px">${it.events.length ? verdictLine(it.stats) : ''}</p>
+      </div></details>`; }).join('')}
+
+    <p class="foot">Built from the S&amp;P 500 members since ${since}. Every rule was designed on the
+      whole NYSE, so on this narrower large-cap list the original thresholds fire somewhat more or less
+      often — they are deliberately <b>not</b> re-tuned, because adjusting them until the past looks good
+      is how a signal stops working. A rule firing again within ${T.episode_gap} sessions counts as the
+      same event. That leaves only a handful of events per thrust, so treat the return columns as
+      “did it behave”, not as proof.</p>
+  </section>`;
+}
+
+function thrustChart(host, G, it, T){
+  const v = (G.thrusts || {})[it.id];
+  if(!v){ host.innerHTML = '<div class="rd">Chart data arrives with the next nightly run.</div>'; return; }
+  const evK = it.events.map(e => idxOf(G.dates, e.date)).filter(k => k >= 0);
+  const evSet = new Set(evK);
+  const pctScale = it.unit === '%';
+  const hl = [{v: it.threshold, color: C_CALM, label: `trigger ${thrUnit(it, it.threshold)}`}];
+  if(it.low != null) hl.push({v: it.low, color: C_CAUTION, label: `${it.id === 'lowry' ? 'panic day' : 'set-up'} ${thrUnit(it, it.low)}`});
+  zchart(host, {dates: G.dates, aria: `${it.name} history`,
+    vmarks: evK.map(k => ({k, color: C_CALM})),
+    panels: [
+      {h: 120, label: it.series_label.toUpperCase(), ...(pctScale ? {min: 0, max: 100, ticks: [0,25,50,75,100]} : {keep: [it.threshold]}),
+       hlines: hl, lines: [{v, color: C_BLUE, w: 1.1}], marks: evK.map(k => ({k, color: C_CALM}))},
+      {h: 100, label: 'INDEX (SPY, LOG SCALE)', log: true, lines: [{v: G.spy, color: C_INK, w: 1.2}],
+       marks: evK.map(k => ({k, color: C_CALM}))},
+    ],
+    tip: k => `<div class="tt">${fmtD(G.dates[k])}</div>`
+      + tipRow(it.unit === '×' ? 'ratio' : 'reading', thrUnit(it, v[k]))
+      + tipRow('SPY', G.spy[k] != null ? G.spy[k].toFixed(2) : '–')
+      + tipRow('next month', pc(G.fwd21[k])) + tipRow('next 3 months', pc(G.fwd63[k]))
+      + (evSet.has(k) ? `<div class="tp">▲ ${it.name} fired</div>` : '')});
+}
+
+function thrustOverview(host, G, T){
+  const lanes = T.items.map(it => ({label: it.name, color: C_CALM,
+    ks: it.events.map(e => idxOf(G.dates, e.date)).filter(k => k >= 0)}));
+  const firedAt = {}; lanes.forEach(L => L.ks.forEach(k => { (firedAt[k] = firedAt[k] || []).push(L.label); }));
+  const cl = (T.confluence.events || []).map(e => idxOf(G.dates, e.date)).filter(k => k >= 0);
+  const clSet = new Set(cl);
+  const cnt = (G.thrusts || {})._count;
+  const panels = [
+    {h: 130, label: 'INDEX (SPY, LOG SCALE)', log: true, lines: [{v: G.spy, color: C_INK, w: 1.2}],
+     marks: cl.map(k => ({k, color: C_CALM}))},
+    {h: 16 + 22 * lanes.length, label: '', min: 0, max: 1, ticks: [], lanes},
+  ];
+  if(cnt) panels.push({h: 60, label: `LIT IN THE LAST ${T.window} SESSIONS`, min: 0, max: T.items.length,
+    ticks: [0, T.cluster_min, T.items.length], hlines: [{v: T.cluster_min, color: C_CALM}],
+    lines: [{v: cnt, color: C_CALM, w: 1.2}]});
+  zchart(host, {dates: G.dates, aria: 'Index with every breadth thrust marked', panels,
+    vmarks: cl.map(k => ({k, color: C_CALM})),
+    tip: k => `<div class="tt">${fmtD(G.dates[k])}</div>`
+      + tipRow('SPY', G.spy[k] != null ? G.spy[k].toFixed(2) : '–')
+      + (cnt && cnt[k] != null ? tipRow('lit in last ' + T.window + ' sessions', `${cnt[k]} of ${T.items.length}`) : '')
+      + (firedAt[k] ? firedAt[k].map(x => `<div class="tp">▲ ${x}</div>`).join('') : '')
+      + (clSet.has(k) ? `<div class="tp">● cluster</div>` : '')});
+}
+
+
+// ---- finding lows ---------------------------------------------------------
+let LOWS = null;
+function loadLows(file){
+  if(!LOWS) LOWS = fetch((file||'lows.json') + '?t=' + Date.now(), {cache:'no-store'})
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(e => { LOWS = null; throw e; });
+  return LOWS;
+}
+const yn = v => v == null ? '<span class="sub">not yet</span>' : v ? '<b class="v-worse">yes</b>' : 'no';
+
+function lowsPanel(d){
+  const L = d.lows;
+  if(!L || !L.library) return '';
+  const b = L.baseline, since = yr(L.since);
+  const P = L.panic_now || [], R = L.recovery_now || [];
+  const verdict = L.setup_now
+    ? `<b>Panic and recovery are both present — this counts as a setup.</b> That is not a
+       guarantee: the precedents below show how often the market still came back down first.`
+    : P.length && !R.length ? `<b>Panic without recovery yet.</b> On its own this is where prices
+       have often kept falling — the recovery signs are what would change that.`
+    : P.length ? `<b>Some panic and some recovery, but not enough of both</b> (a setup needs
+       ${L.setup_share}% of each kind).`
+    : R.length ? `<b>Recovery signs without a preceding panic</b> — normal for a market that is simply rising.`
+    : `<b>Neither panic nor recovery signs.</b> Normal conditions.`;
+  const box = (title, items, of, share, cls) => `<div class="lcol ${cls}">
+      <div class="lh">${title} <span>${items.length} of ${of}${share!=null?` · ${share}%`:''}</span></div>
+      ${items.length ? `<ul>${items.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="stamp">none active</p>'}</div>`;
+  const out = r => `<td>${r.spx ?? '–'}</td><td>${yn(r.undercut)}</td>${['r21','r63','r126','r252','dd'].map(h =>
+      `<td>${r[h] == null ? '<span class="sub">not yet</span>' : pc(r[h])}</td>`).join('')}`;
+  const head = first => `<tr>${first.map(x => `<th>${x}</th>`).join('')}<th>S&amp;P 500</th>
+      <th>Went below the low within 3 months</th><th>1 month</th><th>3 months</th><th>6 months</th>
+      <th>12 months</th><th>Worst dip, 3m</th></tr>`;
+  const statLine = (s, what) => s.undercut_n < 3 ? `Too few completed cases to judge.`
+    : `In <b>${s.undercut}%</b> of ${s.undercut_n} ${what} the S&amp;P 500 went below its recent low within
+       three months (any day: ${b.undercut}%). Twelve months later it was higher in
+       <b>${s.pos252 ?? '–'}%</b> of ${s.done252} (any day: ${b.pos252}%), typical change ${pc(s.med252)}
+       (any day ${pc(b.med252)}).`;
+  const lib = k => L.library.filter(c => c.kind === k).map(c => { const s = c.stats;
+    return `<tr class="${c.active?'now':''}"><td class="lbl">${c.label}${c.active?' ← today':''}</td>
+      <td>${yr(c.since)}</td><td>${s.n}</td><td>${c.last || '–'}</td>
+      <td>${s.undercut==null?'–':s.undercut+'%'}<span class="sub">of ${s.undercut_n}</span></td>
+      <td>${s.pos252==null?'–':s.pos252+'%'}<span class="sub">of ${s.done252}</span></td><td>${pc(s.med252)}</td></tr>`; }).join('');
+  const libHead = `<tr><th>Condition</th><th>Since</th><th>Times</th><th>Last</th>
+      <th>Went below the low within 3m</th><th>Higher 12 months later</th><th>Typical 12-month change</th></tr>`;
+  const libBase = `<tr class="base"><td>Any day since ${since}</td><td></td><td></td><td></td>
+      <td>${b.undercut}%</td><td>${b.pos252}%</td><td>${pc(b.med252)}</td></tr>`;
+
+  return `<section id="lows">
+    <h2>Finding lows</h2>
+    <p class="lede">${L.n_conditions} price conditions on the S&amp;P 500, Nasdaq, Nasdaq 100,
+      semiconductors, Russell 2000 and VIX, in the style of Milton Berg's reports — “declined 10% and
+      held its low for 5 days”, “5-day gain the biggest in 350 days”. They need only index prices, so
+      they are tested back to ${since}, not just 2016. They come in two kinds:
+      <b>panic</b> signs, which show up at or near a low, and <b>recovery</b> signs, which show up after
+      it. Panic alone also happens on the way down; the thing to look for is both together.</p>
+
+    <div class="lbox">
+      ${box('Panic signs active', P, L.panic_of, L.panic_share, 'p')}
+      ${box('Recovery signs active', R, L.recovery_of, L.recovery_share, 'r')}
+      <div class="lv">${verdict}<div class="stamp" style="margin-top:4px">as of ${L.as_of}</div></div>
+    </div>
+
+    <div class="zc-host" id="zc-lows"><div class="rd">chart loads when you scroll here…</div></div>
+    <p class="stamp" style="margin-top:4px">Top: the S&amp;P 500 since ${since}, green triangles where a setup
+      began. Below: the share of panic signs and of recovery signs active each day; a setup needs both
+      above the dashed line (${L.setup_share}%). Zoom in on any crash to see how the two lines took turns.</p>
+
+    <h3 class="sh">Past days that looked like today</h3>
+    ${L.precedents && L.precedents.length ? `
+      <p class="lede">Days in the record with at least ${L.sim_min}% of today's signs in common
+        (counting only signs that could be measured back then), one per episode, most similar first.</p>
+      <div class="tbl"><table>${head(['Date','Similarity'])}
+        ${L.precedents.map(r => `<tr><td>${r.date}</td><td>${r.similarity}%<span class="sub">${r.shared} of ${r.of} signs</span></td>${out(r)}</tr>`).join('')}
+      </table></div>
+      <p class="stamp" style="margin-top:6px">${statLine(L.precedent_stats, 'these precedents')}</p>`
+    : `<p class="lede">${L.precedent_note ? 'Fewer than three signs are active today, so there is nothing to match.'
+        : 'No day in the record looked enough like today.'}</p>`}
+
+    <h3 class="sh">Every setup since ${since}: panic and recovery together</h3>
+    ${L.setups.length ? `<div class="tbl"><table>${head(['Began','Panic / recovery'])}
+      ${L.setups.slice().reverse().map(r => `<tr><td>${r.date}</td><td>${r.panic}% / ${r.recovery}%</td>${out(r)}</tr>`).join('')}
+    </table></div>
+    <p class="stamp" style="margin-top:6px">${statLine(L.setup_stats, 'setups')} A setup within
+      ${L.episode_gap} sessions of the previous one counts as the same event.</p>`
+    : '<p class="lede">None in the record.</p>'}
+
+    <details class="more" style="margin-top:16px"><summary>all ${L.n_conditions} conditions and how each one did on its own</summary>
+      <h3 class="sh">Panic signs</h3><div class="tbl"><table>${libHead}${lib('panic')}${libBase}</table></div>
+      <h3 class="sh">Recovery signs</h3><div class="tbl"><table>${libHead}${lib('recovery')}${libBase}</table></div>
+      <p class="stamp" style="margin-top:6px">A condition that is on for several weeks counts once.
+        Panic signs are expected to look poor in the “went below the low” column — that is the point:
+        they fire while the low is still being made.</p>
+    </details>
+
+    <p class="foot">Every setting is a round number or one quoted from Berg's reports, fixed before any
+      result was seen — the same goes for the ${L.setup_share}% setup line. Nothing here is fitted to
+      the past, which is why it will look less impressive than a backtest built from 1,200 tuned models;
+      that is the trade-off for being believable. The Nasdaq starts in 1971, the Nasdaq 100 in 1985,
+      VIX in 1990 and semiconductors in 1994, so earlier years are judged on fewer signs.
+      Price only, dividends not included.</p>
+  </section>`;
+}
+
+function mountLows(d){
+  const L = d.lows; const host = document.getElementById('zc-lows');
+  if(!L || !host) return;
+  whenVisible(host, () => loadLows(d.lows_file).then(C => {
+    const sk = (L.setups||[]).map(e => idxOf(C.dates, e.date)).filter(k => k >= 0);
+    const skSet = new Set(sk);
+    zchart(host, {dates: C.dates, aria: 'S&P 500 since 1950 with panic and recovery signs',
+      vmarks: sk.map(k => ({k, color: C_CALM})),
+      panels: [
+        {h: 150, label: 'S&P 500 (LOG SCALE)', log: true, lines: [{v: C.spx, color: C_INK, w: 1.2}],
+         marks: sk.map(k => ({k, color: C_CALM}))},
+        {h: 70, label: 'PANIC SIGNS ACTIVE, %', labelColor: C_DANGER, min: 0, max: 100, ticks: [0,50,100],
+         hlines: [{v: L.setup_share, color: C_DANGER}], lines: [{v: C.panic, color: C_DANGER, w: 1.1}]},
+        {h: 70, label: 'RECOVERY SIGNS ACTIVE, %', labelColor: C_CALM, min: 0, max: 100, ticks: [0,50,100],
+         hlines: [{v: L.setup_share, color: C_CALM}], lines: [{v: C.recovery, color: C_CALM, w: 1.1}]},
+      ],
+      tip: k => `<div class="tt">${fmtD(C.dates[k])}</div>`
+        + tipRow('S&P 500', C.spx[k] != null ? C.spx[k].toFixed(2) : '–')
+        + tipRow('panic signs', C.panic[k] == null ? '–' : C.panic[k] + '%')
+        + tipRow('recovery signs', C.recovery[k] == null ? '–' : C.recovery[k] + '%')
+        + (skSet.has(k) ? '<div class="tp">▲ setup began</div>' : '')});
+  }).catch(() => { host.innerHTML = '<div class="rd">History file not found yet — it appears after the next nightly run.</div>'; }));
+}
+
+function mountThrusts(d){
+  const T = d.thrust_panel; if(!T || !T.items) return;
+  const ov = document.getElementById('zc-thr-overview');
+  const fail = el => () => { el.innerHTML = '<div class="rd">History file not found yet — it appears after the next nightly run.</div>'; };
+  if(ov) whenVisible(ov, () => loadGauges(window.GFILE).then(G => thrustOverview(ov, G, T)).catch(fail(ov)));
+  document.querySelectorAll('details.thr').forEach(det => det.addEventListener('toggle', () => {
+    if(!det.open || det.dataset.done) return; det.dataset.done = '1';
+    const it = T.items.find(x => x.id === det.dataset.thrust);
+    const host = document.getElementById('zc-thr-' + it.id);
+    host.innerHTML = '<div class="rd">loading history…</div>';
+    loadGauges(window.GFILE).then(G => thrustChart(host, G, it, T)).catch(fail(host));
+  }));
 }
 
 
@@ -708,24 +1225,9 @@ function render(d){
       ${fired.length ? '' : '<p class="lede" style="margin-top:14px">Nothing is firing today.</p>'}
     </section>
 
-    ${d.thrusts ? `<section>
-      <h2>Zweig breadth thrusts</h2>
-      <p class="lede">The ten-day average of advancing share travelling from under 40%
-        to over 61.5% within ten sessions — a total flip from selling to buying.
-        Genuinely rare, so an empty list is its normal state and means nothing.
-        Built on the S&P 500 rather than Zweig's NYSE all-issues, so the thresholds
-        are not calibrated to this universe.</p>
-      ${d.thrusts.length ? `<div>${d.thrusts.slice().reverse().map(t=>`
-        <div class="sig on good"><span class="dot"></span>
-          <div><span class="lbl">${t.date}</span>
-            <div class="mean">10-day advancing share reached ${(t.ratio*100).toFixed(1)}%${
-              t.fwd_6m_pct!=null?` — index ${t.fwd_6m_pct>0?'+':''}${t.fwd_6m_pct}% over the following six months`:''}</div>
-          </div></div>`).join('')}</div>
-        <p class="foot" style="margin-top:14px">${d.thrusts.length} thrust${d.thrusts.length===1?'':'s'}
-          in the record. The forward-return column is the whole test: if it is not
-          consistently positive, the signal is not doing what it claims.</p>`
-        : '<p class="lede">None in the record.</p>'}
-    </section>` : ''}
+    ${thrustPanel(d)}
+
+    ${lowsPanel(d)}
 
     ${d.pivots && d.pivots.status === 'ok' ? `<section>
       <h2>Behaviour at turning points</h2>
@@ -777,6 +1279,9 @@ function render(d){
     <p class="foot">Every gauge is ranked against its own history rather than a fixed threshold,
       so the score answers “how unusual is this?”, not “how bad is this?”.
       A high reading is a statement about conditions, not a forecast.</p>`;
+  mountMain(d);
+  mountThrusts(d);
+  mountLows(d);
 }
 
 fetch('data.json?t=' + Date.now(), {cache:'no-store'})
