@@ -40,6 +40,8 @@ import pandas as pd
 
 import backtest as B
 import guide as G
+import lows as L
+import thrusts as T
 import validate as V
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,6 +49,9 @@ DATA_PATH = os.path.join(HERE, "docs", "data.json")
 # Per-day history of every gauge. Kept out of data.json so the page opens
 # fast; it is fetched only when a history panel is opened.
 GAUGES_PATH = os.path.join(HERE, "docs", "gauges.json")
+# Index prices back to 1950 for the low-finding section; also loaded only
+# when that chart is scrolled to.
+LOWS_PATH = os.path.join(HERE, "docs", "lows.json")
 
 PCTL_WINDOW = 756        # ~3 years of sessions for percentile ranking
 # Retention has to outlive the oldest turning point we test against, or the
@@ -102,12 +107,20 @@ YAHOO_SERIES = {
 # Fetch
 # ---------------------------------------------------------------------------
 
-def _yahoo(tickers: list[str], start: str = "2015-01-01") -> pd.DataFrame:
+def _yahoo(tickers: list[str], start: str = "2015-01-01", with_volume: bool = False):
     import yfinance as yf
     df = yf.download(tickers, start=start, progress=False,
                      auto_adjust=False, threads=True)
     close = df["Close"] if "Close" in df else df
-    return close if isinstance(close, pd.DataFrame) else close.to_frame()
+    close = close if isinstance(close, pd.DataFrame) else close.to_frame()
+    if not with_volume:
+        return close
+    # Volume comes with the same download, so the thrust gauges that count
+    # money rather than stocks cost nothing extra to fetch.
+    vol = df["Volume"] if "Volume" in df else None
+    if isinstance(vol, pd.Series):
+        vol = vol.to_frame()
+    return close, vol
 
 
 def fetch_cboe(errors: list) -> dict[str, pd.Series]:
@@ -171,6 +184,25 @@ def fetch_market(errors: list) -> dict[str, pd.Series]:
         errors.append("MOVE stale -- substituted 21d realised volatility of "
                       "long Treasuries")
     return out
+
+
+def fetch_long(errors: list) -> tuple[dict, dict]:
+    """Index closes and volumes back to 1950, for the low-finding conditions."""
+    try:
+        close, vol = _yahoo(list(L.LONG_TICKERS.values()), start=L.LONG_START,
+                            with_volume=True)
+    except Exception as exc:
+        errors.append(f"long index history failed: {type(exc).__name__}")
+        return {}, {}
+    px, vv = {}, {}
+    for key, tic in L.LONG_TICKERS.items():
+        if tic in close.columns and close[tic].notna().sum() > 300:
+            px[key] = close[tic].dropna()
+            if vol is not None and tic in vol.columns:
+                vv[key] = vol[tic].reindex(px[key].index)
+        else:
+            errors.append(f"long history: {tic} empty")
+    return px, vv
 
 
 def _fred(series_id: str, errors: list) -> pd.Series | None:
@@ -277,7 +309,8 @@ def membership_mask(intervals: pd.DataFrame, index: pd.DatetimeIndex,
 
 
 def compute_breadth(px: pd.DataFrame, mask: pd.DataFrame | None = None,
-                    errors: list | None = None) -> dict[str, pd.Series]:
+                    errors: list | None = None,
+                    vol: pd.DataFrame | None = None) -> dict[str, pd.Series]:
     """
     Every breadth series from member prices. Moving averages and 52-week
     highs use each stock's full price record (prices before it joined are
@@ -315,14 +348,34 @@ def compute_breadth(px: pd.DataFrame, mask: pd.DataFrame | None = None,
     hi52 = ((px >= hi) & live & hi.notna()).sum(axis=1)
     lo52 = ((px <= lo) & live & lo.notna()).sum(axis=1)
 
-    adv, dec, above20, hi52, lo52 = (s[keep] for s in (adv, dec, above20, hi52, lo52))
-    return {
+    # share of members closing at a 20-day high (the 20-day-highs thrust)
+    hi20 = px.rolling(20).max()
+    v20 = live & hi20.notna()
+    pct_hi20 = ((px >= hi20) & v20).sum(axis=1) / v20.sum(axis=1).replace(0, np.nan) * 100
+
+    adv, dec, above20, hi52, lo52, pct_hi20 = (
+        s[keep] for s in (adv, dec, above20, hi52, lo52, pct_hi20))
+    out = {
         "nhnl_line": (hi52 - lo52).cumsum().dropna(),
         "ad_line": (adv - dec).cumsum().dropna(),
         "pct_above_20": above20.dropna(),
         "nh_nl": (hi52 - lo52).dropna(),
         "adv_ratio": (adv / (adv + dec).replace(0, np.nan)).dropna(),
+        # raw counts, for the thrusts that sum them over several days
+        "adv": adv.astype(float), "dec": dec.astype(float),
+        "pct_hi20": pct_hi20.dropna(),
     }
+    if vol is not None:
+        # Shares traded in members that closed up, and down, each day.
+        v = vol.reindex(index=px.index, columns=px.columns).where(live).fillna(0)
+        up_vol = (v * (ret > 0)).sum(axis=1)[keep]
+        dn_vol = (v * (ret < 0)).sum(axis=1)[keep]
+        okv = (up_vol + dn_vol) > 0
+        if okv.mean() > 0.8:
+            out["up_vol"], out["dn_vol"] = up_vol[okv], dn_vol[okv]
+        else:
+            errors.append("breadth: volume missing on most days, volume thrusts skipped")
+    return out
 
 
 def universe_coverage(px: pd.DataFrame, mask: pd.DataFrame) -> dict:
@@ -489,7 +542,8 @@ def fetch_breadth(errors: list, spy: pd.Series | None = None
     try:
         universe = sorted(set(current) | (set(intervals["symbol"])
                                           if intervals is not None else set()))
-        px = _yahoo(universe, start=BREADTH_START).dropna(how="all", axis=1)
+        px, vol = _yahoo(universe, start=BREADTH_START, with_volume=True)
+        px = px.dropna(how="all", axis=1)
         if px.shape[1] < 100:
             raise RuntimeError(f"only {px.shape[1]} constituents returned")
         if intervals is not None:
@@ -499,7 +553,7 @@ def fetch_breadth(errors: list, spy: pd.Series | None = None
         else:
             mask = pd.DataFrame(px.columns.isin(current)[None, :].repeat(len(px), 0),
                                 index=px.index, columns=px.columns)
-        br = compute_breadth(px, mask, errors)
+        br = compute_breadth(px, mask, errors, vol=vol)
     except Exception as exc:
         errors.append(f"breadth failed: {exc}")
         return {}, {}
@@ -909,8 +963,12 @@ def historical_scores(m: dict, oas, br: dict,
     score = (num / den).dropna()
 
     n_live = present.sum(axis=1).reindex(score.index)
+    # the index price alongside, so the chart can show it on hover
+    px = (m["spy"].reindex(score.index) if m.get("spy") is not None
+          else pd.Series(np.nan, index=score.index))
     return [{"date": str(d.date()), "score": round(float(v), 1),
-             "n": int(n_live.loc[d])}
+             "n": int(n_live.loc[d]),
+             **({} if px.loc[d] != px.loc[d] else {"spy": round(float(px.loc[d]), 2)})}
             for d, v in score.items()]
 
 
@@ -1223,7 +1281,7 @@ def code_fingerprint() -> str:
     visible instead of leaving it to be inferred from behaviour.
     """
     h = hashlib.sha256()
-    for fn in ("risk_monitor.py", "validate.py", "backtest.py"):
+    for fn in ("risk_monitor.py", "validate.py", "backtest.py", "thrusts.py", "lows.py"):
         try:
             with open(os.path.join(HERE, fn), "rb") as f:
                 h.update(f.read())
@@ -1258,7 +1316,8 @@ def load_history() -> list:
 
 
 def assemble(m, oas, br, errors, backfill: bool = False,
-             breadth_detail: dict | None = None) -> dict:
+             breadth_detail: dict | None = None,
+             long: tuple | None = None) -> dict:
     notes: list = []
     ind = build_indicators(m, oas, br)
     score = composite_score(ind)
@@ -1293,7 +1352,9 @@ def assemble(m, oas, br, errors, backfill: bool = False,
         notes.append("history rebuild produced nothing -- kept stored readings")
 
     hist = [h for h in hist if h.get("date") != today]
-    hist.append({"date": today, "score": score, "regime": regime["name"]})
+    hist.append({"date": today, "score": score, "regime": regime["name"],
+                 **({"spy": round(float(m["spy"].iloc[-1]), 2)}
+                    if m.get("spy") is not None else {})})
 
     spy = m.get("spy")
     payload = {
@@ -1334,6 +1395,27 @@ def assemble(m, oas, br, errors, backfill: bool = False,
     for i in payload["indicators"]:
         if i["id"] in summaries:
             i["history"] = summaries[i["id"]]
+    # ---- breadth thrusts: every published one, and how many fired together
+    try:
+        payload["thrust_panel"] = T.thrust_report(br, spy)
+    except Exception as exc:
+        errors.append(f"thrusts failed: {type(exc).__name__}: {exc}")
+    if detail and br:
+        try:
+            detail["thrusts"] = T.chart_series(br, detail["dates"])
+        except Exception as exc:
+            errors.append(f"thrust charts failed: {type(exc).__name__}")
+    # ---- finding lows: price patterns on the indexes since 1950 ---------
+    if long and long[0]:
+        try:
+            lows, chart = L.report(*long)
+            if lows:
+                payload["lows"] = lows
+                chart["updated"] = payload["updated"]
+                payload["_lows"] = chart          # written to lows.json
+                payload["lows_file"] = "lows.json"
+        except Exception as exc:
+            errors.append(f"lows failed: {type(exc).__name__}: {exc}")
     if detail:
         detail["updated"] = payload["updated"]
         detail["build"] = payload["build"]
@@ -1362,6 +1444,10 @@ def assemble(m, oas, br, errors, backfill: bool = False,
 def write(payload: dict) -> None:
     os.makedirs(os.path.dirname(DATA_PATH), exist_ok=True)
     detail = payload.pop("_gauges", None)
+    lows_chart = payload.pop("_lows", None)
+    if lows_chart:
+        with open(LOWS_PATH, "w", encoding="utf-8") as f:
+            json.dump(lows_chart, f, ensure_ascii=False, separators=(",", ":"))
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1, default=str)
     if detail:
@@ -1387,13 +1473,14 @@ def main() -> int:
     m = fetch_market(errors)
     oas = fetch_fred(errors)
     br, bdetail = ({}, {}) if a.no_breadth else fetch_breadth(errors, m.get("spy"))
+    long = fetch_long(errors)
 
     if not m:
         print("no market data at all — aborting", file=sys.stderr)
         return 1
 
     payload = assemble(m, oas, br, errors, backfill=a.backfill,
-                       breadth_detail=bdetail)
+                       breadth_detail=bdetail, long=long)
     write(payload)
 
     print(f"score {payload['score']}  band {payload['band']}  "
@@ -1407,6 +1494,18 @@ def main() -> int:
     for s in payload["signals"]:
         if s["fired"]:
             print(f"  SIGNAL: {s['label']}")
+    lw = payload.get("lows") or {}
+    if lw:
+        print(f"lows: panic {lw['panic_share']}%  recovery {lw['recovery_share']}%  "
+              f"setup {'YES' if lw['setup_now'] else 'no'}  "
+              f"({len(lw['setups'])} past setups since {lw['since']})")
+    tp = payload.get("thrust_panel") or {}
+    if tp:
+        print(f"thrusts: {tp['confluence']['count']} of {tp['confluence']['of']} "
+              f"fired in the last {tp['window']} sessions")
+        for it in tp["items"]:
+            print(f"  {it['id']:<15} {it['display'] or '-':>7}  "
+                  f"{len(it['events'])} events, last {it['last_fired']}")
     for e in errors:
         print(f"  ! {e}", file=sys.stderr)
     return 0

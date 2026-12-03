@@ -129,6 +129,35 @@ loads only when a history panel is opened.
 
 ---
 
+## Breadth thrusts
+
+Six published thrust rules, each computed from the S&P 500 members since 2016
+(`thrusts.py`): Zweig, Whaley breadth, Whaley up-volume, Deemer breakaway
+momentum, Desmond/Lowry 90% days after a panic, and the 20-day-highs thrust.
+For each: today's reading, the trigger level, every past occurrence and what
+the index did 1, 3, 6 and 12 months later, next to the same figures for any
+day. On top sits the count of how many *different* thrusts fired within the
+last 21 sessions; three or more is shown as a cluster. Thresholds are the
+authors' originals and are deliberately not re-tuned.
+
+## Finding lows
+
+About forty price conditions on the S&P 500, Nasdaq, Nasdaq 100,
+semiconductors, Russell 2000 and VIX, written in the style of Milton Berg's
+reports ("declined 10% and held its low for 5 days", "5-day gain the biggest
+in 350 days", "VIX 3/45 deviation above 135%"). They need only index prices,
+so they are tested back to 1950 (`lows.py`, history in `docs/lows.json`).
+Split into panic signs (at the low) and recovery signs (after it); a setup is
+a third or more of each at once. Includes a precedent finder: past days with
+a similar set of active signs, and whether the market went below its low
+first. Every setting is round or quoted, fixed before looking at results.
+
+## Charts
+
+Every chart can be zoomed (mouse wheel, trackpad or pinch), moved (drag) and
+reset (double-click or "All"). Hover, or tap on a phone, to read the date,
+the index price and each value for that day.
+
 ## Checking it still works
 
 Run `python risk_monitor.py --selftest`. It needs no internet. It builds a fake
