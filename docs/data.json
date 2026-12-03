@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:30:41+00:00",
+ "updated": "2026-12-03T21:38:32+00:00",
  "build": "cfa0ae61",
  "score": 47.8,
  "band": "ELEVATED",
@@ -15,32 +15,32 @@
    "span": 9,
    "kind": "ema",
    "above": true,
-   "dist_pct": 0.91
+   "dist_pct": 0.9
   },
   {
    "span": 21,
    "kind": "ema",
    "above": true,
-   "dist_pct": 0.32
+   "dist_pct": 0.31
   },
   {
    "span": 50,
    "kind": "sma",
    "above": false,
-   "dist_pct": -2.04
+   "dist_pct": -2.05
   },
   {
    "span": 200,
    "kind": "sma",
    "above": true,
-   "dist_pct": 0.66
+   "dist_pct": 0.65
   }
  ],
  "indicators": [
   {
    "id": "defensive_rotation",
    "label": "Defensives vs index, 63d",
-   "value": 10.4761,
+   "value": 10.4896,
    "display": "+10.5%",
    "percentile": 100.0,
    "weight": 4,
@@ -245,9 +245,9 @@
   {
    "id": "vix",
    "label": "VIX level",
-   "value": 18.45,
-   "display": "18.45",
-   "percentile": 70.8,
+   "value": 18.46,
+   "display": "18.46",
+   "percentile": 70.9,
    "weight": 8,
    "note": "",
    "check": "Direction against price is what counts. VIX rising while the index also rises is rare and is worth stopping on.",
@@ -368,7 +368,7 @@
   {
    "id": "move",
    "label": "MOVE (rates volatility)",
-   "value": 92.7463,
+   "value": 92.7247,
    "display": "92.7",
    "percentile": 49.9,
    "weight": 8,
@@ -450,7 +450,7 @@
   {
    "id": "corr_spy_tlt",
    "label": "Stock/bond correlation, 63d",
-   "value": -0.0896,
+   "value": -0.0897,
    "display": "-0.09",
    "percentile": 45.5,
    "weight": 6,
@@ -573,9 +573,9 @@
   {
    "id": "ts_vix9d_vix",
    "label": "VIX9D / VIX near-term stress",
-   "value": 0.9751,
+   "value": 0.9745,
    "display": "0.975",
-   "percentile": 41.7,
+   "percentile": 41.5,
    "weight": 8,
    "note": "",
    "check": "Rising while price is flat means a dated event is being priced -- look for what is on the calendar rather than on the chart.",
@@ -737,9 +737,9 @@
   {
    "id": "ts_vix_vix3m",
    "label": "VIX / VIX3M term structure",
-   "value": 0.9084,
-   "display": "0.908",
-   "percentile": 23.4,
+   "value": 0.9089,
+   "display": "0.909",
+   "percentile": 23.6,
    "weight": 12,
    "note": "above 1.00 = backwardation, the classic risk-off trigger",
    "check": "Crossing 1.00 while the index is still near its highs is the meaningful case. Above 1.00 during an active selloff is normal and usually marks the panic, not the start of one.",
@@ -819,9 +819,9 @@
   {
    "id": "ad_confirmation",
    "label": "A/D confirmation gap, 252d",
-   "value": 26.5873,
+   "value": 26.9841,
    "display": "+27",
-   "percentile": 16.8,
+   "percentile": 16.3,
    "weight": 12,
    "note": "A/D line's rank minus the index's rank, same window",
    "check": "Negative means the index is higher in its own range than participation is in its own -- the textbook non-confirmation. Around zero means breadth is keeping up. Positive means participation is running ahead of price, which is healthy.",
@@ -901,7 +901,7 @@
   {
    "id": "vvix_vix",
    "label": "VVIX / VIX",
-   "value": 4.7794,
+   "value": 4.7768,
    "display": "4.78",
    "percentile": 8.7,
    "weight": 6,
@@ -942,7 +942,7 @@
   {
    "id": "concentration",
    "label": "Cap-weight vs equal-weight, 63d",
-   "value": -4.3367,
+   "value": -4.3484,
    "display": "-4.3%",
    "percentile": 6.2,
    "weight": 8,
@@ -1014,8 +1014,8 @@
   }
  ],
  "spx_proxy": {
-  "last": 739.27,
-  "pct_from_high": -5.11
+  "last": 739.18,
+  "pct_from_high": -5.12
  },
  "history": [
   {
@@ -17402,7 +17402,7 @@
    "date": "2026-12-03",
    "score": 47.8,
    "regime": "BULL",
-   "spy": 739.27
+   "spy": 739.18
   }
  ],
  "notes": [
@@ -29466,7 +29466,7 @@
   "state": "pullback",
   "label": "PULLBACK",
   "say": "5–10% below the one-year high",
-  "pct_from_high": -5.11,
+  "pct_from_high": -5.12,
   "days_since_high": 41,
   "range_position": 73.0,
   "band_42d": 12.9,
@@ -32922,7 +32922,7 @@
     "above20_month_ago": 84,
     "above200": 64,
     "median_3m": -3.5,
-    "vs_index_3m": 0.8,
+    "vs_index_3m": 0.9,
     "new_highs_20d": 19,
     "new_lows_20d": 4,
     "share_of_weak": 27,
@@ -33000,7 +33000,7 @@
     "above20_month_ago": 79,
     "above200": 58,
     "median_3m": -0.8,
-    "vs_index_3m": 3.5,
+    "vs_index_3m": 3.6,
     "new_highs_20d": 1,
     "new_lows_20d": 2,
     "share_of_weak": 4,
@@ -33109,7 +33109,7 @@
     "above20_month_ago": 100,
     "above200": 50,
     "median_3m": -2.3,
-    "vs_index_3m": 2.0,
+    "vs_index_3m": 2.1,
     "new_highs_20d": 0,
     "new_lows_20d": 1,
     "share_of_weak": 2,
@@ -33151,7 +33151,7 @@
     "above20_month_ago": 100,
     "above200": 40,
     "median_3m": -1.1,
-    "vs_index_3m": 3.2,
+    "vs_index_3m": 3.3,
     "new_highs_20d": 0,
     "new_lows_20d": 0,
     "share_of_weak": 2,
@@ -33181,7 +33181,7 @@
     "above20_month_ago": 50,
     "above200": 100,
     "median_3m": 8.6,
-    "vs_index_3m": 12.9,
+    "vs_index_3m": 13.0,
     "new_highs_20d": 0,
     "new_lows_20d": 0,
     "share_of_weak": 0,
@@ -33279,7 +33279,7 @@
    {
     "name": "Score change explainable",
     "status": "pass",
-    "detail": "score moved -0.2 overnight"
+    "detail": "score moved +0.0 overnight"
    },
    {
     "name": "Enough gauges reporting",
