@@ -231,6 +231,50 @@
   .v-worse{color:var(--danger)}
   @media (max-width:620px){ .lbox{grid-template-columns:1fr} }
 
+  /* ---- today in one look ---- */
+  .brief{background:#fff;border:2px solid var(--ink);padding:14px 18px 12px;margin:14px 0 8px}
+  .btitle{font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+  .btitle span{font-family:var(--mono);font-weight:500;letter-spacing:0;color:var(--muted);margin-left:8px}
+  .brow{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--rule)}
+  .bdot{width:12px;height:12px;border-radius:50%;margin-top:5px}
+  .bq{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ba{font-size:16px;font-weight:600;line-height:1.35;margin-top:2px}
+  .bm{font-size:13px;color:var(--ink);opacity:.85;margin-top:3px;line-height:1.5}
+  .bgo{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;text-decoration:none;margin-top:4px}
+  .bgo:hover{color:var(--ink)}
+  .bfoot{border-top:1px solid var(--rule);padding-top:8px;font-size:12px;color:var(--muted)}
+  .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+  .jump a{font-family:var(--mono);font-size:11px;border:1px solid var(--rule);background:#fff;padding:3px 9px;color:var(--ink);text-decoration:none}
+  .jump a:hover{border-color:var(--ink)}
+  h2.part{font-family:var(--display);font-size:20px;letter-spacing:0;text-transform:none;color:var(--ink);
+          border-top:2px solid var(--ink);padding-top:14px;margin-top:38px;font-weight:700}
+  h2.part small{display:block;font-family:var(--body,inherit);font-size:13px;font-weight:400;color:var(--muted);margin-top:4px;letter-spacing:0}
+  details.drawer{border:1px solid var(--rule);background:#fff;margin:10px 0;padding:0 14px}
+  details.drawer > summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:13.5px;list-style:none}
+  details.drawer > summary::-webkit-details-marker{display:none}
+  details.drawer > summary::before{content:'▸ ';color:var(--muted)}
+  details.drawer[open] > summary::before{content:'▾ '}
+  details.drawer > summary span{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px}
+  details.drawer[open]{padding-bottom:12px}
+  details.drawer section{margin-top:0}
+  details.drawer > section > h2:first-child{display:none}
+  @media (max-width:620px){ .brow{grid-template-columns:14px 1fr} .bgo{grid-column:2} }
+
+  .trendsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:12.5px}
+  .trendsplit > div{border:1px solid var(--rule);background:#fff;padding:8px 10px;line-height:1.55;opacity:.7}
+  .trendsplit > div.now{border:2px solid var(--ink);opacity:1}
+  @media (max-width:620px){ .trendsplit{grid-template-columns:1fr} }
+
+  .bottom{border-left:4px solid var(--ink);background:#fff;padding:10px 14px;margin:8px 0 14px;font-size:14px;line-height:1.55}
+  .bottom > b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .vchip{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 6px;margin-top:3px;border:1px solid var(--rule);color:var(--muted)}
+  .vchip.better{border-color:var(--calm);color:var(--calm)}
+  .vchip.worse{border-color:var(--danger);color:var(--danger)}
+  .newbie p{font-size:13.5px;line-height:1.55}
+  .gloss{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:13px;margin:8px 0}
+  .gloss dt{font-weight:600} .gloss dd{margin:0;color:var(--ink);opacity:.85}
+  @media (max-width:620px){ .gloss{grid-template-columns:1fr} .gloss dd{margin-bottom:6px} }
+
   @media (max-width:620px){
     .guide div{grid-template-columns:1fr;gap:0}
     .guide b{display:block;margin-top:4px}
@@ -751,7 +795,7 @@ function thrustPanel(d){
   const nameOf = id => (T.items.find(x => x.id === id) || {}).name || id;
   const cc = C.count >= T.cluster_min ? C_CALM : C.count ? C_CAUTION : 'var(--muted)';
   const summary = T.items.map(it => { const [cls, say] = thrStatus(it, T); const s = it.stats;
-    return `<tr><td class="lbl"><span class="tdot ${cls}"></span>${it.name}<span class="sub">${say}</span></td>
+    return `<tr><td class="lbl"><span class="tdot ${cls}"></span>${it.name}<span class="sub">${say}</span>${vsChip(vsRandom(s, b))}</td>
       <td>${thrUnit(it, it.value)}</td><td>${thrUnit(it, it.threshold)}</td>
       <td>${it.last_fired || '–'}</td><td>${s.n}</td>
       <td>${pctOf(s.pos126, s.done126)}</td><td>${pc(s.med126)}</td>
@@ -771,13 +815,10 @@ function thrustPanel(d){
       + (s.done252 >= 3 ? ` Twelve months later: higher in <b>${s.pos252}%</b> of ${s.done252}, typical ${pc(s.med252)}
        (any day ${b.pos252}%, ${pc(b.med252)}).` : '');
 
-  return `<section id="thrusts">
-    <h2>Breadth thrusts</h2>
-    <p class="lede">A thrust is a short burst where nearly everything rises at once — the market
-      flipping from heavy selling to heavy buying within days. Each of these is a published rule
-      from a different researcher. The idea behind Milton Berg's work is that <b>one</b> of these
-      firing is interesting, while <b>several different ones firing within a few weeks</b> is the
-      rare event. That count is the first thing below.</p>
+  return `<section id="thrusts" style="margin-top:8px">
+    <p class="lede">A thrust is a few days where nearly every stock rises — the market flipping from
+      heavy selling to heavy buying. One firing is interesting; <b>three or more different ones within
+      a month</b> is the rare event. <b>Look at the number below.</b></p>
 
     <div class="conf">
       <div class="cnum" style="color:${cc}">${C.count}<small>of ${C.of}</small></div>
@@ -796,7 +837,11 @@ function thrustPanel(d){
       different thrusts fired within a month. Middle: one row per thrust, a dot each time it fired.
       Bottom: how many were lit on each day.</p>
 
-    <h3 class="sh">All six at a glance</h3>
+    <details class="drawer"><summary>How each thrust has done since ${since}<span>${(() => {
+        const ok = T.items.filter(it => vsRandom(it.stats, b)[0] === 'better').map(it => it.name);
+        return ok.length ? `beat a random day a year later: ${ok.join(', ')}` : 'none clearly beat a random day a year later'; })()}</span></summary>
+    <p class="lede">Each row: how often the index was higher 6 and 12 months after the thrust fired, compared
+      with the last row, a random day. The coloured label under each name is the verdict.</p>
     <div class="tbl"><table>
       <tr><th>Thrust</th><th>Today</th><th>Needs</th><th>Last fired</th><th>Times</th>
           <th>Higher 6 months later</th><th>Typical 6-month change</th>
@@ -807,20 +852,26 @@ function thrustPanel(d){
     </table></div>
     <p class="stamp" style="margin-top:6px">A thrust only earns attention if its row is clearly better
       than “any day”. The index rises most of the time, so “higher a year later” on its own proves little.</p>
+    </details>
 
-    <h3 class="sh">Clusters: ${T.cluster_min}+ different thrusts within ${T.window} sessions</h3>
+    <details class="drawer"><summary>Every past cluster (${T.cluster_min}+ thrusts within ${T.window} sessions)<span>${(C.events||[]).length} since ${since} · ${vsRandom(C.stats, b, 126)[1]} 6 months later</span></summary>
     ${clusters.length ? evTable(clusters, ['Date', 'Which fired', 'lbl', r => r.ids.map(nameOf).join(', ')])
       : `<p class="lede">None since ${since}.</p>`}
     ${clusters.length ? `<p class="stamp" style="margin-top:6px">${verdictLine(C.stats)}</p>` : ''}
+    </details>
 
-    <h3 class="sh">Each thrust on its own</h3>
-    <p class="lede">Open one to see the rule in plain words, its full history chart, and every time it fired.</p>
+    <details class="drawer"><summary>The six rules one by one<span>plain-words rule, chart and every firing</span></summary>
     ${T.items.map(it => { const [cls, say] = thrStatus(it, T);
       return `<details class="thr" data-thrust="${it.id}">
       <summary><span class="tdot ${cls}"></span><span class="tn">${it.name}</span>
         <span class="tby">${it.author}</span>
-        <span class="tnow">${thrUnit(it, it.value)} · needs ${it.unit==='×'?'':'>'}${thrUnit(it, it.threshold)} · ${say}</span></summary>
+        <span class="tnow">${thrUnit(it, it.value)} · needs ${it.unit==='×'?'':'>'}${thrUnit(it, it.threshold)} · ${say} · record: ${vsRandom(it.stats, b)[1]}</span></summary>
       <div class="tbody">
+        ${bottomLine(`${it.fired_today ? 'It fired <b>today</b>.' : it.sessions_since != null && it.sessions_since < T.window
+            ? `It fired <b>${it.sessions_since} sessions ago</b>.` : it.armed ? '<b>Not fired, but the set-up is in place</b> — it could fire within days.'
+            : `<b>Quiet.</b> Today ${thrUnit(it, it.value)}, it needs ${thrUnit(it, it.threshold)}.`}
+          Fired ${it.stats.n} time${it.stats.n===1?'':'s'} since ${since}; a year later its record is
+          <b>${vsRandom(it.stats, b)[1]}</b>${it.stats.done252 ? ` (${it.stats.pos252}% higher vs ${b.pos252}%)` : ''}.`)}
         <div class="guide">
           <div><b>The rule</b>${it.rule}</div>
           <div><b>In plain words</b>${it.plain}</div>
@@ -832,6 +883,7 @@ function thrustPanel(d){
           : `<p class="lede">Never fired since ${since}.</p>`}
         <p class="stamp" style="margin-top:6px">${it.events.length ? verdictLine(it.stats) : ''}</p>
       </div></details>`; }).join('')}
+    </details>
 
     <p class="foot">Built from the S&amp;P 500 members since ${since}. Every rule was designed on the
       whole NYSE, so on this narrower large-cap list the original thresholds fire somewhat more or less
@@ -937,19 +989,27 @@ function lowsPanel(d){
   const libBase = `<tr class="base"><td>Any day since ${since}</td><td></td><td></td><td></td>
       <td>${b.undercut}%</td><td>${b.pos252}%</td><td>${pc(b.med252)}</td></tr>`;
 
-  return `<section id="lows">
-    <h2>Finding lows</h2>
-    <p class="lede">${L.n_conditions} price conditions on the S&amp;P 500, Nasdaq, Nasdaq 100,
-      semiconductors, Russell 2000 and VIX, in the style of Milton Berg's reports — “declined 10% and
-      held its low for 5 days”, “5-day gain the biggest in 350 days”. They need only index prices, so
-      they are tested back to ${since}, not just 2016. They come in two kinds:
-      <b>panic</b> signs, which show up at or near a low, and <b>recovery</b> signs, which show up after
-      it. Panic alone also happens on the way down; the thing to look for is both together.</p>
+  const su = L.setup_stats_up || {}, sd = L.setup_stats_down || {};
+  return `<section id="lows" style="margin-top:8px">
+    <p class="lede">${L.n_conditions} yes/no price checks in the style of Milton Berg's reports.
+      <b>Panic</b> signs show up at a low, <b>recovery</b> signs after it. Panic alone also happens on the
+      way down — <b>what matters is both together</b>. Look at the verdict in the box.</p>
 
     <div class="lbox">
       ${box('Panic signs active', P, L.panic_of, L.panic_share, 'p')}
       ${box('Recovery signs active', R, L.recovery_of, L.recovery_share, 'r')}
-      <div class="lv">${verdict}<div class="stamp" style="margin-top:4px">as of ${L.as_of}</div></div>
+      <div class="lv">${verdict}
+        ${L.setups.length ? `<div class="trendsplit">
+          <div class="${L.uptrend_now?'now':''}"><b>Setups in an uptrend</b> (200-day average rising)${L.uptrend_now?' ← today':''}<br>
+            went below the low first: <b>${su.undercut ?? '–'}%</b> of ${su.undercut_n||0} ·
+            higher a year later: <b>${su.pos252 ?? '–'}%</b></div>
+          <div class="${L.uptrend_now?'':'now'}"><b>Setups in a bear market</b> (200-day average falling)${L.uptrend_now?'':' ← today'}<br>
+            went below the low first: <b>${sd.undercut ?? '–'}%</b> of ${sd.undercut_n||0} ·
+            higher a year later: <b>${sd.pos252 ?? '–'}%</b></div>
+        </div>
+        <div class="stamp" style="margin-top:6px">Any day since ${since}: ${b.undercut}% went below a recent
+          low within 3 months, ${b.pos252}% higher a year later. Small samples — a guide, not proof.</div>` : ''}
+        <div class="stamp" style="margin-top:4px">as of ${L.as_of}</div></div>
     </div>
 
     <div class="zc-host" id="zc-lows"><div class="rd">chart loads when you scroll here…</div></div>
@@ -957,7 +1017,7 @@ function lowsPanel(d){
       began. Below: the share of panic signs and of recovery signs active each day; a setup needs both
       above the dashed line (${L.setup_share}%). Zoom in on any crash to see how the two lines took turns.</p>
 
-    <h3 class="sh">Past days that looked like today</h3>
+    <details class="drawer"><summary>Past days that looked like today<span>${(L.precedents||[]).length ? `${L.precedents.length} found · ${L.precedent_stats.undercut}% went below the low first` : 'none'}</span></summary>
     ${L.precedents && L.precedents.length ? `
       <p class="lede">Days in the record with at least ${L.sim_min}% of today's signs in common
         (counting only signs that could be measured back then), one per episode, most similar first.</p>
@@ -967,16 +1027,23 @@ function lowsPanel(d){
       <p class="stamp" style="margin-top:6px">${statLine(L.precedent_stats, 'these precedents')}</p>`
     : `<p class="lede">${L.precedent_note ? 'Fewer than three signs are active today, so there is nothing to match.'
         : 'No day in the record looked enough like today.'}</p>`}
+    </details>
 
-    <h3 class="sh">Every setup since ${since}: panic and recovery together</h3>
-    ${L.setups.length ? `<div class="tbl"><table>${head(['Began','Panic / recovery'])}
-      ${L.setups.slice().reverse().map(r => `<tr><td>${r.date}</td><td>${r.panic}% / ${r.recovery}%</td>${out(r)}</tr>`).join('')}
+    <details class="drawer"><summary>Every setup since ${since}<span>${L.setups.length} of them · the uptrend ones did best</span></summary>
+    <p class="lede">Every time panic and recovery showed up together. Red “bear market” rows are where most of
+      the failures are; the uptrend rows are the closer comparison when the 200-day average is rising.</p>
+    ${L.setups.length ? `<div class="tbl"><table>${head(['Began','Trend'])}
+      ${L.setups.slice().reverse().map(r => `<tr><td>${r.date}</td><td>${r.uptrend==null?'–':r.uptrend?'uptrend':'<span class="v-worse">bear market</span>'}</td>${out(r)}</tr>`).join('')}
     </table></div>
     <p class="stamp" style="margin-top:6px">${statLine(L.setup_stats, 'setups')} A setup within
       ${L.episode_gap} sessions of the previous one counts as the same event.</p>`
     : '<p class="lede">None in the record.</p>'}
+    </details>
 
-    <details class="more" style="margin-top:16px"><summary>all ${L.n_conditions} conditions and how each one did on its own</summary>
+    <details class="drawer"><summary>All ${L.n_conditions} checks one by one<span>how each did on its own</span></summary>
+    <p class="lede">No single check is reliable alone — that is why the page counts them. Panic checks fire
+      while the low is still being made, so they <i>should</i> show a high “went below the low” share; recovery
+      checks should show a low one. Rows marked “← today” are on right now.</p>
       <h3 class="sh">Panic signs</h3><div class="tbl"><table>${libHead}${lib('panic')}${libBase}</table></div>
       <h3 class="sh">Recovery signs</h3><div class="tbl"><table>${libHead}${lib('recovery')}${libBase}</table></div>
       <p class="stamp" style="margin-top:6px">A condition that is on for several weeks counts once.
@@ -1136,6 +1203,194 @@ function sectorPanel(d){
   </section>`;
 }
 
+
+// ---------------------------------------------------------------------------
+// "Today in one look": the three questions the page answers, one line each,
+// with a link down to the evidence. Everything below this is backup.
+// ---------------------------------------------------------------------------
+function brief(d){
+  const b = band(d.score), t = d.topping || {}, L = d.lows, T = d.thrust_panel;
+  const row = (color, q, a, more, href) => `<div class="brow">
+      <span class="bdot" style="background:${color}"></span>
+      <div><div class="bq">${q}</div><div class="ba">${a}</div>
+        ${more ? `<div class="bm">${more}</div>` : ''}</div>
+      <a class="bgo" href="#${href}">details ↓</a></div>`;
+
+  // 1 -- stress and tops
+  const topHot = t.score != null && t.score >= 60;
+  const r1 = row(b.color, 'How stressed is the market?',
+    `Stress ${d.score} — ${b.key.toLowerCase()}${t.score != null ? ` · topping risk ${t.score}` : ''}`,
+    `${b.say} ${t.score == null ? '' : topHot
+      ? 'Topping risk is high: the inside of the market is weakening while the surface looks calm — the pattern before past tops.'
+      : 'Topping risk is low: no sign of the quiet weakening that comes before tops.'}`, 'p-stress');
+
+  // 2 -- is a low forming?
+  let r2 = '';
+  if(L && L.library){
+    const su = L.setup_stats_up || {}, sd = L.setup_stats_down || {};
+    const trendSay = L.uptrend_now
+      ? `The S&amp;P's 200-day average is still rising, so this is a correction inside an uptrend.`
+      : `The S&amp;P's 200-day average is falling — this looks like a bear market, not a dip.`;
+    const grp = L.uptrend_now ? su : sd;
+    const hist = grp && grp.undercut_n >= 3
+      ? ` Past setups in ${L.uptrend_now ? 'an uptrend' : 'a bear market'}: the market went back below its low first in
+         <b>${grp.undercut}%</b> of ${grp.undercut_n}, and was higher a year later in <b>${grp.pos252}%</b>.` : '';
+    const [c, a, m] = L.setup_now
+      ? [C_CALM, 'Yes — panic and recovery signs are showing up together (a “setup”)', trendSay + hist]
+      : L.panic_now.length && !L.recovery_now.length
+      ? [C_CAUTION, 'Not yet — there is panic, but no recovery signs', 'Panic alone also happens while prices keep falling. ' + trendSay]
+      : L.panic_now.length
+      ? [C_CAUTION, 'Possibly — some panic and some recovery, not enough of both', trendSay]
+      : ['var(--track)', 'No — nothing low-like is happening', 'This only matters after a sell-off.'];
+    r2 = row(c, 'Is a market low forming?', a, m, 'p-lows');
+  }
+
+  // 3 -- thrusts
+  let r3 = '';
+  if(T && T.items){
+    const C = T.confluence, armed = T.items.filter(x => x.armed).map(x => x.name);
+    const nm = id => (T.items.find(x => x.id === id) || {}).name;
+    const a = C.count >= T.cluster_min ? `${C.count} of ${C.of} fired in the last month — a cluster`
+      : C.count ? `${C.count} of ${C.of} fired in the last month (${C.ids.map(nm).join(', ')})`
+      : `None of the ${C.of} fired in the last month`;
+    const m = (armed.length ? `Waiting for the thrust: ${armed.join(', ')}. ` : '')
+      + 'Since 2016 these have been a weaker guide than the low-finding signs above.';
+    r3 = row(C.count >= T.cluster_min ? C_CALM : C.count || armed.length ? C_CAUTION : 'var(--track)',
+      'Has a breadth thrust fired?', a, m, 'p-thrusts');
+  }
+
+  return `<div class="brief">
+    <div class="btitle">Today in one look <span>${String(d.updated).slice(0,10)}</span></div>
+    ${r1}${r2}${r3}
+    <div class="bfoot">Start here. Each line links to its section; the sections only explain
+      and back up these three answers. None of this is a forecast — it says what history did
+      after similar days.</div>
+  </div>
+  ${newcomer()}
+  <nav class="jump">
+    <a href="#p-stress">1 Stress</a><a href="#p-lows">2 Lows</a><a href="#p-thrusts">3 Thrusts</a>
+    <a href="#p-gauges">4 Behind the score</a><a href="#p-trust">5 Can I trust it?</a></nav>`;
+}
+
+// ---------------------------------------------------------------------------
+// Conclusions: every part opens with a "bottom line" written from the numbers,
+// so a reader who opens nothing still leaves with the answer.
+// ---------------------------------------------------------------------------
+const bottomLine = html => `<div class="bottom"><b>Bottom line</b><div>${html}</div></div>`;
+// how a set of past cases compares with a random day, in words
+function vsRandom(s, b, h){
+  h = h || 252;
+  const n = s && s['done'+h];
+  if(!n || n < 5) return ['few', `too few past cases to judge (${n||0})`];
+  const dp = s['pos'+h] - b['pos'+h], dm = (s['med'+h] ?? 0) - (b['med'+h] ?? 0);
+  if(dp >= 5 && dm >= 0) return ['better', 'better than a random day'];
+  if(dp >= 5) return ['same', 'higher more often than a random day, but smaller gains'];
+  if(dp <= -5 || (dp <= 0 && dm < 0)) return ['worse', 'no better than a random day'];
+  return ['same', 'about the same as a random day'];
+}
+const vsChip = v => `<span class="vchip ${v[0]}">${v[1]}</span>`;
+
+function stressBottom(d){
+  const b = band(d.score), t = d.topping || {}, ps = d.price_state || {}, h0 = (d.history||[])[0];
+  const hiS = d.score >= 60, hiT = t.score != null && t.score >= 60, loT = t.score == null || t.score < 40;
+  const combo = hiS && hiT ? 'stressed <i>and</i> weakening underneath — the riskiest combination this page knows.'
+    : hiS && loT ? 'a market that has been shaken, not one quietly rolling over. Sell-offs look like this, and it is where lows form.'
+    : !hiS && hiT ? 'calm on the surface, weakening underneath — the classic picture before a top.'
+    : d.score >= 35 ? 'some nerves, but no sign of a top. Nothing here calls for action on its own.'
+    : 'calm, with no warning signs.';
+  return bottomLine(`Stress is <b>${b.key.toLowerCase()}</b> at ${d.score}${d.score_percentile!=null?` — higher than
+      ${d.score_percentile}% of days since ${h0?yr(h0.date):'the start'}`:''}.
+    ${t.score!=null?`Topping risk is <b>${hiT?'high':loT?'low':'middling'}</b> at ${t.score}.`:''}
+    ${ps.label?`The index is ${Math.abs(ps.pct_from_high)}% below its one-year high (${ps.label.toLowerCase()}),`:''}
+    and the long-term trend is ${d.regime && d.regime.trend_up ? 'up' : 'down'}.
+    <br><b>Read together:</b> ${combo}`);
+}
+
+function lowsBottom(d){
+  const L = d.lows; if(!L || !L.library) return '';
+  const b = L.baseline, g = L.uptrend_now ? (L.setup_stats_up||{}) : (L.setup_stats_down||{}), P = L.precedent_stats || {};
+  if(!L.setup_now){
+    return bottomLine(L.panic_now.length && !L.recovery_now.length
+      ? `Panic signs are on, recovery signs are not. In the past this is where prices often <b>kept falling</b> —
+         the thing to wait for is recovery signs joining in.`
+      : L.panic_now.length ? `Some panic and some recovery, but not enough of both for a setup. Watch whether recovery signs keep adding up.`
+      : `No sell-off is underway, so this part has nothing to say today. It matters after drops.`);
+  }
+  const retest = u => u == null ? 'hard to judge' : u <= b.undercut - 5 ? `less likely than after a random day (${u}% vs ${b.undercut}%)`
+    : u >= b.undercut + 5 ? `more likely than usual (${u}% vs ${b.undercut}%)` : `about as likely as usual (roughly one in three)`;
+  const good = [...new Set(L.setups.filter(r => r.r252 != null && r.r252 >= 20).map(r => r.date.slice(0,4)))];
+  const goodYears = good.length > 7 ? good.slice(0,3).concat(good.slice(-4)) : good;
+  return bottomLine(`<b>A setup is active</b>: panic and recovery signs together — the pattern that showed up near
+      most big lows since ${yr(L.since)}${goodYears.length ? ` (${goodYears.join(', ')} among them)` : ''}, but also during
+      bear-market rallies that failed.
+      ${g.undercut_n >= 3 ? `The trend is still ${L.uptrend_now?'up':'down'}, and of the ${g.undercut_n} earlier setups
+      ${L.uptrend_now?'in an uptrend':'in a bear market'}, <b>${g.undercut}%</b> went back below the low first and
+      <b>${g.pos252}%</b> were higher a year later (a random day: ${b.undercut}% and ${b.pos252}%).` : ''}
+      ${P.undercut_n >= 3 ? `Of the ${P.undercut_n} past days most like today, ${P.undercut}% went below the low first.` : ''}
+      <br><b>What history suggests:</b> the low is probably in or close, and a retest of it is
+      ${retest(g.undercut_n >= 3 ? g.undercut : P.undercut)}.`);
+}
+
+function thrustBottom(d){
+  const T = d.thrust_panel; if(!T || !T.items) return '';
+  const C = T.confluence, b = T.baseline, armed = T.items.filter(x => x.armed).map(x => x.name);
+  const vc = vsRandom(C.stats, b, 126);
+  let best = null;
+  T.items.forEach(it => { const s = it.stats; if(s.done252 >= 5){ const e = s.pos252 - b.pos252 + (s.med252 - b.med252)/5;
+    if(!best || e > best.e) best = {it, e}; } });
+  return bottomLine(`${C.count >= T.cluster_min ? `<b>A cluster is on</b>: ${C.count} different thrusts fired within a month.`
+      : C.count ? `<b>${C.count} of ${C.of}</b> fired in the last month — not a cluster.` : `<b>None fired</b> in the last month.`}
+    ${armed.length ? `Set-ups are in place for ${armed.join(' and ')}: if those thrusts fire in the next days, that is the confirmation part 2 would want.` : ''}
+    <br><b>How much weight:</b> since ${yr(T.since)}, a cluster has been <b>${vc[1]}</b> six months later
+    (${C.stats.pos126 ?? '–'}% higher vs ${b.pos126}%). So use thrusts as a confirming check on part 2, not as a signal on their own.
+    ${best ? `Best single record: ${best.it.name}.` : ''}`);
+}
+
+function gaugesBottom(d){
+  const fams = {}; d.indicators.forEach(i => { const f = i.family || 'Other';
+    fams[f] = Math.max(fams[f] ?? 0, i.percentile); });
+  const order = Object.entries(fams).sort((a,b) => b[1]-a[1]);
+  const loud = order.filter(x => x[1] >= 70), hot = d.indicators.filter(i => i.percentile >= 70).length;
+  const fired = d.signals.filter(s => s.fired).map(s => s.label);
+  return bottomLine(`The stress score is an average of ${d.indicators.length} gauges, each ranked against its own last
+    three years. ${hot} are in the top third right now.
+    ${loud.length ? `The noise is coming from <b>${loud.map(x => `${x[0].toLowerCase()} (${Math.round(x[1])})`).join(', ')}</b>${
+      order.length > loud.length ? `; ${order.filter(x => x[1] < 70).map(x => x[0].toLowerCase()).join(', ')} are quiet` : ''}.` : 'No family is stretched.'}
+    ${fired.length ? `Yes/no signals firing: ${fired.join(', ')}.` : 'No yes/no signal is firing.'}
+    <br>Open these only to see <i>why</i> part 1 reads what it does.`);
+}
+
+function trustBottom(d){
+  const p = d.pivots, e = d.events;
+  if(!(p && p.status === 'ok') && !(e && e.status === 'ok')) return '';
+  return bottomLine(`${p && p.status === 'ok' ? `Since ${yr(p.history_from)} the score reacted usefully at
+      <b>${p.lows_useful} of ${p.lows_tested}</b> major lows and <b>${p.tops_useful} of ${p.tops_tested}</b> tops.` : ''}
+    ${e && e.status === 'ok' ? `It flagged <b>${e.episodes_flagged} of ${e.episodes_testable}</b> known stress episodes,
+      but ${Math.round(e.false_alarm_share*100)}% of its high readings came outside them.` : ''}
+    <br><b>In short:</b> good at recognising stress and lows, ${p && p.tops_useful/p.tops_tested >= .7 ? 'and decent' : 'weaker'} at tops —
+    which is why topping risk is shown separately.`);
+}
+
+function newcomer(){
+  return `<details class="drawer newbie"><summary>New here? What this page is, in one minute</summary>
+    <p>Every evening a script downloads US stock-market data, recalculates everything and rebuilds this page.
+      It asks three questions about the S&amp;P 500, the main US index: <b>how stressed is the market</b>,
+      <b>is a low forming</b>, and <b>has a breadth thrust fired</b>. The box above gives today's answers;
+      each numbered part below explains one of them and ends with the evidence, which you can open if you want it.</p>
+    <dl class="gloss">
+      <dt>Percentile</dt><dd>How today ranks against the past. 90 = higher than 90% of past days.</dd>
+      <dt>Stress score</dt><dd>0–100. Averages many gauges (volatility, credit, breadth…). High = fear; it peaks near lows, not tops.</dd>
+      <dt>Topping risk</dt><dd>0–100. The inside of the market weakening while the surface looks calm — what tends to come before tops.</dd>
+      <dt>Setup</dt><dd>Panic signs (crash days, VIX spikes) and recovery signs (the low holding, strong days) at the same time.</dd>
+      <dt>Breadth thrust</dt><dd>A few days where nearly every stock rises together. Rare, and historically near the start of rallies.</dd>
+      <dt>200-day average</dt><dd>The average price over about the last 10 months. Rising = long-term uptrend.</dd>
+      <dt>Went below the low first</dt><dd>Within 3 months the index fell under its recent low before recovering — a “retest”.</dd>
+      <dt>A random day</dt><dd>The comparison for every table: what happened after <i>any</i> day. A signal only matters if it beats this.</dd>
+    </dl>
+    <p class="stamp">Nothing here is advice. It shows what happened after similar days in the past; the future can differ.</p>
+  </details>`;
+}
+
 function render(d){
   window.GFILE = d.gauge_file || 'gauges.json';
   const b = band(d.score);
@@ -1157,6 +1412,11 @@ function render(d){
       </div>` : `<div class="trust ok"><strong>Self-checks passed.</strong>
         <span class="ck">${q.checks.length} checks — values possible, feeds current, gauges agree.</span></div>`}
 
+    ${brief(d)}
+
+    <h2 class="part" id="p-stress">1 · How stressed is the market?
+      <small>The main score, topping risk, and their history. Read the number, then the chart.</small></h2>
+    ${stressBottom(d)}
     <div class="read${untrusted?' dim':''}">
       <div class="score" style="color:${b.color}">${d.score}<small>${b.key}</small>
         ${d.score_percentile!=null?`<small class="pctl">${d.score_percentile} pctl of record</small>`:''}
@@ -1173,27 +1433,27 @@ function render(d){
       </div>
     </div>
 
-    <section>
-      <h2>Where this sits historically</h2>
-      <p class="lede">The whole record, with the bands the score is read against.
-        Turning points are marked so you can see what the monitor was doing when
-        price actually changed direction.</p>
-      ${historyPanel(d)}
-    </section>
 
-    <section>
-      <h2>What is loud right now</h2>
-      <p class="lede">Each bar is that gauge's position within its own last three years —
-        far right means today is near the most extreme reading it has produced in that window.
-        Grouped by family, loudest family first — the shape of which families are lit
-        matters more than any single bar. Under each gauge: what it measures, what to read it
-        against, the combination that means something, and the reading that looks alarming but is not.
-        The last one matters most —
-        the reading on its own is only half of the information.
-        A <span class="stale thin">thin history</span> tag means that gauge is ranked against
-        less than two years of data. <span class="inv clip">at scale limit</span> means the value
-        has run past the end of its scale, so the bar has stopped moving and only the raw
-        number still carries information.</p>
+    <div style="margin-top:14px">${historyPanel(d)}</div>
+
+    <h2 class="part" id="p-lows">2 · Is a market low forming?
+      <small>Price patterns on the big indexes, tested back to 1950.</small></h2>
+    ${lowsBottom(d)}
+    ${lowsPanel(d)}
+
+    <h2 class="part" id="p-thrusts">3 · Has a breadth thrust fired?
+      <small>Six published “everything rises at once” rules, on the S&amp;P 500 stocks since 2016.</small></h2>
+    ${thrustBottom(d)}
+    ${thrustPanel(d)}
+
+    <h2 class="part" id="p-gauges">4 · Behind the score
+      <small>The ingredients of the stress score.</small></h2>
+    ${gaugesBottom(d)}
+    <details class="drawer"><summary>Every gauge, loudest first<span>${hot} of ${d.indicators.length} in the top third of their range</span></summary>
+      <p class="lede">Each bar is that gauge's position within its own last three years — far right means
+        near its most extreme reading in that window. “Show history” under a gauge opens its chart.
+        <span class="stale thin">thin history</span> = ranked on under two years;
+        <span class="inv clip">at scale limit</span> = only the raw number still moves.</p>
       ${(()=>{
         const fams={};
         d.indicators.forEach(i=>{(fams[i.family||'Other']=fams[i.family||'Other']||[]).push(i);});
@@ -1208,14 +1468,10 @@ function render(d){
               <span class="famnum">${hi}</span></div>
             <ul class="ladder">${g.map(rung).join('')}</ul></div>`;}).join('');
       })()}
-    </section>
-
-    ${sectorPanel(d)}
-
-    <section>
-      <h2>Signals</h2>
-      <p class="lede">These are yes/no conditions, not opinions. One firing alone is noise;
-        several at once is the thing to notice.</p>
+    </details>
+    <details class="drawer"><summary>Breadth by sector</summary>${sectorPanel(d)}</details>
+    <details class="drawer"><summary>Yes/no signals<span>${fired.length ? fired.length + ' firing' : 'nothing firing'}</span></summary>
+      <p class="lede">One firing alone is noise; several at once is the thing to notice.</p>
       <div>${d.signals.map(s => `
         <div class="sig ${s.fired?'on':'off'} ${good.has(s.id)?'good':''}">
           <span class="dot"></span>
@@ -1223,12 +1479,12 @@ function render(d){
             <div class="mean">${s.meaning}</div></div>
         </div>`).join('')}</div>
       ${fired.length ? '' : '<p class="lede" style="margin-top:14px">Nothing is firing today.</p>'}
-    </section>
+    </details>
 
-    ${thrustPanel(d)}
-
-    ${lowsPanel(d)}
-
+    <h2 class="part" id="p-trust">5 · Can I trust it?
+      <small>How the score behaved at past turning points and in known stress episodes.</small></h2>
+    ${trustBottom(d)}
+    <details class="drawer"><summary>Turning points and track record</summary>
     ${d.pivots && d.pivots.status === 'ok' ? `<section>
       <h2>Behaviour at turning points</h2>
       <p class="lede">${d.pivots.note}</p>
@@ -1265,6 +1521,8 @@ function render(d){
         — but only these nine episodes are tested, so real stress that is not on the
         list counts against it here. Treat it as a ceiling on the false-alarm rate.`:''}` : ''}</p>
     </section>` : ''}
+
+    </details>
 
     ${d.notes && d.notes.length ? `<p class="foot" style="margin-top:22px">${d.notes.join(' · ')}</p>` : ''}
 
