@@ -275,6 +275,45 @@
   .gloss dt{font-weight:600} .gloss dd{margin:0;color:var(--ink);opacity:.85}
   @media (max-width:620px){ .gloss{grid-template-columns:1fr} .gloss dd{margin-bottom:6px} }
 
+  /* ---- app layout: menu on the left, one section at a time ---- */
+  .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+  .side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--ink);color:#E6EBF1;padding:22px 0 40px}
+  .brand{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:16px;
+         padding:0 20px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .ngroup{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8A99AD;padding:18px 20px 6px}
+  .nitem{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 17px;text-decoration:none;color:inherit;
+         font-size:14px;border-left:3px solid transparent}
+  .nitem:hover{background:rgba(255,255,255,.06)}
+  .nitem.on{background:rgba(255,255,255,.10);border-left-color:#fff;font-weight:600}
+  .ndot{width:8px;height:8px;border-radius:50%;flex:none;background:rgba(255,255,255,.15)}
+  .nb{margin-left:auto;font-family:var(--mono);font-size:11px;color:#B8C4D3;white-space:nowrap}
+  .nsub{display:none;padding:2px 0 8px}
+  .nsub.open{display:block}
+  .nsub a{display:block;padding:4px 18px 4px 40px;font-size:12.5px;color:#AEBACA;text-decoration:none;line-height:1.35}
+  .nsub a:hover{color:#fff;background:rgba(255,255,255,.04)}
+  .main{padding:22px 34px 72px;min-width:0;max-width:1120px;width:100%}
+  .main header{position:sticky;top:0;z-index:20;background:var(--ground);padding-top:6px}
+  .main header h1{letter-spacing:.04em;text-transform:none;font-size:22px}
+  .menubtn{display:none;font-family:var(--mono);font-size:12px;border:1px solid var(--ink);background:#fff;padding:4px 10px;cursor:pointer}
+  .view[hidden], .view-foot[hidden], .trust[hidden]{display:none}
+  [id^=sub-], [id^=rule-], [id^=zc-], [id^=fam-]{scroll-margin-top:76px}
+  .view > h2.part:first-child{border-top:none;margin:4px 0 10px;padding-top:0;font-size:0}
+  .view > h2.part:first-child small{font-size:13.5px;margin-top:0}
+  .view[data-view=sectors] > section > h2:first-child{display:none}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:14px 0}
+  .tile{display:block;background:#fff;border:1px solid var(--rule);padding:12px 14px;text-decoration:none;font-size:12.5px;color:var(--muted)}
+  .tile b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+  .tile:hover{border-color:var(--ink)}
+  @media (max-width:860px){
+    .shell{grid-template-columns:1fr}
+    .side{position:fixed;left:0;top:0;bottom:0;height:auto;width:280px;z-index:60;transform:translateX(-102%);
+          transition:transform .18s ease;box-shadow:none}
+    .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(14,20,27,.35)}
+    .menubtn{display:inline-block}
+    .main{padding:12px 14px 60px}
+    .main header h1{font-size:17px}
+  }
+
   @media (max-width:620px){
     .guide div{grid-template-columns:1fr;gap:0}
     .guide b{display:block;margin-top:4px}
@@ -290,12 +329,19 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Risk Monitor</h1>
-    <span class="stamp" id="stamp">loading…</span>
-  </header>
-  <div id="app"></div>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Sections">
+    <div class="brand">Risk Monitor</div>
+    <nav id="nav"></nav>
+  </aside>
+  <main class="main">
+    <header>
+      <button type="button" class="menubtn" id="menubtn" aria-label="Open menu">☰ Menu</button>
+      <h1 id="vtitle">Risk Monitor</h1>
+      <span class="stamp" id="stamp">loading…</span>
+    </header>
+    <div id="app"></div>
+  </main>
 </div>
 
 <script>
@@ -556,7 +602,8 @@ function zchart(host, cfg){
     const pps = iwNow() / Math.max(1, i1 - i0), out = [];
     const D = cfg.dates;
     if(21*pps < 20){                                   // years
-      const every = 252*pps < 34 ? 2 : 1;
+      const need = 44 / Math.max(1e-6, 252*pps);
+      const every = [1,2,5,10,20,50].find(x => x >= need) || 50;
       for(let k=Math.max(1,k0);k<=k1;k++){ const y = +D[k].slice(0,4);
         if(D[k].slice(0,4) !== D[k-1].slice(0,4) && y % every === 0) out.push([k, String(y)]); }
     } else if(5*pps < 48){                             // months
@@ -1214,7 +1261,7 @@ function brief(d){
       <span class="bdot" style="background:${color}"></span>
       <div><div class="bq">${q}</div><div class="ba">${a}</div>
         ${more ? `<div class="bm">${more}</div>` : ''}</div>
-      <a class="bgo" href="#${href}">details ↓</a></div>`;
+      <a class="bgo" href="#${href}">open →</a></div>`;
 
   // 1 -- stress and tops
   const topHot = t.score != null && t.score >= 60;
@@ -1222,7 +1269,7 @@ function brief(d){
     `Stress ${d.score} — ${b.key.toLowerCase()}${t.score != null ? ` · topping risk ${t.score}` : ''}`,
     `${b.say} ${t.score == null ? '' : topHot
       ? 'Topping risk is high: the inside of the market is weakening while the surface looks calm — the pattern before past tops.'
-      : 'Topping risk is low: no sign of the quiet weakening that comes before tops.'}`, 'p-stress');
+      : 'Topping risk is low: no sign of the quiet weakening that comes before tops.'}`, 'stress');
 
   // 2 -- is a low forming?
   let r2 = '';
@@ -1242,7 +1289,7 @@ function brief(d){
       : L.panic_now.length
       ? [C_CAUTION, 'Possibly — some panic and some recovery, not enough of both', trendSay]
       : ['var(--track)', 'No — nothing low-like is happening', 'This only matters after a sell-off.'];
-    r2 = row(c, 'Is a market low forming?', a, m, 'p-lows');
+    r2 = row(c, 'Is a market low forming?', a, m, 'lows');
   }
 
   // 3 -- thrusts
@@ -1256,20 +1303,24 @@ function brief(d){
     const m = (armed.length ? `Waiting for the thrust: ${armed.join(', ')}. ` : '')
       + 'Since 2016 these have been a weaker guide than the low-finding signs above.';
     r3 = row(C.count >= T.cluster_min ? C_CALM : C.count || armed.length ? C_CAUTION : 'var(--track)',
-      'Has a breadth thrust fired?', a, m, 'p-thrusts');
+      'Has a breadth thrust fired?', a, m, 'thrusts');
   }
 
   return `<div class="brief">
     <div class="btitle">Today in one look <span>${String(d.updated).slice(0,10)}</span></div>
     ${r1}${r2}${r3}
-    <div class="bfoot">Start here. Each line links to its section; the sections only explain
-      and back up these three answers. None of this is a forecast — it says what history did
+    <div class="bfoot">Start here. Each line opens its section in the menu on the left; the sections
+      explain and back up these three answers. None of this is a forecast — it says what history did
       after similar days.</div>
   </div>
   ${newcomer()}
-  <nav class="jump">
-    <a href="#p-stress">1 Stress</a><a href="#p-lows">2 Lows</a><a href="#p-thrusts">3 Thrusts</a>
-    <a href="#p-gauges">4 Behind the score</a><a href="#p-trust">5 Can I trust it?</a></nav>`;
+  <div class="tiles">
+    <a class="tile" href="#stress"><b>Stress</b>score, topping risk and their history</a>
+    <a class="tile" href="#lows"><b>Lows</b>panic and recovery signs since 1950</a>
+    <a class="tile" href="#thrusts"><b>Thrusts</b>six breadth-thrust rules since 2016</a>
+    <a class="tile" href="#gauges"><b>Gauges</b>every ingredient of the score</a>
+    <a class="tile" href="#trust"><b>Track record</b>can the score be trusted?</a>
+  </div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -1357,7 +1408,7 @@ function gaugesBottom(d){
     ${loud.length ? `The noise is coming from <b>${loud.map(x => `${x[0].toLowerCase()} (${Math.round(x[1])})`).join(', ')}</b>${
       order.length > loud.length ? `; ${order.filter(x => x[1] < 70).map(x => x[0].toLowerCase()).join(', ')} are quiet` : ''}.` : 'No family is stretched.'}
     ${fired.length ? `Yes/no signals firing: ${fired.join(', ')}.` : 'No yes/no signal is firing.'}
-    <br>Open these only to see <i>why</i> part 1 reads what it does.`);
+    <br>This page is the <i>why</i> behind the stress number.`);
 }
 
 function trustBottom(d){
@@ -1371,8 +1422,8 @@ function trustBottom(d){
     which is why topping risk is shown separately.`);
 }
 
-function newcomer(){
-  return `<details class="drawer newbie"><summary>New here? What this page is, in one minute</summary>
+function newcomer(page){
+  return `<details class="drawer newbie" ${page?'open':''}><summary>New here? What this page is, in one minute</summary>
     <p>Every evening a script downloads US stock-market data, recalculates everything and rebuilds this page.
       It asks three questions about the S&amp;P 500, the main US index: <b>how stressed is the market</b>,
       <b>is a low forming</b>, and <b>has a breadth thrust fired</b>. The box above gives today's answers;
@@ -1390,6 +1441,89 @@ function newcomer(){
     <p class="stamp">Nothing here is advice. It shows what happened after similar days in the past; the future can differ.</p>
   </details>`;
 }
+
+// ---------------------------------------------------------------------------
+// Left menu and views: one section on screen at a time. The address bar
+// remembers where you are (#lows, #thrusts/rule-zweig …), so links, the back
+// button and bookmarks all work.
+// ---------------------------------------------------------------------------
+let NAVDEF = [];
+function buildNav(d){
+  const L = d.lows, T = d.thrust_panel, b = band(d.score);
+  const hot = d.indicators.filter(i => i.percentile >= 70).length;
+  const fired = d.signals.filter(s => s.fired).length;
+  const lowsBadge = !L ? null : L.setup_now ? ['setup', C_CALM] : L.panic_now.length ? ['panic', C_CAUTION] : ['quiet', null];
+  const C = T && T.confluence;
+  NAVDEF = [
+    {v: 'overview', label: 'Today in one look'},
+    {group: 'The three questions'},
+    {v: 'stress', label: 'Stress', title: 'How stressed is the market?', badge: [String(d.score), b.color],
+     subs: [['Today’s reading', 'sub-stress-read'], ['History chart', 'sub-stress-chart']]},
+    L && {v: 'lows', label: 'Is a low forming?', title: 'Is a market low forming?', badge: lowsBadge,
+     subs: [['Today’s signs', 'sub-lows-today'], ['Chart since ' + yr(L.since), 'zc-lows'],
+            ['Past days like today', 'sub-lows-prec'], ['Every setup', 'sub-lows-setups'], ['All checks', 'sub-lows-checks']]},
+    T && {v: 'thrusts', label: 'Breadth thrusts', title: 'Has a breadth thrust fired?',
+     badge: [`${C.count}/${C.of}`, C.count >= T.cluster_min ? C_CALM : T.items.some(x => x.armed) ? C_CAUTION : null],
+     subs: [['How many fired', 'sub-thr-count'], ['Chart', 'zc-thr-overview'], ['Record vs a random day', 'sub-thr-table'],
+            ['Past clusters', 'sub-thr-clusters']].concat(T.items.map(it => ['· ' + it.name, 'rule-' + it.id]))},
+    {group: 'Behind the score'},
+    {v: 'gauges', label: 'Gauges', title: 'Every gauge behind the score', badge: [`${hot} hot`, hot ? C_CAUTION : null],
+     subs: [...new Set(d.indicators.map(i => i.family || 'Other'))].map(f => [f, 'fam-' + f.toLowerCase()])},
+    {v: 'sectors', label: 'Sectors', title: 'Breadth by sector'},
+    {v: 'signals', label: 'Yes/no signals', title: 'Yes/no signals', badge: fired ? [`${fired} on`, C_CALM] : null},
+    {group: 'About'},
+    {v: 'trust', label: 'Can I trust it?', title: 'Can I trust it?'},
+    {v: 'about', label: 'What this page is', title: 'What this page is'},
+  ].filter(Boolean);
+  document.getElementById('nav').innerHTML = NAVDEF.map(n => n.group
+    ? `<div class="ngroup">${n.group}</div>`
+    : `<a class="nitem" href="#${n.v}" data-v="${n.v}">
+         ${n.badge && n.badge[1] ? `<span class="ndot" style="background:${n.badge[1]}"></span>` : '<span class="ndot"></span>'}
+         <span>${n.label}</span>${n.badge ? `<span class="nb">${n.badge[0]}</span>` : ''}</a>
+       ${n.subs ? `<div class="nsub" data-for="${n.v}">${n.subs.map(([t, id]) =>
+          `<a href="#${n.v}/${id}">${t}</a>`).join('')}</div>` : ''}`).join('');
+  // clicking the link you are already on should still jump
+  document.querySelectorAll('#nav a, .brief a, .tiles a').forEach(a => a.addEventListener('click', () => {
+    if(a.getAttribute('href') === location.hash) route(); }));
+  // ids the sub-links point at
+  const tag = (sel, id) => { const el = document.querySelector(sel); if(el) el.id = id; };
+  tag('[data-view=stress] .read', 'sub-stress-read');
+  tag('#lows .lbox', 'sub-lows-today');
+  const ld = document.querySelectorAll('#lows details.drawer');
+  if(ld[0]) ld[0].id = 'sub-lows-prec'; if(ld[1]) ld[1].id = 'sub-lows-setups'; if(ld[2]) ld[2].id = 'sub-lows-checks';
+  tag('#thrusts .conf', 'sub-thr-count');
+  const td = document.querySelectorAll('#thrusts details.drawer');
+  if(td[0]) td[0].id = 'sub-thr-table'; if(td[1]) td[1].id = 'sub-thr-clusters'; if(td[2]) td[2].id = 'sub-thr-rules';
+  document.querySelectorAll('details.thr').forEach(x => x.id = 'rule-' + x.dataset.thrust);
+  document.querySelectorAll('[data-view=gauges] .fam').forEach(x => {
+    const t = x.querySelector('.famhead span'); if(t) x.id = 'fam-' + t.textContent.trim().toLowerCase(); });
+  route();
+}
+
+function route(){
+  const [v0, sub] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const views = [...document.querySelectorAll('.view')];
+  const v = views.some(x => x.dataset.view === v0) ? v0 : 'overview';
+  views.forEach(x => { x.hidden = x.dataset.view !== v; });
+  document.querySelectorAll('.view-foot').forEach(f => { f.hidden = !(v === 'overview' || v === 'about'); });
+  const ok = document.querySelector('.trust.ok'); if(ok) ok.hidden = v !== 'overview';
+  document.querySelectorAll('.nitem').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  document.querySelectorAll('.nsub').forEach(x => x.classList.toggle('open', x.dataset.for === v));
+  const def = NAVDEF.find(n => n.v === v) || {};
+  document.getElementById('vtitle').textContent = def.title || 'Risk Monitor';
+  document.getElementById('side').classList.remove('open');
+  const el = sub && document.getElementById(sub);
+  if(el){
+    for(let p = el; p; p = p.parentElement) if(p.tagName === 'DETAILS') p.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({behavior: 'smooth', block: 'start'}));
+  } else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  const side = document.getElementById('side');
+  if(e.target.closest('#menubtn')){ side.classList.toggle('open'); return; }
+  if(side.classList.contains('open') && !e.target.closest('#side')) side.classList.remove('open');
+});
 
 function render(d){
   window.GFILE = d.gauge_file || 'gauges.json';
@@ -1412,9 +1546,12 @@ function render(d){
       </div>` : `<div class="trust ok"><strong>Self-checks passed.</strong>
         <span class="ck">${q.checks.length} checks — values possible, feeds current, gauges agree.</span></div>`}
 
+    <div class="view" data-view="overview">
     ${brief(d)}
+    </div>
 
-    <h2 class="part" id="p-stress">1 · How stressed is the market?
+    <div class="view" data-view="stress">
+    <h2 class="part">How stressed is the market?
       <small>The main score, topping risk, and their history. Read the number, then the chart.</small></h2>
     ${stressBottom(d)}
     <div class="read${untrusted?' dim':''}">
@@ -1434,22 +1571,27 @@ function render(d){
     </div>
 
 
-    <div style="margin-top:14px">${historyPanel(d)}</div>
+    <div style="margin-top:14px" id="sub-stress-chart">${historyPanel(d)}</div>
+    </div>
 
-    <h2 class="part" id="p-lows">2 · Is a market low forming?
+    <div class="view" data-view="lows">
+    <h2 class="part">Is a market low forming?
       <small>Price patterns on the big indexes, tested back to 1950.</small></h2>
     ${lowsBottom(d)}
     ${lowsPanel(d)}
+    </div>
 
-    <h2 class="part" id="p-thrusts">3 · Has a breadth thrust fired?
+    <div class="view" data-view="thrusts">
+    <h2 class="part">Has a breadth thrust fired?
       <small>Six published “everything rises at once” rules, on the S&amp;P 500 stocks since 2016.</small></h2>
     ${thrustBottom(d)}
     ${thrustPanel(d)}
+    </div>
 
-    <h2 class="part" id="p-gauges">4 · Behind the score
-      <small>The ingredients of the stress score.</small></h2>
+    <div class="view" data-view="gauges">
+    <h2 class="part">Every gauge behind the score
+      <small>The ingredients of the stress score, loudest first.</small></h2>
     ${gaugesBottom(d)}
-    <details class="drawer"><summary>Every gauge, loudest first<span>${hot} of ${d.indicators.length} in the top third of their range</span></summary>
       <p class="lede">Each bar is that gauge's position within its own last three years — far right means
         near its most extreme reading in that window. “Show history” under a gauge opens its chart.
         <span class="stale thin">thin history</span> = ranked on under two years;
@@ -1468,10 +1610,17 @@ function render(d){
               <span class="famnum">${hi}</span></div>
             <ul class="ladder">${g.map(rung).join('')}</ul></div>`;}).join('');
       })()}
-    </details>
-    <details class="drawer"><summary>Breadth by sector</summary>${sectorPanel(d)}</details>
-    <details class="drawer"><summary>Yes/no signals<span>${fired.length ? fired.length + ' firing' : 'nothing firing'}</span></summary>
-      <p class="lede">One firing alone is noise; several at once is the thing to notice.</p>
+    </div>
+
+    <div class="view" data-view="sectors">
+    <h2 class="part">Breadth by sector
+      <small>Which parts of the market are carrying it, and which are breaking down.</small></h2>
+    ${sectorPanel(d)}
+    </div>
+
+    <div class="view" data-view="signals">
+    <h2 class="part">Yes/no signals
+      <small>${fired.length ? fired.length + ' firing today' : 'Nothing firing today'}. One firing alone is noise; several at once is the thing to notice.</small></h2>
       <div>${d.signals.map(s => `
         <div class="sig ${s.fired?'on':'off'} ${good.has(s.id)?'good':''}">
           <span class="dot"></span>
@@ -1479,12 +1628,12 @@ function render(d){
             <div class="mean">${s.meaning}</div></div>
         </div>`).join('')}</div>
       ${fired.length ? '' : '<p class="lede" style="margin-top:14px">Nothing is firing today.</p>'}
-    </details>
+    </div>
 
-    <h2 class="part" id="p-trust">5 · Can I trust it?
+    <div class="view" data-view="trust">
+    <h2 class="part">Can I trust it?
       <small>How the score behaved at past turning points and in known stress episodes.</small></h2>
     ${trustBottom(d)}
-    <details class="drawer"><summary>Turning points and track record</summary>
     ${d.pivots && d.pivots.status === 'ok' ? `<section>
       <h2>Behaviour at turning points</h2>
       <p class="lede">${d.pivots.note}</p>
@@ -1522,8 +1671,15 @@ function render(d){
         list counts against it here. Treat it as a ceiling on the false-alarm rate.`:''}` : ''}</p>
     </section>` : ''}
 
-    </details>
+    </div>
 
+    <div class="view" data-view="about">
+    <h2 class="part">What this page is<small>A one-minute introduction and the words it uses.</small></h2>
+    ${newcomer(true)}
+    </div>
+
+
+    <div class="view-foot">
     ${d.notes && d.notes.length ? `<p class="foot" style="margin-top:22px">${d.notes.join(' · ')}</p>` : ''}
 
     ${d.demo ? `<div class="warn"><strong>This is sample data.</strong>
@@ -1536,7 +1692,9 @@ function render(d){
 
     <p class="foot">Every gauge is ranked against its own history rather than a fixed threshold,
       so the score answers “how unusual is this?”, not “how bad is this?”.
-      A high reading is a statement about conditions, not a forecast.</p>`;
+      A high reading is a statement about conditions, not a forecast.</p>
+    </div>`;
+  buildNav(d);
   mountMain(d);
   mountThrusts(d);
   mountLows(d);
