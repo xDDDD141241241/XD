@@ -715,8 +715,14 @@ def indicator_specs(m: dict, fr: dict, br: dict) -> list[dict]:
         # stale against it.
         last = min(fr[k].index[-1] for k in ("fed_assets", "tga", "rrp"))
         idx = pd.date_range(fr["fed_assets"].index[0], last, freq="D")
-        parts = [fr[k].reindex(idx).ffill() for k in ("fed_assets", "tga", "rrp")]
-        netliq = (parts[0] - parts[1] / 1000 - parts[2] / 1000).dropna()
+        # Everything in billions before subtracting. FRED sends the balance
+        # sheet and the Treasury account in millions and reverse repo in
+        # billions; dividing the last two by 1000 (as this used to) shrank them
+        # to near nothing, so the gauge only tracked the size of the balance
+        # sheet and missed every swing in the Treasury account.
+        parts = [P.to_billions(fr[k]).reindex(idx).ffill()
+                 for k in ("fed_assets", "tga", "rrp")]
+        netliq = (parts[0] - parts[1] - parts[2]).dropna()
         _spec(out, "net_liquidity", "Fed net liquidity, 63d change",
               netliq.pct_change(63) * 100, 4, invert=True, fmt="{:+.1f}%",
               max_lag=12,
