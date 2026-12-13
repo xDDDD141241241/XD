@@ -63,6 +63,8 @@ def synth(n=1400, seed=3, crisis=False):
         m["xlu"].iloc[tail] *= 1.04
         m["xlp"].iloc[tail] *= 1.03
 
+    _plumbing_inputs(fred, idx, seed, crisis)
+
     if crisis:
         # Degrade only the tail. Percentiles rank the latest value against its
         # OWN history, so shifting a whole series does nothing -- a mistake
@@ -83,6 +85,89 @@ def synth(n=1400, seed=3, crisis=False):
         _thrust_inputs(br, rng)
 
     return m, fred, br
+
+
+def _plumbing_inputs(fred, idx, seed, crisis):
+    """
+    Funding-plumbing feeds in the units FRED uses. A separate random stream,
+    so adding them leaves every other synthetic series exactly as it was.
+    Weekly and monthly series are thinned to their real cadence.
+    """
+    rng = np.random.default_rng(seed + 100)
+    n = len(idx)
+    weds = idx[idx.weekday == 2]
+    walk = lambda base, vol: pd.Series(base + np.cumsum(rng.normal(0, vol, n)), index=idx)
+    fred["reserves"] = walk(3.2e6, 8000.0).clip(lower=1e6).reindex(weds)   # millions
+    fred["bank_assets"] = walk(26000.0, 20.0).reindex(weds)                  # billions
+    fred["sofr"] = walk(4.30, 0.004)
+    fred["iorb"] = pd.Series(4.40, index=idx)
+    fred["srf"] = pd.Series(np.where(rng.random(n) < 0.03, 5.0, 0.0), index=idx)
+    # millions, with a 2020-style spike early on -- the full FRED record has
+    # one, and that is how the unit is recognised
+    sw = pd.Series(rng.uniform(100, 600, n), index=idx)
+    sw.iloc[60:110] = 400000.0
+    fred["swaplines"] = sw.reindex(weds)
+    months = pd.date_range(idx[0], idx[-1], freq="MS")
+    fred["fr10"] = pd.Series(3.2 + rng.normal(0, .05, len(months)), index=months)
+    fred["de10"] = pd.Series(2.6 + rng.normal(0, .05, len(months)), index=months)
+    fred["eurusd_basis"] = pd.Series([-2.0, -1.5, -1.0], index=idx[-21::10])
+    if crisis:
+        t = idx[-30:]
+        fred["reserves"].loc[fred["reserves"].index >= t[0]] *= 0.80
+        fred["sofr"].loc[t] = 4.62
+        fred["srf"].loc[t] = 40.0
+        fred["swaplines"].loc[fred["swaplines"].index >= t[0]] = 60000.0
+        fred["eurusd_basis"] = pd.Series([-2.0, -9.0, -14.0], index=idx[-21::10])
+
+
+def plumbing_checks(R) -> bool:
+    """
+    The plumbing gauges are display only. They must never move the stress
+    score or its history, a crisis in them must read red and calm must read
+    green, and units arriving in millions must be read as millions.
+    """
+    import plumbing as Pl
+    ok = True
+    m, fr, br = synth(crisis=False)
+    bare = {k: v for k, v in fr.items() if k in
+            ("hy_oas", "ccc_oas", "bb_oas", "nfci", "fed_assets", "tga", "rrp")}
+    with_p = R.assemble(m, fr, br, [])
+    without = R.assemble(m, bare, br, [])
+    if with_p["score"] != without["score"]:
+        print("FAIL: plumbing gauges moved the stress score"); ok = False
+    if [h["score"] for h in with_p["history"]] != [h["score"] for h in without["history"]]:
+        print("FAIL: plumbing gauges changed the score history"); ok = False
+    if with_p.get("top_history") != without.get("top_history"):
+        print("FAIL: plumbing gauges changed topping risk"); ok = False
+    calm = with_p.get("plumbing") or {}
+    crisis = R.assemble(*synth(crisis=True), []).get("plumbing") or {}
+    print(f"plumbing: calm tone {calm.get('tone')}, crisis tone {crisis.get('tone')}; "
+          f"units {calm.get('units')}")
+    if calm.get("tone") != "green":
+        print("FAIL: calm plumbing did not read green:", calm.get("summary")); ok = False
+    if crisis.get("tone") != "red":
+        print("FAIL: plumbing crisis did not read red:", crisis.get("summary")); ok = False
+    cush = {i["id"]: i for i in with_p["indicators"]}.get("reserve_cushion")
+    if not cush or not 9 < cush["value"] < 16:
+        print("FAIL: reserve cushion units misread:", cush and cush["value"]); ok = False
+    if any(i.get("scored") for i in with_p["indicators"] if i["id"] in Pl.PLUMBING_IDS):
+        print("FAIL: a plumbing gauge is marked as scored"); ok = False
+    # hand-typed file: comments, a correction and a future-dated typo
+    import os, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "manual.csv")
+        with open(path, "w") as f:
+            f.write("# note\ndate,series,value,source\n"
+                    "2026-01-05,eurusd_basis_3m,-4,x\n2026-01-05,eurusd_basis_3m,-3,fixed\n"
+                    "2999-01-01,eurusd_basis_3m,-50,typo\nnot-a-date,eurusd_basis_3m,1,x\n")
+        errs: list = []
+        got = Pl.load_manual(errs, path)
+        b = got.get("eurusd_basis")
+        if b is None or len(b) != 1 or float(b.iloc[-1]) != -3.0:
+            print("FAIL: manual file not read as intended:", b); ok = False
+        if not any("could not be read" in e for e in errs):
+            print("FAIL: a bad line in the manual file went unreported"); ok = False
+    return ok
 
 
 def _thrust_inputs(br, rng):
@@ -222,6 +307,7 @@ def run_selftest() -> int:
     if st.get("state") != "range_high":
         print("FAIL: a stall just under the high was not read as range-bound"); ok = False
 
+    ok = plumbing_checks(R) and ok
     ok = membership_checks(R) and ok
     ok = thrust_checks(R) and ok
     ok = lows_checks() and ok

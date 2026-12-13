@@ -266,6 +266,14 @@
   @media (max-width:620px){ .trendsplit{grid-template-columns:1fr} }
 
   .bottom{border-left:4px solid var(--ink);background:#fff;padding:10px 14px;margin:8px 0 14px;font-size:14px;line-height:1.55}
+  .plumb{border-left:4px solid var(--ink);background:#fff;padding:10px 14px;margin:6px 0 10px;font-size:14px;line-height:1.55}
+  .plumb > b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .plumb ul{list-style:none;margin:8px 0 2px;padding:0;font-size:12.5px}
+  .plumb li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--track)}
+  .plumb li i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .plumb li span.r{color:var(--muted);font-size:11.5px;display:block}
+  .plumb li em{font-style:normal;font-family:var(--mono);white-space:nowrap}
+  .plumb .why{color:var(--muted);font-size:12px;margin-top:6px}
   .bottom > b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
   .vchip{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 6px;margin-top:3px;border:1px solid var(--rule);color:var(--muted)}
   .vchip.better{border-color:var(--calm);color:var(--calm)}
@@ -1175,7 +1183,7 @@ function sparkline(hist){
 function rung(i){
   const c = colorFor(i.percentile);
   return `<li class="rung">
-    <div class="name">${i.label}${i.stale ? ' <span class="stale">stale</span>' : ''}${i.thin_history ? ' <span class="stale thin">thin history</span>' : ''}${i.inverted ? ' <span class="inv" title="the raw number runs the other way: lower readings mean more concern">lower = worse</span>' : ''}${i.clipped ? ` <span class="inv clip" title="value is past the end of this gauge's scale (${i.scale_lo} to ${i.scale_hi}), so the bar cannot move further">at scale limit</span>` : ''}${i.plain ? `<span class="note">${i.plain}</span>` : (i.note ? `<span class="note">${i.note}</span>` : '')}
+    <div class="name">${i.label}${i.scored === false ? ' <span class="inv" title="shown and charted, but not part of the stress score">not in score</span>' : ''}${i.stale ? ' <span class="stale">stale</span>' : ''}${i.thin_history ? ' <span class="stale thin">thin history</span>' : ''}${i.inverted ? ' <span class="inv" title="the raw number runs the other way: lower readings mean more concern">lower = worse</span>' : ''}${i.clipped ? ` <span class="inv clip" title="value is past the end of this gauge's scale (${i.scale_lo} to ${i.scale_hi}), so the bar cannot move further">at scale limit</span>` : ''}${i.plain ? `<span class="note">${i.plain}</span>` : (i.note ? `<span class="note">${i.note}</span>` : '')}
       ${(i.compare||i.worry||i.ignore) ? `<div class="guide">
         ${i.compare?`<div><b>Read against</b>${i.compare}</div>`:''}
         ${i.worry?`<div class="w"><b>Worry when</b>${i.worry}</div>`:''}
@@ -1306,11 +1314,23 @@ function brief(d){
       'Has a breadth thrust fired?', a, m, 'thrusts');
   }
 
+  // 4 -- funding plumbing (display only)
+  let r4 = '';
+  const P = d.plumbing;
+  if(P && P.items){
+    const lit = P.items.filter(x => x.light === 'red' || x.light === 'amber').length;
+    r4 = row(LIGHT[P.tone] || 'var(--track)', 'Is the funding plumbing OK?',
+      P.tone === 'green' ? 'Yes — cash is plentiful and dollar funding is easy'
+        : P.tone === 'amber' ? `Mostly — ${lit} of ${P.items.length} gauges on watch`
+        : `Strained — ${P.items.filter(x => x.light === 'red').length} of ${P.items.length} gauges red`,
+      P.summary + ' Context only: not part of the stress score.', 'gauges/fam-liquidity');
+  }
+
   return `<div class="brief">
     <div class="btitle">Today in one look <span>${String(d.updated).slice(0,10)}</span></div>
-    ${r1}${r2}${r3}
+    ${r1}${r2}${r3}${r4}
     <div class="bfoot">Start here. Each line opens its section in the menu on the left; the sections
-      explain and back up these three answers. None of this is a forecast — it says what history did
+      explain and back up these answers. None of this is a forecast — it says what history did
       after similar days.</div>
   </div>
   ${newcomer()}
@@ -1328,6 +1348,22 @@ function brief(d){
 // so a reader who opens nothing still leaves with the answer.
 // ---------------------------------------------------------------------------
 const bottomLine = html => `<div class="bottom"><b>Bottom line</b><div>${html}</div></div>`;
+// Gauges that make up the stress score. Display-only gauges (the funding
+// plumbing, weight 0) are on the page but never counted as part of the score.
+const scoredOf = d => d.indicators.filter(i => i.scored !== false);
+const LIGHT = {green: C_CALM, amber: C_CAUTION, red: C_DANGER, missing: 'var(--track)'};
+// The funding-plumbing check: one sentence plus a traffic light per gauge.
+function plumbingBox(P){
+  if(!P || !P.items) return '';
+  const tone = LIGHT[P.tone] || C_INK;
+  return `<div class="plumb" style="border-left-color:${tone}"><b>Funding plumbing — bottom line</b>
+    <div>${P.summary}</div>
+    <ul>${P.items.map(x => `<li><i style="background:${LIGHT[x.light]||'var(--track)'}"></i>
+      <div>${x.label ? x.label.split(' (')[0] : x.id + ' — no data tonight'}${x.stale ? ' <span class="stale">stale</span>' : ''}
+        <span class="r">${x.rule}${x.as_of ? ` · as of ${x.as_of}` : ''}</span></div>
+      <em>${x.display || '–'}</em></li>`).join('')}</ul>
+    <div class="why">${P.why}</div></div>`;
+}
 // how a set of past cases compares with a random day, in words
 function vsRandom(s, b, h){
   h = h || 252;
@@ -1401,13 +1437,15 @@ function gaugesBottom(d){
   const fams = {}; d.indicators.forEach(i => { const f = i.family || 'Other';
     fams[f] = Math.max(fams[f] ?? 0, i.percentile); });
   const order = Object.entries(fams).sort((a,b) => b[1]-a[1]);
-  const loud = order.filter(x => x[1] >= 70), hot = d.indicators.filter(i => i.percentile >= 70).length;
+  const loud = order.filter(x => x[1] >= 70), hot = scoredOf(d).filter(i => i.percentile >= 70).length;
   const fired = d.signals.filter(s => s.fired).map(s => s.label);
-  return bottomLine(`The stress score is an average of ${d.indicators.length} gauges, each ranked against its own last
+  const extra = d.indicators.length - scoredOf(d).length;
+  return bottomLine(`The stress score is an average of ${scoredOf(d).length} gauges, each ranked against its own last
     three years. ${hot} are in the top third right now.
     ${loud.length ? `The noise is coming from <b>${loud.map(x => `${x[0].toLowerCase()} (${Math.round(x[1])})`).join(', ')}</b>${
       order.length > loud.length ? `; ${order.filter(x => x[1] < 70).map(x => x[0].toLowerCase()).join(', ')} are quiet` : ''}.` : 'No family is stretched.'}
     ${fired.length ? `Yes/no signals firing: ${fired.join(', ')}.` : 'No yes/no signal is firing.'}
+    ${extra ? `<br>${extra} more gauges (the funding plumbing, under Liquidity) are shown for context but are not in the score.` : ''}
     <br>This page is the <i>why</i> behind the stress number.`);
 }
 
@@ -1450,7 +1488,7 @@ function newcomer(page){
 let NAVDEF = [];
 function buildNav(d){
   const L = d.lows, T = d.thrust_panel, b = band(d.score);
-  const hot = d.indicators.filter(i => i.percentile >= 70).length;
+  const hot = scoredOf(d).filter(i => i.percentile >= 70).length;
   const fired = d.signals.filter(s => s.fired).length;
   const lowsBadge = !L ? null : L.setup_now ? ['setup', C_CALM] : L.panic_now.length ? ['panic', C_CAUTION] : ['quiet', null];
   const C = T && T.confluence;
@@ -1528,7 +1566,7 @@ document.addEventListener('click', e => {
 function render(d){
   window.GFILE = d.gauge_file || 'gauges.json';
   const b = band(d.score);
-  const hot = d.indicators.filter(i => i.percentile >= 70).length;
+  const hot = scoredOf(d).filter(i => i.percentile >= 70).length;
   const fired = d.signals.filter(s => s.fired);
   const good = new Set(['ts_swing_low','washout_buy','zweig_thrust']);
 
@@ -1560,7 +1598,7 @@ function render(d){
         ${untrusted?'<small class="muted-note">greyed out — failed a self-check above</small>':''}</div>
       <div>
         <p class="plain"><strong>${b.say}</strong>
-          ${hot ? `${hot} of ${d.indicators.length} gauges are in the top third of their own three-year range.`
+          ${hot ? `${hot} of ${scoredOf(d).length} gauges are in the top third of their own three-year range.`
                 : 'No individual gauge is stretched.'}</p>
         <span class="regime">${d.regime.name} — ${d.regime.description || ''}</span>
         ${priceStrip(d.price_state)}
@@ -1608,6 +1646,7 @@ function render(d){
             <div class="famhead"><span>${f}</span>
               <span class="fambar"><i style="width:${hi}%;background:${colorFor(hi)}"></i></span>
               <span class="famnum">${hi}</span></div>
+            ${f === 'Liquidity' ? plumbingBox(d.plumbing) : ''}
             <ul class="ladder">${g.map(rung).join('')}</ul></div>`;}).join('');
       })()}
     </div>

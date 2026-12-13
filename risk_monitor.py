@@ -41,6 +41,7 @@ import pandas as pd
 import backtest as B
 import guide as G
 import lows as L
+import plumbing as P
 import thrusts as T
 import validate as V
 
@@ -723,6 +724,8 @@ def indicator_specs(m: dict, fr: dict, br: dict) -> list[dict]:
               check="Falling while the index makes highs means the advance is running "
                     "on positioning rather than on new money. Short history and "
                     "contested -- treat as supporting evidence, never as a trigger.", family="Liquidity")
+    # Funding plumbing (plumbing.py). Weight 0: shown and charted, never scored.
+    P.add_specs(out, fr, _spec)
 
     # ---- structure --------------------------------------------------------
     if spy is not None and g("rsp") is not None:
@@ -848,7 +851,11 @@ def build_indicators(m: dict, oas, br: dict) -> list[dict]:
     specs = indicator_specs(m, oas, br)
     if not specs:
         return []
-    newest = max(sp["series"].index[-1] for sp in specs)
+    # Freshness is judged against the scored gauges. A display-only gauge
+    # (plumbing, typed in by hand or monthly) must never make the score's
+    # own feeds look stale -- or look current when they are not.
+    scored = [sp for sp in specs if sp["weight"] > 0] or specs
+    newest = max(sp["series"].index[-1] for sp in scored)
 
     out = []
     for sp in specs:
@@ -879,6 +886,8 @@ def build_indicators(m: dict, oas, br: dict) -> list[dict]:
             "percentile": round(100 - p, 1) if sp["invert"] else round(p, 1),
             "weight": sp["weight"], "note": sp["note"],
             "check": sp["check"], "family": sp["family"],
+            # weight 0 = on the page and charted, but not in the stress score
+            "scored": bool(sp["weight"] > 0),
             # plain-language reading guide, kept in guide.py
             **{k: v for k, v in G.GUIDE.get(sp["id"], {}).items()},
             "as_of": str(as_of.date()),
@@ -938,10 +947,12 @@ def historical_scores(m: dict, oas, br: dict,
         return []
 
     ranks = gauge_readings(specs, window)
-    weights = {sp["id"]: sp["weight"] for sp in specs if sp["id"] in ranks}
+    weights = {sp["id"]: sp["weight"] for sp in specs
+               if sp["id"] in ranks and sp["weight"] > 0}
     if not ranks:
         return []
 
+    ranks = {k: v for k, v in ranks.items() if k in weights}
     ranks = {k: v for k, v in ranks.items()
              if k not in ("breadth_divergence", "credit_divergence",
                           "ad_confirmation")}
@@ -1024,7 +1035,7 @@ def composite_score(indicators: list[dict]) -> float:
     """
     ok = [i for i in indicators
           if i["percentile"] == i["percentile"] and not i.get("excluded")
-          and i.get("family") != "Divergence"]
+          and i.get("family") != "Divergence" and i["weight"] > 0]
     if not ok:
         return float("nan")
     w = sum(i["weight"] for i in ok)
@@ -1281,7 +1292,8 @@ def code_fingerprint() -> str:
     visible instead of leaving it to be inferred from behaviour.
     """
     h = hashlib.sha256()
-    for fn in ("risk_monitor.py", "validate.py", "backtest.py", "thrusts.py", "lows.py"):
+    for fn in ("risk_monitor.py", "validate.py", "backtest.py", "thrusts.py", "lows.py",
+               "plumbing.py"):
         try:
             with open(os.path.join(HERE, fn), "rb") as f:
                 h.update(f.read())
@@ -1332,7 +1344,7 @@ def assemble(m, oas, br, errors, backfill: bool = False,
     for e in routine:
         errors.remove(e)
         notes.append(e.replace("breadth: skipped", "breadth data lagged by"))
-    for e in [e for e in errors if e.startswith("sectors:")]:
+    for e in [e for e in errors if e.startswith(("sectors:", "plumbing:"))]:
         errors.remove(e)
         notes.append(e)
 
@@ -1376,6 +1388,11 @@ def assemble(m, oas, br, errors, backfill: bool = False,
         "errors": errors,
     }
     payload["thrusts"] = zweig_thrusts(br, m.get("spy"))
+    # funding plumbing: traffic lights and one sentence, display only
+    try:
+        payload["plumbing"] = P.verdict(ind, oas if isinstance(oas, dict) else None)
+    except Exception as exc:
+        notes.append(f"plumbing: summary failed ({type(exc).__name__}: {exc})")
     payload["topping"] = topping_now(ind)
     payload["top_history"] = topping_series(m, oas, br)[-HISTORY_MAX:]
     # publish the smoothed value, so the headline number and the chart line
@@ -1472,6 +1489,7 @@ def main() -> int:
     errors: list = []
     m = fetch_market(errors)
     oas = fetch_fred(errors)
+    oas.update(P.fetch(_fred, errors))
     br, bdetail = ({}, {}) if a.no_breadth else fetch_breadth(errors, m.get("spy"))
     long = fetch_long(errors)
 
