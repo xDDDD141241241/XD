@@ -170,6 +170,28 @@ def plumbing_checks(R) -> bool:
     return ok
 
 
+def missing_is_not_calm(R) -> bool:
+    """
+    A divergence count needs both sides. Where the credit spread has no data
+    (FRED keeps only three years of it) the count must be missing, not zero.
+    """
+    m, fr, br = synth(crisis=False)
+    fr = dict(fr)
+    start = fr["hy_oas"].index[-600]
+    fr["hy_oas"] = fr["hy_oas"].loc[start:]
+    sp = {s["id"]: s["series"] for s in R.indicator_specs(m, fr, br)}
+    cd = sp.get("credit_divergence")
+    if cd is None:
+        print("FAIL: credit divergence not built"); return False
+    early = cd.loc[:start]
+    first = cd.dropna().index[0]
+    print(f"credit divergence with late spreads: first reading {first.date()}, "
+          f"{int(early.notna().sum())} readings before the data starts")
+    if early.notna().any():
+        print("FAIL: credit divergence reads before credit data exists"); return False
+    return True
+
+
 def _thrust_inputs(br, rng):
     """Raw counts and volumes consistent with the synthetic advancing share."""
     ar = br["adv_ratio"]
@@ -308,6 +330,7 @@ def run_selftest() -> int:
         print("FAIL: a stall just under the high was not read as range-bound"); ok = False
 
     ok = plumbing_checks(R) and ok
+    ok = missing_is_not_calm(R) and ok
     ok = membership_checks(R) and ok
     ok = thrust_checks(R) and ok
     ok = lows_checks() and ok

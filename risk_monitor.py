@@ -830,11 +830,19 @@ def indicator_specs(m: dict, fr: dict, br: dict) -> list[dict]:
                     "non-confirmation. It was present at 1972, 2000, 2007 and 2021.", family="Breadth")
 
         # ---- the divergence constructs: price and internals disagreeing ----
+        # A day only counts once the other series actually has data. Before
+        # that the count is missing, not zero: a missing comparison is not a
+        # calm one. (FRED cut the credit spreads to three years in April 2026,
+        # and counting those empty years as zero filled nine years of this
+        # gauge's history -- and the score's -- with invented calm.)
+        def _count(cond, known, window=63):
+            return cond.astype(float).where(known).rolling(window).sum()
+
         if spy is not None:
             hi = _near_high(spy)
             a = adz.reindex(hi.index).ffill()
             _spec(out, "breadth_divergence", "Breadth non-confirmation, 63d count",
-                  (hi & (a < 0)).rolling(63).sum(), 10, fmt="{:.0f}",
+                  _count(hi & (a < 0), a.notna()), 10, fmt="{:.0f}",
                   scale=(0, 25),
                   note="days near a high with breadth already negative",
                   check="This IS the price comparison, counted for you. A rising "
@@ -843,12 +851,15 @@ def indicator_specs(m: dict, fr: dict, br: dict) -> list[dict]:
             if f("hy_oas") is not None:
                 oc = fr["hy_oas"].diff(20).reindex(hi.index).ffill()
                 _spec(out, "credit_divergence", "Credit non-confirmation, 63d count",
-                      (hi & (oc > 0)).rolling(63).sum(), 10, fmt="{:.0f}",
+                      _count(hi & (oc > 0), oc.notna()), 10, fmt="{:.0f}",
                       scale=(0, 25),
                       note="days near a high with credit spreads widening",
                       check="Counts the days equities made highs while credit "
-                            "disagreed. This led 2000, 2007, 2018 and 2021-22. "
-                            "A count climbing off zero is the thing to watch.", family="Divergence")
+                            "disagreed. Spread data here only starts in late 2023, "
+                            "so its own record is short. A count climbing off zero "
+                            "is the thing to watch; a count falling in a selloff "
+                            "means nothing -- it can only add days near a high.",
+                      family="Divergence")
     return out
 
 
