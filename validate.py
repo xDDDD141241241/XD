@@ -61,7 +61,11 @@ def _chk(out, name, ok, detail, hard=False):
 def quality_report(payload: dict, prev: dict | None = None) -> dict:
     """Nightly self-audit. Returns status OK / WARN / FAIL plus the reasons."""
     checks: list = []
-    ind = {i["id"]: i for i in payload.get("indicators", [])}
+    # Only the gauges that make up the score. Display-only gauges (the
+    # funding plumbing, weight 0) report their own problems in their own box;
+    # a late hand-typed number there says nothing about tonight's score.
+    scored = [i for i in payload.get("indicators", []) if i.get("scored", True)]
+    ind = {i["id"]: i for i in scored}
 
     # --- 1. physically possible?
     bad = []
@@ -112,7 +116,7 @@ def quality_report(payload: dict, prev: dict | None = None) -> dict:
          else "very few stocks above their 20-day, yet the A/D line is strong -- one of them is wrong")
 
     # --- 5. freshness
-    stale = [i["id"] for i in payload.get("indicators", []) if i.get("stale")]
+    stale = [i["id"] for i in scored if i.get("stale")]
     _chk(checks, "Feeds current", not stale,
          "all feeds current" if not stale
          else f"{len(stale)} stale: {', '.join(stale)}")

@@ -1,0 +1,23 @@
+# Numbers you type in by hand, because no free daily feed exists for them.
+#
+# HOW TO ADD A READING (about 30 seconds, on github.com):
+#   1. Open this file on GitHub and click the pencil icon (Edit).
+#   2. Add ONE new line at the bottom, in the same shape as the others:
+#        2026-12-18, eurusd_basis_3m, -1.5, where you saw it
+#      date (YYYY-MM-DD), name, value, source (source is just a note to yourself)
+#   3. Click "Commit changes". The page picks it up at the next nightly run.
+#
+# eurusd_basis_3m = 3-month EUR/USD cross-currency basis, in basis points.
+#   Negative = dollars cost extra to borrow against euros. Around 0 = calm.
+#   Weekly is plenty. The gauge shows "stale" if the last line is over 10 days old.
+#
+# Typo? Don't delete anything - just add a corrected line for the same date.
+# The last line for a date wins. Lines starting with # are ignored.
+#
+# The first lines below were read off conks.plumbing's chart by eye (approximate).
+date,series,value,source
+2026-10-08,eurusd_basis_3m,-5.5,approx. read off conks.plumbing chart
+2026-10-30,eurusd_basis_3m,-2.5,approx. read off conks.plumbing chart
+2026-11-13,eurusd_basis_3m,-3.2,approx. read off conks.plumbing chart
+2026-12-04,eurusd_basis_3m,-2.4,approx. read off conks.plumbing chart
+2026-12-11,eurusd_basis_3m,-0.3,approx. read off conks.plumbing chart

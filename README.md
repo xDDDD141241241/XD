@@ -23,6 +23,10 @@ You do not need to read any of the code.
    guide.py
    validate.py
    selftest.py
+   plumbing.py
+   thrusts.py
+   lows.py
+   inputs/manual.csv
    docs/index.html
    docs/data.json
    .github/workflows/risk_monitor.yml     <- rename risk_monitor_workflow.yml to this
@@ -97,6 +101,31 @@ Thirteen gauges across five families:
 If a data source fails, its weight is redistributed across the ones that
 answered rather than quietly dragging the score toward zero. The page tells you
 when that has happened.
+
+---
+
+## Funding plumbing (shown, not scored)
+
+Six extra gauges in the **Liquidity** group answer one question: *is there
+enough cash in the system, and can people get dollars?* They are in
+`plumbing.py` and sit under a traffic-light box with a one-line verdict.
+
+- **Bank cash cushion** — reserves plus reverse repo as a share of bank
+  assets. Green from 11%, amber 10–11%, red below 10%.
+- **Overnight funding cost vs the Fed's reserve rate** (SOFR minus IORB,
+  5-day median). Above zero means cash is getting short.
+- **Fed emergency repo use** (standing repo facility, 5-day average).
+- **Fed dollar swap lines** to other central banks.
+- **France minus Germany 10-year yield** — monthly OECD averages, so slow.
+- **EUR/USD 3-month cross-currency basis** — no free feed exists, so you type
+  it in: open `inputs/manual.csv` on GitHub, click the pencil, add one line
+  (`2026-12-18,eurusd_basis_3m,-1.5,where you saw it`), commit. Weekly is plenty.
+
+All six have **weight 0**: they appear on the page and get history panels, but
+they never change the stress score, its history, topping risk or the track
+record. A missing plumbing feed shows as a note, not as a broken score. The
+thresholds are starting points, not fitted. Whether any of these should ever
+vote is a question for their history panels, not for the reasoning.
 
 ---
 

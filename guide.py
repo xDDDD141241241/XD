@@ -157,4 +157,41 @@ GUIDE = {
   compare="The index.",
   worry="Falling while the index makes highs. The advance is running on positioning rather than on new money.",
   ignore="It as a standalone trigger. The relationship is contested and the history is short."),
+
+ # ---- funding plumbing (display only, plumbing.py) -------------------------
+ "reserve_cushion": dict(
+  plain="How much spare cash banks keep at the Fed (plus cash parked in the Fed's overnight facility), as a share of everything banks own. A fuel gauge for the system.",
+  compare="The Fed's monthly bill-buying pace. When this drifts toward 11% the Fed tends to add cash; if it doesn't, expect trouble on tax days.",
+  worry="It falls below 11% and keeps going, especially ahead of mid-April or quarter-ends, when the Treasury pulls cash out of banks.",
+  ignore="Week-to-week wobbles around tax dates. The Treasury's account swings by hundreds of billions and refills just as fast."),
+
+ "sofr_iorb": dict(
+  plain="What banks pay to borrow cash overnight (SOFR) minus what the Fed pays them for holding cash. Below zero = cash is plentiful.",
+  compare="Fed emergency repo use, just below. The two rise together when cash really is short.",
+  worry="It sits above zero for weeks, not just at month-end. That is how September 2019 and late 2025 began.",
+  ignore="A one-day jump on the last day of a month or quarter. The five-day median is there to absorb those."),
+
+ "srf_usage": dict(
+  plain="How much banks borrow from the Fed's standing repo window — the backstop they only use when the market won't lend at a normal price.",
+  compare="Overnight funding cost, just above. Use of the window with funding costs calm is usually just a month-end quirk.",
+  worry="Use on ordinary days, several weeks in a row. It means the system is running short of cash.",
+  ignore="A spike on a quarter-end or year-end date. Banks shrink their books for regulators on those days."),
+
+ "swap_lines": dict(
+  plain="Dollars the Fed lends to other central banks, which pass them on to their own banks. The crisis-grade version of a dollar shortage.",
+  compare="The EUR/USD basis. The basis shows strain building; swap lines show it got bad enough for central banks to step in.",
+  worry="A jump from the usual near-zero into the tens of billions. That happened in 2008 and March 2020.",
+  ignore="Small routine weekly amounts. The ECB and others test the lines regularly."),
+
+ "oat_bund": dict(
+  plain="How much more France pays to borrow for 10 years than Germany. A measure of worry about French government finances.",
+  compare="The EUR/USD basis. This autumn French stress spilled into the global dollar market.",
+  worry="The gap widens above 1.5 points while European bank shares fall — fiscal worry turning into funding worry.",
+  ignore="Exact timing. This is a monthly average from the OECD, so it reacts weeks late. Use it for direction."),
+
+ "eurusd_basis": dict(
+  plain="The extra cost of borrowing dollars for three months by putting up euros. More negative = dollars harder to get outside the US.",
+  compare="The France–Germany gap and the swap lines. Basis falls first; swap lines move only in real emergencies.",
+  worry="A drop of several basis points in a week, or readings below −8. Dollar funding is getting tight abroad.",
+  ignore="Readings you typed in weeks ago. This gauge is only as current as the last line in inputs/manual.csv."),
 }
