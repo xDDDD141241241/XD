@@ -112,13 +112,13 @@ GUIDE = {
   plain="Of the last 63 trading days, how many had the index within 1% of a high while breadth was already negative.",
   compare="Built in.",
   worry="A count climbing off zero and staying there. That is the November 2021 shape.",
-  ignore="One or two days. Zero is healthy, single digits are a flicker."),
+  ignore="One or two days — zero is healthy, single digits are a flicker. And a count falling during a selloff: it can only add days near a high, so it fades on its own once prices drop."),
 
  "credit_divergence": dict(
-  plain="The same count, for credit: days near a high while lending spreads were widening.",
-  compare="Built in.",
-  worry="A rising count. This one led 2000, 2007, 2018 and 2021-22.",
-  ignore="Very little. Of all the divergences here this has the best record, so treat a sustained rise seriously."),
+  plain="The same count, for credit: days near a high while lending spreads were widening. Spread data only starts in late 2023, so the history panel covers about three years.",
+  compare="The junk-bond spread and the CCC-minus-BB gap in the Credit group. Those say what credit is doing now; this only says whether it disagreed with a rising market.",
+  worry="A count climbing off zero while the index is still near highs. Since 2024 it came before the 2025 tariff drop and this autumn's fall — and also before stretches where nothing much happened.",
+  ignore="A count falling during a selloff. It can only add days when the index is near a high, so it goes quiet on its own once prices drop. That says nothing about credit getting better."),
 
  # ---- structure -----------------------------------------------------------
  "concentration": dict(
