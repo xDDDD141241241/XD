@@ -26,3 +26,29 @@ jobs:
           git add docs/*.json
           git diff --staged --quiet || git commit -m "readings $(date -u +%F)"
           git push
+      # Copies ONLY the finished page (docs/) into the public repo that hosts
+      # the website, as a single fresh commit each time -- so the public repo
+      # never contains any code or history. Skipped until the PAGE_TOKEN
+      # secret exists, so nothing breaks before the setup is finished.
+      - name: Publish the page to the public repo
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_REPO: xdddd141241241/XD
+        run: |
+          if [ -z "$PAGE_TOKEN" ]; then
+            echo "No PAGE_TOKEN secret yet - page not published."; exit 0
+          fi
+          # Safety: never overwrite the repo this code lives in.
+          if [ "${GITHUB_REPOSITORY,,}" = "${PAGE_REPO,,}" ]; then
+            echo "This code repo still has the page repo's name - rename it first. Not publishing."; exit 0
+          fi
+          rm -rf /tmp/page && mkdir /tmp/page && cp -r docs/. /tmp/page/
+          touch /tmp/page/.nojekyll
+          printf '# Risk Monitor page\n\nGenerated automatically every night. This repo only holds the finished page; the code is kept private.\n' > /tmp/page/README.md
+          cd /tmp/page
+          git init -q -b main
+          git config user.name  "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "page $(date -u +%F)"
+          git push -q -f "https://x-access-token:${PAGE_TOKEN}@github.com/${PAGE_REPO}.git" main
