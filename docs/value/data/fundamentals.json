@@ -36,7 +36,7 @@
    },
    "country": "South Korea",
    "currency": "KRW",
-   "fetched": "2026-12-16T17:26:15+00:00",
+   "fetched": "2026-12-16T19:44:19+00:00",
    "fin_currency": "KRW",
    "fx": 1.0,
    "industry": "Consumer Electronics",
@@ -109,7 +109,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:26:01+00:00",
+   "fetched": "2026-12-16T19:44:06+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -182,7 +182,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:32+00:00",
+   "fetched": "2026-12-16T19:43:37+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Electronic Components",
@@ -193,7 +193,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 2469261188.0,
-   "shares_now": 2469261332.1857433,
+   "shares_now": 2469261242.7094035,
    "symbol": "APH",
    "years": [
     {
@@ -256,7 +256,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:34+00:00",
+   "fetched": "2026-12-16T19:43:39+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Semiconductors",
@@ -267,7 +267,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 4773629865.0,
-   "shares_now": 4773629753.454749,
+   "shares_now": 4773629817.835172,
    "symbol": "AVGO",
    "years": [
     {
@@ -330,7 +330,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:29+00:00",
+   "fetched": "2026-12-16T19:43:34+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -341,7 +341,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Financial Services",
    "shares_class": 1403805594.0,
-   "shares_now": 2124519298.132951,
+   "shares_now": 2124519290.7855053,
    "symbol": "BRK-B",
    "years": [
     {
@@ -404,7 +404,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:48+00:00",
+   "fetched": "2026-12-16T19:43:53+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -415,7 +415,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Industrials",
    "shares_class": 872262440.0,
-   "shares_now": 872262480.7908745,
+   "shares_now": 872262423.6261873,
    "symbol": "CPRT",
    "years": [
     {
@@ -478,7 +478,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:25:39+00:00",
+   "fetched": "2026-12-16T19:43:44+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Financial Data & Stock Exchanges",
@@ -551,7 +551,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:50+00:00",
+   "fetched": "2026-12-16T19:43:55+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Diagnostics & Research",
@@ -562,7 +562,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Healthcare",
    "shares_class": 703530815.0,
-   "shares_now": 703530793.6829424,
+   "shares_now": 703530816.9053078,
    "symbol": "DHR",
    "years": [
     {
@@ -625,7 +625,7 @@
    },
    "country": "United Kingdom",
    "currency": "GBP",
-   "fetched": "2026-12-16T17:26:17+00:00",
+   "fetched": "2026-12-16T19:44:21+00:00",
    "fin_currency": "GBP",
    "fx": 1.0,
    "industry": "Leisure",
@@ -698,7 +698,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:25+00:00",
+   "fetched": "2026-12-16T19:43:30+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Internet Content & Information",
@@ -709,7 +709,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Communication Services",
    "shares_class": 5579000000.0,
-   "shares_now": 12293999746.12592,
+   "shares_now": 12294000600.084074,
    "symbol": "GOOG",
    "years": [
     {
@@ -772,7 +772,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:57+00:00",
+   "fetched": "2026-12-16T19:44:01+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -783,7 +783,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 383177586.0,
-   "shares_now": 587499771.1866517,
+   "shares_now": 587499776.9810854,
    "symbol": "IOT",
    "years": [
     {
@@ -846,7 +846,7 @@
    },
    "country": "United Kingdom",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:36+00:00",
+   "fetched": "2026-12-16T19:43:41+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Chemicals",
@@ -857,7 +857,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Basic Materials",
    "shares_class": 459083779.0,
-   "shares_now": 459083758.36920327,
+   "shares_now": 459083785.52830267,
    "symbol": "LIN",
    "years": [
     {
@@ -920,7 +920,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:26:06+00:00",
+   "fetched": "2026-12-16T19:44:10+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Restaurants",
@@ -931,7 +931,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Consumer Cyclical",
    "shares_class": 705784744.0,
-   "shares_now": 705784764.8325148,
+   "shares_now": 705784752.1284741,
    "symbol": "MCD",
    "years": [
     {
@@ -990,11 +990,11 @@
     "cash": 76651000000.0,
     "debt": 56826000000.0,
     "equity": 442387000000.0,
-    "shares": 7427000000.0
+    "shares": 7428434704.0
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:41+00:00",
+   "fetched": "2026-12-16T19:43:46+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -1005,7 +1005,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 7426194552.0,
-   "shares_now": 7426194605.900478,
+   "shares_now": 7426194777.436768,
    "symbol": "MSFT",
    "years": [
     {
@@ -1054,7 +1054,7 @@
      "op_income": 155237000000.0,
      "revenue": 331839000000.0,
      "sbc": 12405000000.0,
-     "shares_bs": 7427000000.0
+     "shares_bs": 7428434704.0
     }
    ]
   },
@@ -1068,7 +1068,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:26:08+00:00",
+   "fetched": "2026-12-16T19:44:12+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Footwear & Accessories",
@@ -1079,7 +1079,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Consumer Cyclical",
    "shares_class": 1203921077.0,
-   "shares_now": 1485308885.9219701,
+   "shares_now": 1485308793.8269773,
    "symbol": "NKE",
    "years": [
     {
@@ -1142,7 +1142,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:54+00:00",
+   "fetched": "2026-12-16T19:43:59+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Industrial Machinery",
@@ -1153,7 +1153,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Industrials",
    "shares_class": 53981209.0,
-   "shares_now": 53981206.547155105,
+   "shares_now": 53981208.615384616,
    "symbol": "NNE",
    "years": [
     {
@@ -1216,7 +1216,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:26:12+00:00",
+   "fetched": "2026-12-16T19:44:17+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -1227,7 +1227,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 3117708046.0,
-   "shares_now": 3117707879.8627214,
+   "shares_now": 3117707916.5411105,
    "symbol": "ORCL",
    "years": [
     {
@@ -1290,7 +1290,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:26:10+00:00",
+   "fetched": "2026-12-16T19:44:15+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Household & Personal Products",
@@ -1301,7 +1301,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Consumer Defensive",
    "shares_class": 2317783143.0,
-   "shares_now": 2317783112.698958,
+   "shares_now": 2317783060.088858,
    "symbol": "PG",
    "years": [
     {
@@ -1364,7 +1364,7 @@
    },
    "country": "France",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:25:43+00:00",
+   "fetched": "2026-12-16T19:43:48+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Luxury Goods",
@@ -1437,7 +1437,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:26:03+00:00",
+   "fetched": "2026-12-16T19:44:08+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Medical Devices",
@@ -1448,7 +1448,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Healthcare",
    "shares_class": 380691004.0,
-   "shares_now": 380691013.7939282,
+   "shares_now": 380690995.48275685,
    "symbol": "SYK",
    "years": [
     {
@@ -1511,7 +1511,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:59+00:00",
+   "fetched": "2026-12-16T19:44:04+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -1522,7 +1522,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Technology",
    "shares_class": 89700000.0,
-   "shares_now": 89699998.04017638,
+   "shares_now": 89699997.89181861,
    "symbol": "VRSN",
    "years": [
     {
@@ -1585,7 +1585,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:45+00:00",
+   "fetched": "2026-12-16T19:43:50+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Utilities - Independent Power Producers",
@@ -1596,7 +1596,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Utilities",
    "shares_class": 339394683.0,
-   "shares_now": 339394671.49912506,
+   "shares_now": 339394695.02089006,
    "symbol": "VST",
    "years": [
     {
@@ -1659,7 +1659,7 @@
    },
    "country": "Netherlands",
    "currency": "EUR",
-   "fetched": "2026-12-16T17:25:27+00:00",
+   "fetched": "2026-12-16T19:43:32+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -1732,7 +1732,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T17:25:52+00:00",
+   "fetched": "2026-12-16T19:43:57+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Waste Management",
@@ -1743,7 +1743,7 @@
    "sec_error": "SEC refused the request (HTTP 403)",
    "sector": "Industrials",
    "shares_class": 397634916.0,
-   "shares_now": 397634902.9199239,
+   "shares_now": 397634901.9427794,
    "symbol": "WM",
    "years": [
     {
@@ -1797,5 +1797,5 @@
    ]
   }
  },
- "updated": "2026-12-16T17:26:18+00:00"
+ "updated": "2026-12-16T19:44:23+00:00"
 }
