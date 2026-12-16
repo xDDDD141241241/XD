@@ -127,6 +127,7 @@ YF_FIELDS = {  # our name: (statement, [Yahoo row names in order of preference])
     "da": ("cf", ["Depreciation And Amortization", "Depreciation Amortization Depletion"]),
     "equity": ("bs", ["Stockholders Equity", "Common Stock Equity"]),
     "invested_capital": ("bs", ["Invested Capital"]),
+    "goodwill": ("bs", ["Goodwill And Other Intangible Assets", "Goodwill"]),
     "debt": ("bs", ["Total Debt"]),
     "cash": ("bs", ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]),
     "shares_bs": ("bs", ["Ordinary Shares Number", "Share Issued"]),
