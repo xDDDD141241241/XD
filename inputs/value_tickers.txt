@@ -1,5 +1,7 @@
 # Value section of the Risk Monitor: one stock per line (Yahoo Finance symbol). Text after # is ignored.
 # Easiest way to change this list: the "+ ADD" and "x" buttons in the Value section.
+# Optional: fix a stock's business type with "| type=..." after its name, e.g.  "BRK-B  # Berkshire | type=fin"
+#   types: compounder, heavy, cyclical, fin (insurers/banks/holdings), exchange, early (not yet profitable)
 GOOG      # Alphabet
 WKL.AS    # Wolters Kluwer
 BRK-B     # Berkshire Hathaway

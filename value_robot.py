@@ -71,10 +71,15 @@ def read_tickers():
 
 
 def write_tickers(symbols, names):
+    old = {}
+    for l in open(TICKERS).read().splitlines():
+        code, _, comment = l.partition("#")
+        if code.strip() and "|" in comment:
+            old[code.strip()] = " |" + comment.split("|", 1)[1].rstrip()
     lines = [l for l in open(TICKERS).read().splitlines() if l.startswith("#")]
     for s in symbols:
         nm = names.get(s, "")
-        lines.append(f"{s:<10}# {nm}" if nm else s)
+        lines.append((f"{s:<10}# {nm}" if nm else f"{s:<10}#") + old.get(s, ""))
     with open(TICKERS, "w") as f:
         f.write("\n".join(lines) + "\n")
 
@@ -251,7 +256,7 @@ def _sec_vals(gaap, tag, unit_pref):
     return []
 
 
-def sec_series(gaap, tags, flow=True, units=("USD",), pick="latest"):
+def sec_series(gaap, tags, flow=True, units=("USD",), pick="latest", agg="first"):
     """{fiscal-year end: value} from 10-K filings. pick='latest' uses the most recent filing
     (restated figures), 'first' the original one (needed for share counts, see split check)."""
     merged = {}
@@ -273,7 +278,10 @@ def sec_series(gaap, tags, flow=True, units=("USD",), pick="latest"):
             if cur is None or (filed > cur[0] if pick == "latest" else filed < cur[0]):
                 best[end] = (filed, v.get("val"))
         for end, (_, val) in best.items():
-            merged.setdefault(end, val)  # earlier tags in the list win
+            if agg == "max" and val is not None and end in merged and merged[end] is not None:
+                merged[end] = max(merged[end], val)  # revenue: the most complete figure (e.g. incl. insurance premiums)
+            else:
+                merged.setdefault(end, val)  # earlier tags in the list win
     return dict(sorted(merged.items())[-12:])
 
 
@@ -284,7 +292,7 @@ def fetch_sec(sym):
     r = requests.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json", headers=SEC_HEADERS, timeout=60)
     r.raise_for_status()
     gaap = r.json().get("facts", {}).get("us-gaap", {})
-    out = {k: sec_series(gaap, tags) for k, tags in SEC_FLOW.items()}
+    out = {k: sec_series(gaap, tags, agg=("max" if k == "revenue" else "first")) for k, tags in SEC_FLOW.items()}
     out.update({k: sec_series(gaap, tags, flow=False) for k, tags in SEC_INSTANT.items()})
     out["shares"] = sec_series(gaap, ["WeightedAverageNumberOfDilutedSharesOutstanding"], units=("shares",), pick="first")
     out["cik"] = cik
@@ -304,6 +312,7 @@ def merge_years(yahoo_years, sec):
                 return ye
         return None
     rows = {}
+    yda = {}  # SEC year end -> Yahoo depreciation for the same year
     for e in ends:
         r = {"end": e, "src": "SEC"}
         for k in list(SEC_FLOW) + list(SEC_INSTANT) + ["shares"]:
@@ -312,6 +321,8 @@ def merge_years(yahoo_years, sec):
         ye = near(e)
         if ye:
             y = ybyend.pop(ye)
+            if y.get("da"):
+                yda[e] = y["da"]
             for k, v in y.items():
                 if k not in ("end", "src") and r.get(k) is None and v is not None:
                     r[k] = v
@@ -319,6 +330,23 @@ def merge_years(yahoo_years, sec):
         rows[e] = r
     for ye, y in ybyend.items():  # Yahoo-only years
         rows[ye] = y
+    # Depreciation: SEC tags sometimes cover only part of it (e.g. McDonald's). Where both sources
+    # have a year, take the larger; if Yahoo is consistently larger, scale the SEC-only years too.
+    ratios = []
+    for e, r in rows.items():
+        sv = sec.get("da", {}).get(e)
+        yv = yda.get(e)
+        if sv and yv:
+            ratios.append(yv / sv)
+            r["da"] = max(sv, yv)
+    if ratios:
+        ratios.sort()
+        med = ratios[len(ratios) // 2]
+        if med > 1.3:
+            for e, r in rows.items():
+                if e in sec.get("da", {}) and yda.get(e) is None and r.get("da"):
+                    r["da"] = r["da"] * med
+                    r["da_scaled"] = round(med, 2)
     years = [rows[k] for k in sorted(rows)]
     years = [y for y in years if y.get("revenue") is not None or y.get("net_income") is not None]
     # cross-check: latest year Yahoo revenue vs SEC revenue
@@ -457,11 +485,15 @@ def main():
     fund.setdefault("stocks", {})
     prices = load(PRICES, {"prices": {}})
     symbols = read_tickers()
-    names = {}
+    names, types = {}, {}
     for line in open(TICKERS).read().splitlines():
         code, _, comment = line.partition("#")
         if code.strip():
-            names[code.strip()] = comment.strip()
+            nm, _, opts = comment.partition("|")
+            names[code.strip()] = nm.strip()
+            m = re.search(r"type\s*=\s*(\w+)", opts)
+            if m:
+                types[code.strip()] = m.group(1).lower()
     for s in symbols:
         names[s] = fund["stocks"].get(s, {}).get("name") or names.get(s, "")
 
@@ -502,6 +534,7 @@ def main():
     fund["stocks"] = {k: v for k, v in fund["stocks"].items() if k in symbols}
     fund["updated"] = now_iso()
     fund["order"] = symbols
+    fund["types"] = {k: v for k, v in types.items() if k in symbols}
 
     # prices
     try:
