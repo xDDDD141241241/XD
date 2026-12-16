@@ -213,3 +213,7 @@ as *high* danger rather than low. It prints PASSED or FAILED.
   upstream has broken.
 - Everything here was tested against synthetic data only, because the machine it
   was written on has no market-data access. The first live run is the real test.
+
+## Value section (`#value`)
+
+Shows, for each stock on `inputs/value_tickers.txt`, **what growth today's price assumes** and compares it with the growth the company actually delivered, with data checks (does the method fit, are the inputs complete). Add/remove stocks with the "+ ADD" / "×" buttons in the section (they open a pre-filled GitHub issue; only the repo owner's issues are acted on). Data: `value_robot.py` via `.github/workflows/value.yml` — prices every 30 min on weekdays, company figures nightly; Yahoo Finance, no API keys.

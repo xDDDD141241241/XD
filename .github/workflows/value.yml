@@ -1,0 +1,68 @@
+name: Value section data
+
+# Feeds the "Value" section of the Risk Monitor (docs/value/). Free data, no keys.
+on:
+  schedule:
+    - cron: "*/30 6-21 * * 1-5"   # prices every 30 min, ~7:00-22:30 German time, Mon-Fri
+    - cron: "17 4 * * *"          # full refresh of company figures every night
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "prices or full"
+        default: "full"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance requests
+      - name: Fetch data
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 4 * * *' && 'full' || 'prices') }}
+        run: python value_robot.py "$MODE"
+      - name: Save
+        run: |
+          git config user.name "value-robot"
+          git config user.email "value-robot@users.noreply.github.com"
+          git add docs/value/data inputs/value_tickers.txt
+          git diff --cached --quiet && exit 0
+          git commit -q -m "value data $(date -u +%F' '%H:%M)"
+          git pull -q --rebase && git push -q
+      # Copies ONLY the finished page (docs/) into the public repo that hosts
+      # the website, as a single fresh commit each time -- so the public repo
+      # never contains any code or history. Skipped until the PAGE_TOKEN
+      # secret exists, so nothing breaks before the setup is finished.
+      - name: Publish the page to the public repo
+        env:
+          PAGE_TOKEN: ${{ secrets.PAGE_TOKEN }}
+          PAGE_REPO: xdddd141241241/XD
+        run: |
+          if [ -z "$PAGE_TOKEN" ]; then
+            echo "No PAGE_TOKEN secret yet - page not published."; exit 0
+          fi
+          # Safety: never overwrite the repo this code lives in.
+          if [ "${GITHUB_REPOSITORY,,}" = "${PAGE_REPO,,}" ]; then
+            echo "This code repo still has the page repo's name - rename it first. Not publishing."; exit 0
+          fi
+          rm -rf /tmp/page && mkdir /tmp/page && cp -r docs/. /tmp/page/
+          touch /tmp/page/.nojekyll
+          printf '# Risk Monitor page\n\nGenerated automatically every night. This repo only holds the finished page; the code is kept private.\n' > /tmp/page/README.md
+          cd /tmp/page
+          git init -q -b main
+          git config user.name  "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -q -m "page $(date -u +%F)"
+          git push -q -f "https://x-access-token:${PAGE_TOKEN}@github.com/${PAGE_REPO}.git" main
