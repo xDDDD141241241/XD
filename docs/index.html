@@ -335,6 +335,153 @@
   }
   @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 </style>
+<style id="terminal-theme">
+  /* ===== Terminal theme (Dec 2026). Delete this whole <style> block to get the old light look back. ===== */
+  :root{
+    --ground:#000; --panel:#0b0b0b; --ink:#e8e8e8; --muted:#a3a3a3;
+    --rule:#2b2b2b; --track:#1d1d1d;
+    --calm:#35d07f; --caution:#ffa21f; --danger:#ff5a52; --acute:#ff2d2d;
+    --amber:#ffa21f; --amberbg:#ff8c00; --yellow:#ffd23f; --blue:#4fb3ff;
+    --display:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+    --body:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  }
+  body{line-height:1.55}
+  ::selection{background:#5a3a00;color:#fff}
+  :focus-visible{outline-color:var(--amber)}
+  /* every white card becomes a dark panel */
+  .tf,.pstate,.hbtn:hover,.zc-bar button,.zc-tip,.chip,.tdot.armed,.brief,.jump a,details.drawer,
+  .trendsplit > div,.bottom,.plumb,.tile,.menubtn{background:var(--panel)}
+  .read,.hist,.conf,.lbox,.empty,.trust{background:var(--panel)}
+  .track u{background:#000}
+  .zc-plot .halo{stroke:#000}
+  .zc-tip{box-shadow:0 3px 14px rgba(0,0,0,.6);border-color:var(--amber)}
+  .zc-bar button.on{background:var(--amber);color:#000;border-color:var(--amber)}
+  .zc-bar button:hover,.jump a:hover,.tile:hover{border-color:var(--amber)}
+  .chip.lit{color:#000}
+  .stale{color:#000}
+  .stale.thin{background:#555;color:#fff}
+  .trust.ok{color:var(--calm)}
+  .trust.warn{background:#1f1606;border-color:#5c4210;color:var(--yellow)}
+  .trust.fail{background:#2a0d0b;border-color:#6b211c;color:#ff8a80}
+  .warn{background:#2a0d0b;border-color:#6b211c}
+  .tbl tr.now td{background:#2a2006}
+  code{background:#1d1d1d;color:var(--yellow)}
+  /* amber headings, like a terminal */
+  h2,.hist h3,details.thr h3,.btitle,.famhead,h3.sh{color:var(--amber)}
+  h2.part{color:var(--amber);border-top-color:var(--amber)}
+  h2.part small{color:var(--muted)}
+  header{border-bottom-color:var(--amber)}
+  .main header h1{color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+  .brief{border-color:var(--amber)}
+  .bottom,.plumb{border-left-color:var(--amber)}
+  .trendsplit > div.now{border-color:var(--amber)}
+  .score,.topnum,.cnum{font-weight:600}
+  .ba{color:#fff}
+  .bgo:hover{color:var(--amber)}
+  a:hover{color:var(--amber)}
+  /* left menu */
+  .side{background:#050505;color:#e0e0e0;border-right:1px solid var(--rule)}
+  .brand{background:var(--amberbg);color:#000;margin:0 14px 6px;padding:6px 10px;border:0;letter-spacing:.12em}
+  .ngroup{color:var(--amber);opacity:.85}
+  .nitem.on{background:#1a1204;border-left-color:var(--amber);color:var(--amber)}
+  .nitem:hover{background:#111}
+  .nb{color:#c8c8c8}
+  .nsub a{color:#b5b5b5}
+  .nsub a:hover{color:var(--amber);background:#0d0d0d}
+  .menubtn{color:var(--amber);border-color:var(--amber)}
+  .side.open{box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  /* bigger text everywhere (generated from the sizes above) */
+  body{font-size:16.5px}
+  .stamp{font-size:14px}
+  .score .pctl{font-size:12.5px}
+  .score small{font-size:13.4px}
+  .regime{font-size:14px}
+  .topbox{font-size:14.5px}
+  .tf{font-size:12.8px}
+  h2{font-size:15.2px}
+  .lede{font-size:15px}
+  .famhead{font-size:14.6px}
+  .famnum{font-size:13.4px}
+  .name{font-size:15.5px}
+  .note{font-size:14.6px}
+  .check{font-size:14.6px}
+  .guide div{font-size:14.6px}
+  .guide b{font-size:12.5px}
+  .figs{font-size:15.2px}
+  .figs em{font-size:12.5px}
+  .sig .lbl{font-size:15.5px}
+  .sig .mean{font-size:15.2px}
+  .trust{font-size:15px}
+  .trust .ck{font-size:15.2px}
+  .score .muted-note{font-size:12.5px}
+  .foot{font-size:15.2px}
+  .warn{font-size:14.5px}
+  .inv{font-size:12.5px}
+  .stale{font-size:12.5px}
+  code{font-size:15.2px}
+  /* ---- price state ---- */ .pstate{font-size:14.5px}
+  .pstate .pl{font-size:13.4px}
+  .pstate .pf{font-size:13.4px}
+  .pstate .pn{font-size:15.2px}
+  details.more{font-size:15.2px}
+  details.more summary{font-size:13.4px}
+  /* ---- per-gauge history ---- */ .past{font-size:14.6px}
+  .hbtn{font-size:12.8px}
+  .hist .rd{font-size:13.4px}
+  .tbl table{font-size:14.6px}
+  .tbl th{font-size:12.5px}
+  .tbl td .sub{font-size:12.5px}
+  .tbl td.lbl{font-size:15.2px}
+  .hist h3{font-size:14px}
+  .zc-bar button{font-size:12.8px}
+  .zc-hint{font-size:12.5px}
+  .zc-tip{font-size:13.4px}
+  /* ---- breadth thrusts ---- */ .conf{font-size:15px}
+  .cnum small{font-size:12.8px}
+  .chip{font-size:12.8px}
+  h3.sh{font-size:14px}
+  details.thr summary::after{font-size:14.6px}
+  details.thr .tn{font-size:15.5px}
+  details.thr .tby{font-size:14.6px}
+  details.thr .tnow{font-size:13.4px}
+  details.thr h3{font-size:14px}
+  /* ---- finding lows ---- */ .lbox{font-size:14.5px}
+  .lcol .lh{font-size:14px}
+  .lcol ul{font-size:15.2px}
+  .lv{font-size:15px}
+  .btitle{font-size:14.6px}
+  .bq{font-size:12.8px}
+  .bm{font-size:14.5px}
+  .bgo{font-size:13.4px}
+  .bfoot{font-size:14.6px}
+  .jump a{font-size:13.4px}
+  h2.part small{font-size:14.5px}
+  details.drawer > summary{font-size:15px}
+  details.drawer > summary span{font-size:15.2px}
+  .trendsplit{font-size:15.2px}
+  .bottom{font-size:15.5px}
+  .plumb{font-size:15.5px}
+  .plumb > b{font-size:12.8px}
+  .plumb ul{font-size:15.2px}
+  .plumb li span.r{font-size:14px}
+  .plumb .why{font-size:14.6px}
+  .bottom > b{font-size:12.8px}
+  .vchip{font-size:12.5px}
+  .newbie p{font-size:15px}
+  .gloss{font-size:14.5px}
+  .ngroup{font-size:12.5px}
+  .nitem{font-size:15.5px}
+  .nb{font-size:13.4px}
+  .nsub a{font-size:15.2px}
+  .menubtn{font-size:14.6px}
+  .view > h2.part:first-child small{font-size:15px}
+  .tile{font-size:15.2px}
+  .tile b{font-size:16px}
+  .main header h1{font-size:22px}
+  @media (max-width:860px){ .main header h1{font-size:17px} }
+  @media (max-width:620px){ .score{font-size:62px} }
+</style>
+<script src="value/value.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -651,7 +798,7 @@ function zchart(host, cfg){
       }
       const Y = v => bot - (tf(v) - lo) / (hi - lo) * h;
       geo.push({p, top, bot, Y});
-      body += `<rect x="${PL}" y="${top}" width="${iw}" height="${h}" fill="${p.bg||'#fff'}" stroke="var(--rule)" stroke-width=".7"/>`;
+      body += `<rect x="${PL}" y="${top}" width="${iw}" height="${h}" fill="${p.bg||'#0b0b0b'}" stroke="var(--rule)" stroke-width=".7"/>`;
       let g = `<g clip-path="url(#${uid}c${pi})">`;
       (p.bands||[]).forEach(([a,b,c]) => {
         g += `<rect x="${PL}" y="${Y(b)}" width="${iw}" height="${Math.max(0,Y(a)-Y(b))}" fill="${c}"/>`; });
@@ -677,7 +824,7 @@ function zchart(host, cfg){
       (p.lanes||[]).forEach((L, li) => { const cy = top + 10 + li*((h-8)/p.lanes.length) + 6;
         g += `<line x1="${PL}" y1="${cy}" x2="${PL+iw}" y2="${cy}" stroke="var(--track)" stroke-width="1"/>`;
         L.ks.forEach(k => { if(k < k0-1 || k > k1+1) return;
-          g += `<circle cx="${X(k).toFixed(1)}" cy="${cy}" r="4.2" fill="${L.color}" stroke="#fff" stroke-width="1"/>`; });
+          g += `<circle cx="${X(k).toFixed(1)}" cy="${cy}" r="4.2" fill="${L.color}" stroke="#000" stroke-width="1"/>`; });
         g += `<text x="${PL+5}" y="${cy-5}" font-size="9.5" font-family="var(--mono)" fill="var(--ink)" class="halo">${L.label}</text>`; });
       (p.marks||[]).forEach(m => { if(m.k < k0 || m.k > k1) return; const x = X(m.k);
         g += m.dir === 'down'
@@ -698,7 +845,7 @@ function zchart(host, cfg){
       body += `<line x1="${x.toFixed(1)}" y1="${PT}" x2="${x.toFixed(1)}" y2="${yEnd}" stroke="var(--ink)" stroke-width=".8" opacity=".55"/>`;
       geo.forEach(({p, top, bot, Y}) => (p.lines||[]).forEach(L => { const v = L.v[hov];
         if(v==null || !isFinite(v)) return; const yy = Y(v); if(yy < top || yy > bot) return;
-        body += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.2" fill="${L.color}" stroke="#fff" stroke-width="1.2"/>`; }));
+        body += `<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.2" fill="${L.color}" stroke="#000" stroke-width="1.2"/>`; }));
       tip.innerHTML = cfg.tip(hov); tip.hidden = false;
       const tw = tip.offsetWidth;
       tip.style.left = (x + 14 + tw < W ? x + 14 : Math.max(0, x - 14 - tw)) + 'px';
@@ -767,8 +914,8 @@ function whenVisible(el, fn){
 // ---------------------------------------------------------------------------
 // The charts on this page, built on zchart above
 // ---------------------------------------------------------------------------
-const C_INK = '#0E141B', C_SLATE = '#2C3A47', C_CALM = '#2A7F62', C_DANGER = '#B02A24',
-      C_CAUTION = '#C07A1E', C_BLUE = '#3B5B86';
+const C_INK = '#e8e8e8', C_SLATE = '#9aa3ad', C_CALM = '#35d07f', C_DANGER = '#ff5a52',
+      C_CAUTION = '#ffa21f', C_BLUE = '#4fb3ff';   // terminal theme colours
 const tipRow = (k, v) => `<div><span class="k">${k}</span> <b>${v}</b></div>`;
 
 function historyPanel(d){
@@ -796,7 +943,7 @@ function mountMain(d){
   const pivAt = {}; piv.forEach(p => { pivAt[p.k] = p; });
   const panels = [
     {h: 170, label: 'STRESS SCORE', min: 0, max: 100, ticks: [0,35,60,80,100],
-     bands: [[0,35,'#E4EFE9'],[35,60,'#F5EEE0'],[60,80,'#F7E4E1'],[80,100,'#EFD3D0']],
+     bands: [[0,35,'#0c2016'],[35,60,'#211a08'],[60,80,'#2a1210'],[80,100,'#3a0f0c']],
      lines: [{v: score, color: C_SLATE, w: 1.3}],
      marks: piv.filter(p => p.kind === 'low').map(p => ({k: p.k, color: C_CALM}))},
     {h: 80, label: 'TOPPING RISK', labelColor: C_DANGER, min: 0, max: 100, ticks: [0,50,100],
@@ -821,7 +968,7 @@ function gaugeZChart(host, G, g){
     shade: spells(g.reading, inB),
     panels: [
       {h: 110, label: 'GAUGE READING, 0–100', min: 0, max: 100, ticks: [0,50,100],
-       bands: [[B[0], Math.min(B[1],100), 'rgba(192,122,30,.10)']],
+       bands: [[B[0], Math.min(B[1],100), 'rgba(255,162,31,.14)']],
        lines: [{v: g.reading, color: C_SLATE, w: 1.2}]},
       {h: 80, label: 'RAW VALUE', lines: [{v: g.value, color: C_BLUE, w: 1.1}], shade: false},
       {h: 100, label: 'INDEX (SPY, LOG SCALE)', log: true, lines: [{v: G.spy, color: C_INK, w: 1.2}]},
@@ -1328,7 +1475,7 @@ function brief(d){
 
   return `<div class="brief">
     <div class="btitle">Today in one look <span>${String(d.updated).slice(0,10)}</span></div>
-    ${r1}${r2}${r3}${r4}
+    ${r1}${r2}${r3}${r4}<div id="briefValue"></div>
     <div class="bfoot">Start here. Each line opens its section in the menu on the left; the sections
       explain and back up these answers. None of this is a forecast — it says what history did
       after similar days.</div>
@@ -1509,6 +1656,8 @@ function buildNav(d){
      subs: [...new Set(d.indicators.map(i => i.family || 'Other'))].map(f => [f, 'fam-' + f.toLowerCase()])},
     {v: 'sectors', label: 'Sectors', title: 'Breadth by sector'},
     {v: 'signals', label: 'Yes/no signals', title: 'Yes/no signals', badge: fired ? [`${fired} on`, C_CALM] : null},
+    {group: 'Your stocks'},
+    {v: 'value', label: 'Value', title: 'What are my stocks priced for?', badge: ['…', null]},
     {group: 'About'},
     {v: 'trust', label: 'Can I trust it?', title: 'Can I trust it?'},
     {v: 'about', label: 'What this page is', title: 'What this page is'},
@@ -1669,6 +1818,8 @@ function render(d){
       ${fired.length ? '' : '<p class="lede" style="margin-top:14px">Nothing is firing today.</p>'}
     </div>
 
+    <div class="view" data-view="value"><div id="valueApp"></div></div>
+
     <div class="view" data-view="trust">
     <h2 class="part">Can I trust it?
       <small>How the score behaved at past turning points and in known stress episodes.</small></h2>
@@ -1737,6 +1888,27 @@ function render(d){
   mountMain(d);
   mountThrusts(d);
   mountLows(d);
+  mountValue();
+}
+
+// Value section (value/value.js): renders in its own sealed box; reports a summary
+// back so the menu badge and the "Today in one look" line stay current.
+function mountValue(){
+  if(!window.ValueApp) return;
+  ValueApp.mount(document.getElementById('valueApp'), s => {
+    const c = s.counts;
+    const nb = document.querySelector('.nitem[data-v=value] .nb');
+    if(nb) nb.textContent = `${s.total} names`;
+    const bv = document.getElementById('briefValue'); if(!bv) return;
+    const list = a => a.slice(0,3).join(', ');
+    bv.innerHTML = `<div class="brow">
+      <span class="bdot" style="background:var(--caution)"></span>
+      <div><div class="bq">What are my stocks priced for?</div>
+        <div class="ba">${c.lo} of ${s.total} need less growth than they’ve delivered · ${c.hi} need more</div>
+        <div class="bm">At a ${s.rr}% required return.${s.lo.length ? ` Least demanding: ${list(s.lo)}.` : ''}${s.hi.length ? ` Most demanding: ${list(s.hi)}.` : ''}
+          ${c.na ? ` ${c.na} can’t be valued this way.` : ''}${s.red ? ` ${s.red} have red data checks.` : ''} Not a buy/sell list: it shows what each price is betting on.</div></div>
+      <a class="bgo" href="#value">open →</a></div>`;
+  });
 }
 
 fetch('data.json?t=' + Date.now(), {cache:'no-store'})

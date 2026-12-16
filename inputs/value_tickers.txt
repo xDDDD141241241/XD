@@ -1,0 +1,26 @@
+# Value section of the Risk Monitor: one stock per line (Yahoo Finance symbol). Text after # is ignored.
+# Easiest way to change this list: the "+ ADD" and "x" buttons in the Value section.
+GOOG      # Alphabet
+WKL.AS    # Wolters Kluwer
+BRK-B     # Berkshire Hathaway
+APH       # Amphenol
+AVGO      # Broadcom
+LIN       # Linde
+DB1.DE    # Deutsche Boerse
+MSFT      # Microsoft
+RMS.PA    # Hermes
+VST       # Vistra
+CPRT      # Copart
+DHR       # Danaher
+WM        # Waste Management
+NNE       # Nano Nuclear Energy
+IOT       # Samsara
+VRSN      # Verisign
+ALV.DE    # Allianz
+SYK       # Stryker
+MCD       # McDonald's
+NKE       # Nike
+PG        # Procter & Gamble
+ORCL      # Oracle
+005930.KS # Samsung Electronics
+GAW.L     # Games Workshop
