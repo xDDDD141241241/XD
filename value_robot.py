@@ -26,7 +26,7 @@ FUND = os.path.join(DDIR, "fundamentals.json")
 PRICES = os.path.join(DDIR, "prices.json")
 ACTION_TXT = os.environ.get("VALUE_ACTION_TXT", "/tmp/value_action.txt")  # not published
 
-SEC_HEADERS = {"User-Agent": "Private research value-robot xDDDD141241241@users.noreply.github.com",
+SEC_HEADERS = {"User-Agent": "Private research value-robot contact-removed",
                "Accept-Encoding": "gzip, deflate"}
 FUND_MAX_AGE_H = 20
 SUBUNIT = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
@@ -108,47 +108,49 @@ def retry(fn, tries=3, wait=4):
 
 
 # ---------------------------------------------------------------- Yahoo figures
+YF_FIELDS = {  # our name: (statement, [Yahoo row names in order of preference])
+    "revenue": ("inc", ["Total Revenue", "Operating Revenue"]),
+    "op_income": ("inc", ["Operating Income", "EBIT"]),
+    "net_income": ("inc", ["Net Income Common Stockholders", "Net Income"]),
+    "pretax": ("inc", ["Pretax Income"]),
+    "tax": ("inc", ["Tax Provision"]),
+    "ebitda": ("inc", ["EBITDA", "Normalized EBITDA"]),
+    "shares": ("inc", ["Diluted Average Shares"]),
+    "ocf": ("cf", ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"]),
+    "capex": ("cf", ["Capital Expenditure", "Purchase Of PPE"]),
+    "sbc": ("cf", ["Stock Based Compensation"]),
+    "da": ("cf", ["Depreciation And Amortization", "Depreciation Amortization Depletion"]),
+    "equity": ("bs", ["Stockholders Equity", "Common Stock Equity"]),
+    "invested_capital": ("bs", ["Invested Capital"]),
+    "debt": ("bs", ["Total Debt"]),
+    "cash": ("bs", ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"]),
+    "shares_bs": ("bs", ["Ordinary Shares Number", "Share Issued"]),
+}
+
+
 def fetch_yahoo(sym):
     t = yf.Ticker(sym)
     info = retry(lambda: t.info) or {}
     if not info or (info.get("quoteType") is None and info.get("longName") is None):
         raise RuntimeError("no data from Yahoo")
-    cf = retry(lambda: t.cashflow)
-    inc = retry(lambda: t.income_stmt)
-    bs = retry(lambda: t.balance_sheet)
-
-    cols = []
-    for df in (cf, inc, bs):
-        if df is not None and not df.empty:
-            cols += list(df.columns)
-    cols = sorted(set(cols))
+    st = {"cf": retry(lambda: t.cashflow), "inc": retry(lambda: t.income_stmt), "bs": retry(lambda: t.balance_sheet)}
+    if st["inc"] is not None and not st["inc"].empty and "Reconciled Depreciation" in st["inc"].index:
+        pass
+    cols = sorted({c for df in st.values() if df is not None and not df.empty for c in df.columns})
     years = []
     for c in cols:
-        y = {
-            "end": str(c.date()),
-            "revenue": row(inc, ["Total Revenue", "Operating Revenue"], c) if c in getattr(inc, "columns", []) else None,
-            "op_income": row(inc, ["Operating Income", "EBIT"], c) if c in getattr(inc, "columns", []) else None,
-            "net_income": row(inc, ["Net Income Common Stockholders", "Net Income"], c) if c in getattr(inc, "columns", []) else None,
-            "diluted_shares": row(inc, ["Diluted Average Shares"], c) if c in getattr(inc, "columns", []) else None,
-            "ocf": row(cf, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], c) if c in getattr(cf, "columns", []) else None,
-            "capex": row(cf, ["Capital Expenditure", "Purchase Of PPE"], c) if c in getattr(cf, "columns", []) else None,
-            "sbc": row(cf, ["Stock Based Compensation"], c) if c in getattr(cf, "columns", []) else None,
-            "equity_bs": row(bs, ["Stockholders Equity", "Common Stock Equity"], c) if c in getattr(bs, "columns", []) else None,
-            "shares_bs": row(bs, ["Ordinary Shares Number", "Share Issued"], c) if c in getattr(bs, "columns", []) else None,
-        }
-        if any(v is not None for k, v in y.items() if k != "end"):
+        y = {"end": str(c.date()), "src": "Yahoo"}
+        for k, (where, names) in YF_FIELDS.items():
+            df = st[where]
+            y[k] = row(df, names, c) if (df is not None and not df.empty and c in df.columns) else None
+        if y["da"] is None and st["inc"] is not None and not st["inc"].empty and c in st["inc"].columns:
+            y["da"] = row(st["inc"], ["Reconciled Depreciation"], c)
+        if y["capex"] is not None:
+            y["capex"] = -abs(y["capex"])
+        if y["shares"] is None:
+            y["shares"] = y["shares_bs"]
+        if any(v is not None for k, v in y.items() if k not in ("end", "src")):
             years.append(y)
-
-    bal = {}
-    if bs is not None and not bs.empty:
-        c = max(bs.columns)
-        bal = {
-            "asof": str(c.date()),
-            "debt": row(bs, ["Total Debt"], c),
-            "cash": row(bs, ["Cash Cash Equivalents And Short Term Investments", "Cash And Cash Equivalents"], c),
-            "equity": row(bs, ["Stockholders Equity", "Common Stock Equity"], c),
-            "shares": row(bs, ["Ordinary Shares Number", "Share Issued"], c),
-        }
 
     px_ccy = info.get("currency") or ""
     fin_ccy = info.get("financialCurrency") or px_ccy
@@ -156,7 +158,7 @@ def fetch_yahoo(sym):
     fx = 1.0
     if fin_ccy and px_ccy_norm and fin_ccy != px_ccy_norm:
         fx = fx_rate(fin_ccy, px_ccy_norm)
-
+    last = years[-1] if years else {}
     return {
         "symbol": sym,
         "name": info.get("longName") or info.get("shortName") or sym,
@@ -171,7 +173,8 @@ def fetch_yahoo(sym):
         "shares_now": effective_shares(info, px_factor),
         "shares_class": num(info.get("sharesOutstanding")),
         "years": years,
-        "balance": bal,
+        "balance": {"asof": last.get("end"), "debt": last.get("debt"), "cash": last.get("cash"),
+                    "equity": last.get("equity"), "shares": last.get("shares_bs")},
     }
 
 
@@ -204,11 +207,27 @@ def fx_rate(frm, to):
     return float(h["Close"].dropna().iloc[-1])
 
 
-# ---------------------------------------------------------------- SEC cross-check (US only)
+# ---------------------------------------------------------------- SEC filings (US-listed companies)
 _sec_map = None
-
-
 _sec_fail = None
+
+SEC_FLOW = {  # our name: XBRL tags, first that has data wins per year
+    "revenue": ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
+                "RevenueFromContractWithCustomerIncludingAssessedTax", "RevenuesNetOfInterestExpense"],
+    "op_income": ["OperatingIncomeLoss"],
+    "net_income": ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
+    "pretax": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+               "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"],
+    "tax": ["IncomeTaxExpenseBenefit"],
+    "ocf": ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
+    "da": ["DepreciationDepletionAndAmortization", "DepreciationAmortizationAndAccretionNet", "DepreciationAndAmortization",
+           "Depreciation"],
+    "sbc": ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"],
+}
+SEC_INSTANT = {
+    "equity": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
+}
 
 
 def sec_cik(sym):
@@ -224,15 +243,22 @@ def sec_cik(sym):
     return _sec_map.get(sym.upper()) or _sec_map.get(sym.upper().replace("-", "."))
 
 
-def sec_series(facts, tags, flow=True):
-    """Annual values (10-K, full year) for the first tags that have them; merged by fiscal year end."""
-    gaap = facts.get("facts", {}).get("us-gaap", {})
+def _sec_vals(gaap, tag, unit_pref):
+    units = gaap.get(tag, {}).get("units", {})
+    for u in unit_pref:
+        if u in units:
+            return units[u]
+    return []
+
+
+def sec_series(gaap, tags, flow=True, units=("USD",), pick="latest"):
+    """{fiscal-year end: value} from 10-K filings. pick='latest' uses the most recent filing
+    (restated figures), 'first' the original one (needed for share counts, see split check)."""
     merged = {}
     for tag in tags:
-        units = gaap.get(tag, {}).get("units", {})
-        vals = units.get("USD") or units.get("shares") or []
-        for v in vals:
-            if not str(v.get("form", "")).startswith("10-K"):
+        best = {}
+        for v in _sec_vals(gaap, tag, units):
+            if not str(v.get("form", "")).startswith("10-K") or v.get("fp") not in (None, "FY"):
                 continue
             end = v.get("end")
             if flow:
@@ -242,9 +268,13 @@ def sec_series(facts, tags, flow=True):
                 days = (dt.date.fromisoformat(end) - dt.date.fromisoformat(st)).days
                 if days < 350 or days > 380:
                     continue
-            if end not in merged:  # earlier tags win
-                merged[end] = v.get("val")
-    return [{"end": k, "val": merged[k]} for k in sorted(merged)][-11:]
+            filed = v.get("filed", "")
+            cur = best.get(end)
+            if cur is None or (filed > cur[0] if pick == "latest" else filed < cur[0]):
+                best[end] = (filed, v.get("val"))
+        for end, (_, val) in best.items():
+            merged.setdefault(end, val)  # earlier tags in the list win
+    return dict(sorted(merged.items())[-12:])
 
 
 def fetch_sec(sym):
@@ -253,15 +283,55 @@ def fetch_sec(sym):
         return None
     r = requests.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json", headers=SEC_HEADERS, timeout=60)
     r.raise_for_status()
-    facts = r.json()
-    return {
-        "cik": cik,
-        "revenue": sec_series(facts, ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
-                                      "RevenueFromContractWithCustomerIncludingAssessedTax"]),
-        "ocf": sec_series(facts, ["NetCashProvidedByUsedInOperatingActivities"]),
-        "capex": sec_series(facts, ["PaymentsToAcquirePropertyPlantAndEquipment"]),
-        "diluted_shares": sec_series(facts, ["WeightedAverageNumberOfDilutedSharesOutstanding"]),
-    }
+    gaap = r.json().get("facts", {}).get("us-gaap", {})
+    out = {k: sec_series(gaap, tags) for k, tags in SEC_FLOW.items()}
+    out.update({k: sec_series(gaap, tags, flow=False) for k, tags in SEC_INSTANT.items()})
+    out["shares"] = sec_series(gaap, ["WeightedAverageNumberOfDilutedSharesOutstanding"], units=("shares",), pick="first")
+    out["cik"] = cik
+    return out
+
+
+def merge_years(yahoo_years, sec):
+    """One yearly table: SEC (official) where it has a figure, Yahoo fills the gaps."""
+    if not sec:
+        return yahoo_years, None
+    ends = sorted({e for k, ser in sec.items() if isinstance(ser, dict) for e in ser})
+    ybyend = {y["end"]: y for y in yahoo_years}
+
+    def near(end):
+        for ye, y in ybyend.items():
+            if abs((dt.date.fromisoformat(ye) - dt.date.fromisoformat(end)).days) <= 20:
+                return ye
+        return None
+    rows = {}
+    for e in ends:
+        r = {"end": e, "src": "SEC"}
+        for k in list(SEC_FLOW) + list(SEC_INSTANT) + ["shares"]:
+            v = sec.get(k, {}).get(e)
+            r[k] = (-abs(v) if (k == "capex" and v is not None) else v)
+        ye = near(e)
+        if ye:
+            y = ybyend.pop(ye)
+            for k, v in y.items():
+                if k not in ("end", "src") and r.get(k) is None and v is not None:
+                    r[k] = v
+                    r["src"] = "SEC+Yahoo"
+        rows[e] = r
+    for ye, y in ybyend.items():  # Yahoo-only years
+        rows[ye] = y
+    years = [rows[k] for k in sorted(rows)]
+    years = [y for y in years if y.get("revenue") is not None or y.get("net_income") is not None]
+    # cross-check: latest year Yahoo revenue vs SEC revenue
+    check = None
+    for y in reversed(yahoo_years):
+        e = near_sec = None
+        for se in sec.get("revenue", {}):
+            if abs((dt.date.fromisoformat(se) - dt.date.fromisoformat(y["end"])).days) <= 20:
+                near_sec = se
+        if near_sec and y.get("revenue"):
+            check = {"end": y["end"], "yahoo": y["revenue"], "sec": sec["revenue"][near_sec]}
+            break
+    return years, check
 
 
 def fetch_company(sym):
@@ -269,11 +339,36 @@ def fetch_company(sym):
     d["sec"] = None
     if d["fin_currency"] == "USD" and "." not in sym:  # US-listed, reports in dollars -> files with the SEC
         try:
-            d["sec"] = fetch_sec(sym)
+            sec = fetch_sec(sym)
+            if sec:
+                d["years"], d["check"] = merge_years(d["years"], sec)
+                d["sec"] = {"cik": sec["cik"], "years": len(sec.get("revenue", {}))}
         except Exception as e:
             d["sec_error"] = str(e)[:200]
+    for y in d["years"]:  # old field names, used by the previous page version
+        y.setdefault("diluted_shares", y.get("shares"))
+        y.setdefault("equity_bs", y.get("equity"))
     d["fetched"] = now_iso()
     return d
+
+
+def fetch_price_history(symbols, fund):
+    """Monthly closes for ~12 years (split-adjusted), for the 'own history' comparison."""
+    out = {}
+    try:
+        data = retry(lambda: yf.download(symbols, period="12y", interval="1mo", group_by="ticker",
+                                         progress=False, auto_adjust=False, threads=False))
+    except Exception as e:
+        print("price history failed:", e)
+        return out
+    for s in symbols:
+        try:
+            ser = (data[s]["Close"] if len(symbols) > 1 else data["Close"]).dropna()
+            fac = (fund.get(s) or {}).get("px_factor", 1.0)
+            out[s] = [[str(i.date()), round(float(v) * fac, 4)] for i, v in ser.items()]
+        except Exception:
+            continue
+    return out
 
 
 # ---------------------------------------------------------------- prices
@@ -397,6 +492,11 @@ def main():
         write_tickers(symbols, names)
     else:
         refresh(symbols, fund, force=(mode == "full"))
+    if mode in ("full", "add") or any("px_hist" not in v for v in fund["stocks"].values()):
+        hist = fetch_price_history(symbols, fund["stocks"])
+        for k, v in hist.items():
+            if k in fund["stocks"]:
+                fund["stocks"][k]["px_hist"] = v
 
     # drop stocks no longer on the list
     fund["stocks"] = {k: v for k, v in fund["stocks"].items() if k in symbols}
