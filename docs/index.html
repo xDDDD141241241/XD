@@ -1900,13 +1900,13 @@ function mountValue(){
     const nb = document.querySelector('.nitem[data-v=value] .nb');
     if(nb) nb.textContent = `${s.total} names`;
     const bv = document.getElementById('briefValue'); if(!bv) return;
-    const list = a => a.slice(0,3).join(', ');
+    const list = a => a.slice(0,4).join(', ') + (a.length > 4 ? ` +${a.length-4} more` : '');
     bv.innerHTML = `<div class="brow">
       <span class="bdot" style="background:var(--caution)"></span>
       <div><div class="bq">What are my stocks priced for?</div>
-        <div class="ba">${c.lo} of ${s.total} need less growth than they’ve delivered · ${c.hi} need more</div>
-        <div class="bm">At a ${s.rr}% required return.${s.lo.length ? ` Least demanding: ${list(s.lo)}.` : ''}${s.hi.length ? ` Most demanding: ${list(s.hi)}.` : ''}
-          ${c.na ? ` ${c.na} can’t be valued this way.` : ''}${s.red ? ` ${s.red} have red data checks.` : ''} Not a buy/sell list: it shows what each price is betting on.</div></div>
+        <div class="ba">${s.bothLo.length} look low on both measures · ${s.bothHi.length} look high on both</div>
+        <div class="bm">Each stock valued with the yardstick for its kind of business, and against its own history, at a ${s.rr}% required return.${s.bothLo.length ? ` Low on both: ${list(s.bothLo)}.` : ''}${s.bothHi.length ? ` High on both: ${list(s.bothHi)}.` : ''}${s.diff.length ? ` Measures disagree: ${list(s.diff)}.` : ''}
+          ${s.red ? ` ${s.red} have red data checks.` : ''} Not a buy/sell list: it shows what each price is betting on.</div></div>
       <a class="bgo" href="#value">open →</a></div>`;
   });
 }
