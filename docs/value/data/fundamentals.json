@@ -36,7 +36,7 @@
    },
    "country": "South Korea",
    "currency": "KRW",
-   "fetched": "2026-12-16T21:09:29+00:00",
+   "fetched": "2026-12-17T11:01:33+00:00",
    "fin_currency": "KRW",
    "fx": 1.0,
    "industry": "Consumer Electronics",
@@ -617,14 +617,14 @@
     ],
     [
      "2026-12-01",
-     174000.0
+     179000.0
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Technology",
    "shares_class": 5709556199.0,
-   "shares_now": 6511927131.030069,
+   "shares_now": 6511926988.822883,
    "symbol": "005930.KS",
    "years": [
     {
@@ -731,7 +731,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T21:09:13+00:00",
+   "fetched": "2026-12-17T11:01:19+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -1312,14 +1312,14 @@
     ],
     [
      "2026-12-01",
-     450.1
+     454.3
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Financial Services",
    "shares_class": 373994237.0,
-   "shares_now": 373994230.04665625,
+   "shares_now": 373994246.48029935,
    "symbol": "ALV.DE",
    "years": [
     {
@@ -1431,7 +1431,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:38+00:00",
+   "fetched": "2026-12-17T11:00:51+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Electronic Components",
@@ -2012,7 +2012,7 @@
     ],
     [
      "2026-12-01",
-     73.34
+     73.61
     ]
    ],
    "quote_type": "EQUITY",
@@ -2022,7 +2022,7 @@
    },
    "sector": "Technology",
    "shares_class": 2469261188.0,
-   "shares_now": 2469261145.5685844,
+   "shares_now": 2469261330.3627224,
    "symbol": "APH",
    "years": [
     {
@@ -2270,7 +2270,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:41+00:00",
+   "fetched": "2026-12-17T11:00:53+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Semiconductors",
@@ -2857,7 +2857,7 @@
    "quote_type": "EQUITY",
    "sec": {
     "cik": 1730168,
-    "years": 10
+    "years": 11
    },
    "sector": "Technology",
    "shares_class": 4773629865.0,
@@ -3063,6 +3063,24 @@
      "shares_bs": 4741000000.0,
      "src": "SEC+Yahoo",
      "tax": -397000000
+    },
+    {
+     "capex": -1958000000,
+     "da": 10227308362.369339,
+     "da_scaled": 15.29,
+     "diluted_shares": 4883000000,
+     "end": "2026-11-01",
+     "equity": 112488000000,
+     "equity_bs": 112488000000,
+     "net_income": 45466000000,
+     "ocf": 47239000000,
+     "op_income": 54742000000,
+     "pretax": 52255000000,
+     "revenue": 106531000000,
+     "sbc": 8328000000,
+     "shares": 4883000000,
+     "src": "SEC",
+     "tax": 6789000000
     }
    ]
   },
@@ -3081,7 +3099,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:35+00:00",
+   "fetched": "2026-12-17T11:00:49+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -3662,7 +3680,7 @@
     ],
     [
      "2026-12-01",
-     557.78
+     558.17
     ]
    ],
    "quote_type": "EQUITY",
@@ -3672,7 +3690,7 @@
    },
    "sector": "Financial Services",
    "shares_class": 1403805594.0,
-   "shares_now": 2124519489.5765357,
+   "shares_now": 2124519153.5482023,
    "symbol": "BRK-B",
    "years": [
     {
@@ -3916,7 +3934,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:57+00:00",
+   "fetched": "2026-12-17T11:01:06+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -4750,7 +4768,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-16T21:08:46+00:00",
+   "fetched": "2026-12-17T11:00:57+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Financial Data & Stock Exchanges",
@@ -5331,14 +5349,14 @@
     ],
     [
      "2026-12-01",
-     312.0
+     306.0
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Financial Services",
    "shares_class": 178187660.0,
-   "shares_now": 178187657.84615386,
+   "shares_now": 178187658.875817,
    "symbol": "DB1.DE",
    "years": [
     {
@@ -5450,7 +5468,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:00+00:00",
+   "fetched": "2026-12-17T11:01:08+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Diagnostics & Research",
@@ -6031,7 +6049,7 @@
     ],
     [
      "2026-12-01",
-     231.15
+     231.24
     ]
    ],
    "quote_type": "EQUITY",
@@ -6041,7 +6059,7 @@
    },
    "sector": "Healthcare",
    "shares_class": 703530815.0,
-   "shares_now": 703530802.8898983,
+   "shares_now": 703530830.5137519,
    "symbol": "DHR",
    "years": [
     {
@@ -6292,7 +6310,7 @@
    },
    "country": "United Kingdom",
    "currency": "GBP",
-   "fetched": "2026-12-16T21:09:31+00:00",
+   "fetched": "2026-12-17T11:01:35+00:00",
    "fin_currency": "GBP",
    "fx": 1.0,
    "industry": "Leisure",
@@ -6873,14 +6891,14 @@
     ],
     [
      "2026-12-01",
-     144.5
+     142.8943
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Consumer Cyclical",
    "shares_class": 33087058.0,
-   "shares_now": 33087059.266435985,
+   "shares_now": 33087058.64766932,
    "symbol": "GAW.L",
    "years": [
     {
@@ -6992,7 +7010,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:31+00:00",
+   "fetched": "2026-12-17T11:00:45+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Internet Content & Information",
@@ -7831,7 +7849,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:08+00:00",
+   "fetched": "2026-12-17T11:01:15+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -8230,7 +8248,7 @@
    },
    "country": "United Kingdom",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:43+00:00",
+   "fetched": "2026-12-17T11:00:55+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Chemicals",
@@ -9035,7 +9053,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:18+00:00",
+   "fetched": "2026-12-17T11:01:24+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Restaurants",
@@ -9616,7 +9634,7 @@
     ],
     [
      "2026-12-01",
-     278.965
+     279.0
     ]
    ],
    "quote_type": "EQUITY",
@@ -9626,7 +9644,7 @@
    },
    "sector": "Consumer Cyclical",
    "shares_class": 705784744.0,
-   "shares_now": 705784767.7809045,
+   "shares_now": 705784784.2867384,
    "symbol": "MCD",
    "years": [
     {
@@ -9882,7 +9900,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:49+00:00",
+   "fetched": "2026-12-17T11:01:00+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -10729,7 +10747,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:21+00:00",
+   "fetched": "2026-12-17T11:01:26+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Footwear & Accessories",
@@ -11310,7 +11328,7 @@
     ],
     [
      "2026-12-01",
-     33.6
+     33.59
     ]
    ],
    "quote_type": "EQUITY",
@@ -11320,7 +11338,7 @@
    },
    "sector": "Consumer Cyclical",
    "shares_class": 1203921077.0,
-   "shares_now": 1485308708.5714285,
+   "shares_now": 1485308860.0178623,
    "symbol": "NKE",
    "years": [
     {
@@ -11564,7 +11582,7 @@
    "check": null,
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:05+00:00",
+   "fetched": "2026-12-17T11:01:13+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Industrial Machinery",
@@ -11809,7 +11827,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:26+00:00",
+   "fetched": "2026-12-17T11:01:30+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -12656,7 +12674,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:24+00:00",
+   "fetched": "2026-12-17T11:01:28+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Household & Personal Products",
@@ -13237,7 +13255,7 @@
     ],
     [
      "2026-12-01",
-     172.77
+     172.78
     ]
    ],
    "quote_type": "EQUITY",
@@ -13247,7 +13265,7 @@
    },
    "sector": "Consumer Defensive",
    "shares_class": 2317783143.0,
-   "shares_now": 2317783038.814609,
+   "shares_now": 2317782975.992592,
    "symbol": "PG",
    "years": [
     {
@@ -13490,7 +13508,7 @@
    },
    "country": "France",
    "currency": "EUR",
-   "fetched": "2026-12-16T21:08:51+00:00",
+   "fetched": "2026-12-17T11:01:01+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Luxury Goods",
@@ -14071,14 +14089,14 @@
     ],
     [
      "2026-12-01",
-     1165.0
+     1161.0
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Consumer Cyclical",
    "shares_class": 104355094.0,
-   "shares_now": 104355096.39141631,
+   "shares_now": 104355093.82945736,
    "symbol": "RMS.PA",
    "years": [
     {
@@ -14190,7 +14208,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:16+00:00",
+   "fetched": "2026-12-17T11:01:22+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Medical Devices",
@@ -14771,7 +14789,7 @@
     ],
     [
      "2026-12-01",
-     291.16
+     291.2
     ]
    ],
    "quote_type": "EQUITY",
@@ -14781,7 +14799,7 @@
    },
    "sector": "Healthcare",
    "shares_class": 380691004.0,
-   "shares_now": 380691012.72152764,
+   "shares_now": 380691017.14285713,
    "symbol": "SYK",
    "years": [
     {
@@ -15029,7 +15047,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:11+00:00",
+   "fetched": "2026-12-17T11:01:17+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -15868,7 +15886,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:08:54+00:00",
+   "fetched": "2026-12-17T11:01:04+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Utilities - Independent Power Producers",
@@ -16361,7 +16379,7 @@
     ],
     [
      "2026-12-01",
-     130.2
+     130.27
     ]
    ],
    "quote_type": "EQUITY",
@@ -16371,7 +16389,7 @@
    },
    "sector": "Utilities",
    "shares_class": 339394683.0,
-   "shares_now": 339394685.8371736,
+   "shares_now": 339394710.9234666,
    "symbol": "VST",
    "years": [
     {
@@ -16568,7 +16586,7 @@
    },
    "country": "Netherlands",
    "currency": "EUR",
-   "fetched": "2026-12-16T21:08:33+00:00",
+   "fetched": "2026-12-17T11:00:47+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -17149,14 +17167,14 @@
     ],
     [
      "2026-12-01",
-     94.44
+     93.26
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Industrials",
    "shares_class": 222021051.0,
-   "shares_now": 222021069.038543,
+   "shares_now": 222021053.57066265,
    "symbol": "WKL.AS",
    "years": [
     {
@@ -17268,7 +17286,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-16T21:09:02+00:00",
+   "fetched": "2026-12-17T11:01:10+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Waste Management",
@@ -17849,7 +17867,7 @@
     ],
     [
      "2026-12-01",
-     234.3
+     234.32
     ]
    ],
    "quote_type": "EQUITY",
@@ -17859,7 +17877,7 @@
    },
    "sector": "Industrials",
    "shares_class": 397634916.0,
-   "shares_now": 397634924.93384546,
+   "shares_now": 397634932.33185387,
    "symbol": "WM",
    "years": [
     {
@@ -18094,5 +18112,5 @@
   }
  },
  "types": {},
- "updated": "2026-12-17T01:19:38+00:00"
+ "updated": "2026-12-17T11:01:39+00:00"
 }
