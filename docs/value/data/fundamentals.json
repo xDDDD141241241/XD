@@ -36,7 +36,7 @@
    },
    "country": "South Korea",
    "currency": "KRW",
-   "fetched": "2026-12-17T11:01:33+00:00",
+   "fetched": "2026-12-18T10:38:41+00:00",
    "fin_currency": "KRW",
    "fx": 1.0,
    "industry": "Consumer Electronics",
@@ -617,14 +617,14 @@
     ],
     [
      "2026-12-01",
-     179000.0
+     178100.0
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Technology",
    "shares_class": 5709556199.0,
-   "shares_now": 6511926988.822883,
+   "shares_now": 6511927646.862302,
    "symbol": "005930.KS",
    "years": [
     {
@@ -678,7 +678,7 @@
      "cash": 112651790000000.0,
      "da": 42630822000000.0,
      "debt": 19330184000000.0,
-     "diluted_shares": 5940082550.0,
+     "diluted_shares": 5969782550.0,
      "ebitda": 81157657000000.0,
      "end": "2024-12-31",
      "equity": 391687603000000.0,
@@ -691,7 +691,7 @@
      "pretax": 37529734000000.0,
      "revenue": 300870903000000.0,
      "sbc": null,
-     "shares": 5940082550.0,
+     "shares": 5969782550.0,
      "shares_bs": 5940082550.0,
      "src": "Yahoo",
      "tax": 3078383000000.0
@@ -701,7 +701,7 @@
      "cash": 125847114000000.0,
      "da": 46926592000000.0,
      "debt": 25239139000000.0,
-     "diluted_shares": 6630180138.0,
+     "diluted_shares": 5891373000.0,
      "ebitda": 96664037000000.0,
      "end": "2025-12-31",
      "equity": 424313255000000.0,
@@ -714,7 +714,7 @@
      "pretax": 49481471000000.0,
      "revenue": 333605938000000.0,
      "sbc": null,
-     "shares": 6630180138.0,
+     "shares": 5891373000.0,
      "shares_bs": 6630180138.0,
      "src": "Yahoo",
      "tax": 4274666000000.0
@@ -731,7 +731,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-17T11:01:19+00:00",
+   "fetched": "2026-12-18T10:38:28+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -1312,14 +1312,14 @@
     ],
     [
      "2026-12-01",
-     454.3
+     457.5
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Financial Services",
    "shares_class": 373994237.0,
-   "shares_now": 373994246.48029935,
+   "shares_now": 373994255.38797814,
    "symbol": "ALV.DE",
    "years": [
     {
@@ -1327,7 +1327,7 @@
      "cash": 567788000000.0,
      "da": 2179000000.0,
      "debt": 29498000000.0,
-     "diluted_shares": 401589162.0,
+     "diluted_shares": 406260704.0,
      "ebitda": null,
      "end": "2022-12-31",
      "equity": 54415000000.0,
@@ -1340,7 +1340,7 @@
      "pretax": 9664000000.0,
      "revenue": 79860000000.0,
      "sbc": null,
-     "shares": 401589162.0,
+     "shares": 406260704.0,
      "shares_bs": 401589162.0,
      "src": "Yahoo",
      "tax": 2808000000.0
@@ -1350,7 +1350,7 @@
      "cash": 589942000000.0,
      "da": 2272000000.0,
      "debt": 29983000000.0,
-     "diluted_shares": 391458589.0,
+     "diluted_shares": 396315983.0,
      "ebitda": null,
      "end": "2023-12-31",
      "equity": 58239000000.0,
@@ -1363,7 +1363,7 @@
      "pretax": 11582000000.0,
      "revenue": 119667000000.0,
      "sbc": null,
-     "shares": 391458589.0,
+     "shares": 396315983.0,
      "shares_bs": 391458589.0,
      "src": "Yahoo",
      "tax": 2550000000.0
@@ -1373,7 +1373,7 @@
      "cash": 606519000000.0,
      "da": 2154000000.0,
      "debt": 34839000000.0,
-     "diluted_shares": 385919437.0,
+     "diluted_shares": 388583250.0,
      "ebitda": null,
      "end": "2024-12-31",
      "equity": 60287000000.0,
@@ -1386,7 +1386,7 @@
      "pretax": 14016000000.0,
      "revenue": 139947000000.0,
      "sbc": null,
-     "shares": 385919437.0,
+     "shares": 388583250.0,
      "shares_bs": 385919437.0,
      "src": "Yahoo",
      "tax": 3476000000.0
@@ -1396,7 +1396,7 @@
      "cash": 600102000000.0,
      "da": 2178000000.0,
      "debt": 35275000000.0,
-     "diluted_shares": 380242198.0,
+     "diluted_shares": 382958691.0,
      "ebitda": null,
      "end": "2025-12-31",
      "equity": 62722000000.0,
@@ -1409,7 +1409,7 @@
      "pretax": 15460000000.0,
      "revenue": 137450000000.0,
      "sbc": null,
-     "shares": 380242198.0,
+     "shares": 382958691.0,
      "shares_bs": 380242198.0,
      "src": "Yahoo",
      "tax": 4030000000.0
@@ -1431,7 +1431,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:00:51+00:00",
+   "fetched": "2026-12-18T10:37:59+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Electronic Components",
@@ -2012,7 +2012,7 @@
     ],
     [
      "2026-12-01",
-     73.61
+     77.4
     ]
    ],
    "quote_type": "EQUITY",
@@ -2022,7 +2022,7 @@
    },
    "sector": "Technology",
    "shares_class": 2469261188.0,
-   "shares_now": 2469261330.3627224,
+   "shares_now": 2469261428.4237723,
    "symbol": "APH",
    "years": [
     {
@@ -2257,20 +2257,20 @@
   },
   "AVGO": {
    "balance": {
-    "asof": "2025-10-31",
-    "cash": 16178000000.0,
-    "debt": 65136000000.0,
-    "equity": 81292000000.0,
-    "shares": 4741000000.0
+    "asof": "2026-10-31",
+    "cash": null,
+    "debt": null,
+    "equity": null,
+    "shares": null
    },
    "check": {
-    "end": "2025-10-31",
-    "sec": 63887000000,
-    "yahoo": 63887000000.0
+    "end": "2026-10-31",
+    "sec": 106531000000,
+    "yahoo": 106531000000.0
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:00:53+00:00",
+   "fetched": "2026-12-18T10:38:01+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Semiconductors",
@@ -2851,7 +2851,7 @@
     ],
     [
      "2026-12-01",
-     360.68
+     389.05
     ]
    ],
    "quote_type": "EQUITY",
@@ -2861,7 +2861,7 @@
    },
    "sector": "Technology",
    "shares_class": 4773629865.0,
-   "shares_now": 4773630029.677277,
+   "shares_now": 4773629774.599666,
    "symbol": "AVGO",
    "years": [
     {
@@ -3095,11 +3095,11 @@
    "check": {
     "end": "2025-12-31",
     "sec": 371444000000,
-    "yahoo": 410522000000.0
+    "yahoo": 371444000000.0
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:00:49+00:00",
+   "fetched": "2026-12-18T10:37:57+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Insurance - Diversified",
@@ -3680,7 +3680,7 @@
     ],
     [
      "2026-12-01",
-     558.17
+     566.62
     ]
    ],
    "quote_type": "EQUITY",
@@ -3690,7 +3690,7 @@
    },
    "sector": "Financial Services",
    "shares_class": 1403805594.0,
-   "shares_now": 2124519153.5482023,
+   "shares_now": 2124519311.7362607,
    "symbol": "BRK-B",
    "years": [
     {
@@ -3834,7 +3834,7 @@
      "cash": 128585000000.0,
      "da": 10899000000,
      "debt": 122744000000.0,
-     "diluted_shares": 1459733.0,
+     "diluted_shares": 2212053394.0,
      "end": "2022-12-31",
      "equity": 473424000000,
      "equity_bs": 473424000000,
@@ -3846,7 +3846,7 @@
      "pretax": -30500000000,
      "revenue": 302020000000,
      "sbc": null,
-     "shares": 1459733.0,
+     "shares": 2212053394.0,
      "shares_bs": 1459733.0,
      "src": "SEC+Yahoo",
      "tax": -8502000000
@@ -3856,7 +3856,7 @@
      "cash": 167641000000.0,
      "da": 12486000000,
      "debt": 128271000000.0,
-     "diluted_shares": 1441483.0,
+     "diluted_shares": 2184655908.0,
      "end": "2023-12-31",
      "equity": 561273000000,
      "equity_bs": 561273000000,
@@ -3868,7 +3868,7 @@
      "pretax": 120166000000,
      "revenue": 364482000000,
      "sbc": null,
-     "shares": 1441483.0,
+     "shares": 2184655908.0,
      "shares_bs": 1441483.0,
      "src": "SEC+Yahoo",
      "tax": 23019000000
@@ -3878,7 +3878,7 @@
      "cash": 334201000000.0,
      "da": 12855000000,
      "debt": 124762000000.0,
-     "diluted_shares": 1438223.0,
+     "diluted_shares": 2159053920.0,
      "end": "2024-12-31",
      "equity": 649368000000,
      "equity_bs": 649368000000,
@@ -3890,7 +3890,7 @@
      "pretax": 110376000000,
      "revenue": 371433000000,
      "sbc": null,
-     "shares": 1438223.0,
+     "shares": 2159053920.0,
      "shares_bs": 1438223.0,
      "src": "SEC+Yahoo",
      "tax": 20815000000
@@ -3900,7 +3900,7 @@
      "cash": 373311000000.0,
      "da": 13476000000,
      "debt": 129081000000.0,
-     "diluted_shares": 1438223.0,
+     "diluted_shares": 2157333421.0,
      "end": "2025-12-31",
      "equity": 717419000000,
      "equity_bs": 717419000000,
@@ -3912,7 +3912,7 @@
      "pretax": 82459000000,
      "revenue": 371444000000,
      "sbc": null,
-     "shares": 1438223.0,
+     "shares": 2157333421.0,
      "shares_bs": 1438223.0,
      "src": "SEC+Yahoo",
      "tax": 15199000000
@@ -3934,7 +3934,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:06+00:00",
+   "fetched": "2026-12-18T10:38:15+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -4515,7 +4515,7 @@
     ],
     [
      "2026-12-01",
-     32.84
+     32.57
     ]
    ],
    "quote_type": "EQUITY",
@@ -4525,7 +4525,7 @@
    },
    "sector": "Industrials",
    "shares_class": 872262440.0,
-   "shares_now": 872262470.1583434,
+   "shares_now": 872262441.2649678,
    "symbol": "CPRT",
    "years": [
     {
@@ -4768,7 +4768,7 @@
    },
    "country": "Germany",
    "currency": "EUR",
-   "fetched": "2026-12-17T11:00:57+00:00",
+   "fetched": "2026-12-18T10:38:06+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Financial Data & Stock Exchanges",
@@ -5349,14 +5349,14 @@
     ],
     [
      "2026-12-01",
-     306.0
+     306.6
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Financial Services",
    "shares_class": 178187660.0,
-   "shares_now": 178187658.875817,
+   "shares_now": 178187672.33126834,
    "symbol": "DB1.DE",
    "years": [
     {
@@ -5364,7 +5364,7 @@
      "cash": 132415700000.0,
      "da": 355600000.0,
      "debt": 5357400000.0,
-     "diluted_shares": 183738945.0,
+     "diluted_shares": 183985520.0,
      "ebitda": 2534600000.0,
      "end": "2022-12-31",
      "equity": 8471800000.0,
@@ -5375,9 +5375,9 @@
      "ocf": 2483600000.0,
      "op_income": 2159400000.0,
      "pretax": 2106500000.0,
-     "revenue": 5225300000.0,
+     "revenue": 5333200000.0,
      "sbc": null,
-     "shares": 183738945.0,
+     "shares": 183985520.0,
      "shares_bs": 183738945.0,
      "src": "Yahoo",
      "tax": 543300000.0
@@ -5387,7 +5387,7 @@
      "cash": 140499000000.0,
      "da": 418500000.0,
      "debt": 8724000000.0,
-     "diluted_shares": 185112460.0,
+     "diluted_shares": 184589068.0,
      "ebitda": 2994200000.0,
      "end": "2023-12-31",
      "equity": 9661500000.0,
@@ -5398,9 +5398,9 @@
      "ocf": 2549100000.0,
      "op_income": 2537600000.0,
      "pretax": 2451800000.0,
-     "revenue": 6096100000.0,
+     "revenue": 6134500000.0,
      "sbc": 0.0,
-     "shares": 185112460.0,
+     "shares": 184589068.0,
      "shares_bs": 185112460.0,
      "src": "Yahoo",
      "tax": 654900000.0
@@ -5410,7 +5410,7 @@
      "cash": 130415000000.0,
      "da": 496000000.0,
      "debt": 9583000000.0,
-     "diluted_shares": 183778379.0,
+     "diluted_shares": 184226044.0,
      "ebitda": 3405000000.0,
      "end": "2024-12-31",
      "equity": 10771000000.0,
@@ -5421,9 +5421,9 @@
      "ocf": 2411000000.0,
      "op_income": 2852000000.0,
      "pretax": 2745000000.0,
-     "revenue": 7023000000.0,
+     "revenue": 5972000000.0,
      "sbc": 51000000.0,
-     "shares": 183778379.0,
+     "shares": 184226044.0,
      "shares_bs": 183778379.0,
      "src": "Yahoo",
      "tax": 699000000.0
@@ -5433,7 +5433,7 @@
      "cash": 205142000000.0,
      "da": 501000000.0,
      "debt": 8136000000.0,
-     "diluted_shares": 182105935.0,
+     "diluted_shares": 183451120.0,
      "ebitda": 3531000000.0,
      "end": "2025-12-31",
      "equity": 11312000000.0,
@@ -5444,9 +5444,9 @@
      "ocf": 2810000000.0,
      "op_income": 2978000000.0,
      "pretax": 2857000000.0,
-     "revenue": 7381000000.0,
+     "revenue": 6543000000.0,
      "sbc": 36000000.0,
-     "shares": 182105935.0,
+     "shares": 183451120.0,
      "shares_bs": 182105935.0,
      "src": "Yahoo",
      "tax": 753000000.0
@@ -5468,7 +5468,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:08+00:00",
+   "fetched": "2026-12-18T10:38:17+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Diagnostics & Research",
@@ -6049,7 +6049,7 @@
     ],
     [
      "2026-12-01",
-     231.24
+     234.16
     ]
    ],
    "quote_type": "EQUITY",
@@ -6059,7 +6059,7 @@
    },
    "sector": "Healthcare",
    "shares_class": 703530815.0,
-   "shares_now": 703530830.5137519,
+   "shares_now": 703530821.1820977,
    "symbol": "DHR",
    "years": [
     {
@@ -6310,7 +6310,7 @@
    },
    "country": "United Kingdom",
    "currency": "GBP",
-   "fetched": "2026-12-17T11:01:35+00:00",
+   "fetched": "2026-12-18T10:38:43+00:00",
    "fin_currency": "GBP",
    "fx": 1.0,
    "industry": "Leisure",
@@ -6891,14 +6891,14 @@
     ],
     [
      "2026-12-01",
-     142.8943
+     144.7
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Consumer Cyclical",
    "shares_class": 33087058.0,
-   "shares_now": 33087058.64766932,
+   "shares_now": 33087060.5666897,
    "symbol": "GAW.L",
    "years": [
     {
@@ -6906,7 +6906,7 @@
      "cash": 90200000.0,
      "da": 39500000.0,
      "debt": 49900000.0,
-     "diluted_shares": 32913994.0,
+     "diluted_shares": 32898000.0,
      "ebitda": 211000000.0,
      "end": "2023-05-31",
      "equity": 235100000.0,
@@ -6919,7 +6919,7 @@
      "pretax": 170600000.0,
      "revenue": 470800000.0,
      "sbc": 1000000.0,
-     "shares": 32913994.0,
+     "shares": 32898000.0,
      "shares_bs": 32913994.0,
      "src": "Yahoo",
      "tax": 35900000.0
@@ -6929,7 +6929,7 @@
      "cash": 107600000.0,
      "da": 39000000.0,
      "debt": 47200000.0,
-     "diluted_shares": 32952000.0,
+     "diluted_shares": 32977000.0,
      "ebitda": 243300000.0,
      "end": "2024-05-31",
      "equity": 251400000.0,
@@ -6942,7 +6942,7 @@
      "pretax": 203000000.0,
      "revenue": 525700000.0,
      "sbc": 1200000.0,
-     "shares": 32952000.0,
+     "shares": 32977000.0,
      "shares_bs": 32952000.0,
      "src": "Yahoo",
      "tax": 51900000.0
@@ -6952,7 +6952,7 @@
      "cash": 132600000.0,
      "da": 43900000.0,
      "debt": 45200000.0,
-     "diluted_shares": 32971750.0,
+     "diluted_shares": 33041000.0,
      "ebitda": 308100000.0,
      "end": "2025-05-31",
      "equity": 280800000.0,
@@ -6965,7 +6965,7 @@
      "pretax": 262800000.0,
      "revenue": 617500000.0,
      "sbc": 1300000.0,
-     "shares": 32971750.0,
+     "shares": 33041000.0,
      "shares_bs": 32971750.0,
      "src": "Yahoo",
      "tax": 66700000.0
@@ -6975,7 +6975,7 @@
      "cash": 182900000.0,
      "da": 46500000.0,
      "debt": 56000000.0,
-     "diluted_shares": 33044841.0,
+     "diluted_shares": 33093000.0,
      "ebitda": 324000000.0,
      "end": "2026-05-31",
      "equity": 335300000.0,
@@ -6988,7 +6988,7 @@
      "pretax": 275700000.0,
      "revenue": 659700000.0,
      "sbc": 4000000.0,
-     "shares": 33044841.0,
+     "shares": 33093000.0,
      "shares_bs": 33044841.0,
      "src": "Yahoo",
      "tax": 69700000.0
@@ -7010,7 +7010,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:00:45+00:00",
+   "fetched": "2026-12-18T10:37:53+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Internet Content & Information",
@@ -7591,7 +7591,7 @@
     ],
     [
      "2026-12-01",
-     261.96
+     275.29
     ]
    ],
    "quote_type": "EQUITY",
@@ -7601,7 +7601,7 @@
    },
    "sector": "Communication Services",
    "shares_class": 5579000000.0,
-   "shares_now": 12293999210.87189,
+   "shares_now": 12294000344.654726,
    "symbol": "GOOG",
    "years": [
     {
@@ -7845,11 +7845,11 @@
    "check": {
     "end": "2026-01-31",
     "sec": 1618635000,
-    "yahoo": 1588386000.0
+    "yahoo": 1618635000.0
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:15+00:00",
+   "fetched": "2026-12-18T10:38:24+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -8094,7 +8094,7 @@
     ],
     [
      "2026-12-01",
-     40.48
+     42.81
     ]
    ],
    "quote_type": "EQUITY",
@@ -8104,7 +8104,7 @@
    },
    "sector": "Technology",
    "shares_class": 383177586.0,
-   "shares_now": 587499762.8458499,
+   "shares_now": 587499775.9402008,
    "symbol": "IOT",
    "years": [
     {
@@ -8248,7 +8248,7 @@
    },
    "country": "United Kingdom",
    "currency": "USD",
-   "fetched": "2026-12-17T11:00:55+00:00",
+   "fetched": "2026-12-18T10:38:04+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Chemicals",
@@ -8829,7 +8829,7 @@
     ],
     [
      "2026-12-01",
-     487.91
+     492.24
     ]
    ],
    "quote_type": "EQUITY",
@@ -8839,7 +8839,7 @@
    },
    "sector": "Basic Materials",
    "shares_class": 459083779.0,
-   "shares_now": 459083770.03955644,
+   "shares_now": 459083780.6598407,
    "symbol": "LIN",
    "years": [
     {
@@ -9049,11 +9049,11 @@
    "check": {
     "end": "2025-12-31",
     "sec": 26885000000,
-    "yahoo": 26238000000.0
+    "yahoo": 26885000000.0
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:24+00:00",
+   "fetched": "2026-12-18T10:38:32+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Restaurants",
@@ -9634,7 +9634,7 @@
     ],
     [
      "2026-12-01",
-     279.0
+     279.68
     ]
    ],
    "quote_type": "EQUITY",
@@ -9644,7 +9644,7 @@
    },
    "sector": "Consumer Cyclical",
    "shares_class": 705784744.0,
-   "shares_now": 705784784.2867384,
+   "shares_now": 705784735.9267734,
    "symbol": "MCD",
    "years": [
     {
@@ -9900,7 +9900,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:00+00:00",
+   "fetched": "2026-12-18T10:38:08+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -10481,7 +10481,7 @@
     ],
     [
      "2026-12-01",
-     422.29
+     439.2
     ]
    ],
    "quote_type": "EQUITY",
@@ -10491,7 +10491,7 @@
    },
    "sector": "Technology",
    "shares_class": 7426194552.0,
-   "shares_now": 7426194559.378626,
+   "shares_now": 7426194530.856102,
    "symbol": "MSFT",
    "years": [
     {
@@ -10747,7 +10747,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:26+00:00",
+   "fetched": "2026-12-18T10:38:34+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Footwear & Accessories",
@@ -11328,7 +11328,7 @@
     ],
     [
      "2026-12-01",
-     33.59
+     34.01
     ]
    ],
    "quote_type": "EQUITY",
@@ -11338,7 +11338,7 @@
    },
    "sector": "Consumer Cyclical",
    "shares_class": 1203921077.0,
-   "shares_now": 1485308860.0178623,
+   "shares_now": 1485308718.1417232,
    "symbol": "NKE",
    "years": [
     {
@@ -11573,16 +11573,20 @@
   },
   "NNE": {
    "balance": {
-    "asof": "2025-09-30",
-    "cash": 203265052.0,
-    "debt": 2795542.0,
-    "equity": 222568728.0,
-    "shares": 41738358.0
+    "asof": "2026-09-30",
+    "cash": null,
+    "debt": null,
+    "equity": null,
+    "shares": null
    },
-   "check": null,
+   "check": {
+    "end": "2026-09-30",
+    "sec": 1201281,
+    "yahoo": 1201281.0
+   },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:13+00:00",
+   "fetched": "2026-12-18T10:38:21+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Specialty Industrial Machinery",
@@ -11711,7 +11715,7 @@
     ],
     [
      "2026-12-01",
-     6.48
+     7.04
     ]
    ],
    "quote_type": "EQUITY",
@@ -11721,7 +11725,7 @@
    },
    "sector": "Industrials",
    "shares_class": 53981209.0,
-   "shares_now": 53981209.87654321,
+   "shares_now": 53981209.09090909,
    "symbol": "NNE",
    "years": [
     {
@@ -11739,7 +11743,7 @@
      "ocf": -3867573,
      "op_income": -6283395.0,
      "pretax": -6250401.0,
-     "revenue": 0.0,
+     "revenue": null,
      "sbc": 2384003,
      "shares": 22389627,
      "shares_bs": 28569513.0,
@@ -11827,7 +11831,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:30+00:00",
+   "fetched": "2026-12-18T10:38:39+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -12408,7 +12412,7 @@
     ],
     [
      "2026-12-01",
-     112.42
+     120.01
     ]
    ],
    "quote_type": "EQUITY",
@@ -12417,8 +12421,8 @@
     "years": 12
    },
    "sector": "Technology",
-   "shares_class": 3117708046.0,
-   "shares_now": 3117707891.4072227,
+   "shares_class": 3139447000.0,
+   "shares_now": 3139447170.869094,
    "symbol": "ORCL",
    "years": [
     {
@@ -12674,7 +12678,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:28+00:00",
+   "fetched": "2026-12-18T10:38:36+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Household & Personal Products",
@@ -13255,7 +13259,7 @@
     ],
     [
      "2026-12-01",
-     172.78
+     171.9
     ]
    ],
    "quote_type": "EQUITY",
@@ -13265,7 +13269,7 @@
    },
    "sector": "Consumer Defensive",
    "shares_class": 2317783143.0,
-   "shares_now": 2317782975.992592,
+   "shares_now": 2317783004.25829,
    "symbol": "PG",
    "years": [
     {
@@ -13508,7 +13512,7 @@
    },
    "country": "France",
    "currency": "EUR",
-   "fetched": "2026-12-17T11:01:01+00:00",
+   "fetched": "2026-12-18T10:38:10+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Luxury Goods",
@@ -14089,14 +14093,14 @@
     ],
     [
      "2026-12-01",
-     1161.0
+     1170.0
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Consumer Cyclical",
    "shares_class": 104355094.0,
-   "shares_now": 104355093.82945736,
+   "shares_now": 104355094.31794871,
    "symbol": "RMS.PA",
    "years": [
     {
@@ -14104,7 +14108,7 @@
      "cash": 9225000000.0,
      "da": 730000000.0,
      "debt": 1934000000.0,
-     "diluted_shares": 104535787.0,
+     "diluted_shares": 104936295.0,
      "ebitda": 5611000000.0,
      "end": "2022-12-31",
      "equity": 12441000000.0,
@@ -14115,9 +14119,9 @@
      "ocf": 4184000000.0,
      "op_income": 4820000000.0,
      "pretax": 4635000000.0,
-     "revenue": 11601000000.0,
+     "revenue": 11602000000.0,
      "sbc": 55000000.0,
-     "shares": 104535787.0,
+     "shares": 104936295.0,
      "shares_bs": 104535787.0,
      "src": "Yahoo",
      "tax": 1305000000.0
@@ -14127,7 +14131,7 @@
      "cash": 10625000000.0,
      "da": 772000000.0,
      "debt": 2060000000.0,
-     "diluted_shares": 104730297.0,
+     "diluted_shares": 104842483.0,
      "ebitda": 6872000000.0,
      "end": "2023-12-31",
      "equity": 15203000000.0,
@@ -14140,7 +14144,7 @@
      "pretax": 5840000000.0,
      "revenue": 13427000000.0,
      "sbc": 104000000.0,
-     "shares": 104730297.0,
+     "shares": 104842483.0,
      "shares_bs": 104730297.0,
      "src": "Yahoo",
      "tax": 1623000000.0
@@ -14150,7 +14154,7 @@
      "cash": 11642000000.0,
      "da": 844000000.0,
      "debt": 2174000000.0,
-     "diluted_shares": 104837768.0,
+     "diluted_shares": 104931312.0,
      "ebitda": 7510000000.0,
      "end": "2024-12-31",
      "equity": 17327000000.0,
@@ -14163,7 +14167,7 @@
      "pretax": 6432000000.0,
      "revenue": 15170000000.0,
      "sbc": 142000000.0,
-     "shares": 104837768.0,
+     "shares": 104931312.0,
      "shares_bs": 104837768.0,
      "src": "Yahoo",
      "tax": 1845000000.0
@@ -14173,7 +14177,7 @@
      "cash": 12239000000.0,
      "da": 926000000.0,
      "debt": 2346000000.0,
-     "diluted_shares": 104836315.0,
+     "diluted_shares": 105036704.0,
      "ebitda": 7949000000.0,
      "end": "2025-12-31",
      "equity": 18842000000.0,
@@ -14184,9 +14188,9 @@
      "ocf": 5374000000.0,
      "op_income": 6695000000.0,
      "pretax": 6775000000.0,
-     "revenue": 16001000000.0,
+     "revenue": 16002000000.0,
      "sbc": 132000000.0,
-     "shares": 104836315.0,
+     "shares": 105036704.0,
      "shares_bs": 104836315.0,
      "src": "Yahoo",
      "tax": 2263000000.0
@@ -14208,7 +14212,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:22+00:00",
+   "fetched": "2026-12-18T10:38:30+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Medical Devices",
@@ -14789,7 +14793,7 @@
     ],
     [
      "2026-12-01",
-     291.2
+     290.88
     ]
    ],
    "quote_type": "EQUITY",
@@ -14799,7 +14803,7 @@
    },
    "sector": "Healthcare",
    "shares_class": 380691004.0,
-   "shares_now": 380691017.14285713,
+   "shares_now": 380691009.9009901,
    "symbol": "SYK",
    "years": [
     {
@@ -15047,7 +15051,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:17+00:00",
+   "fetched": "2026-12-18T10:38:26+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Software - Infrastructure",
@@ -15628,7 +15632,7 @@
     ],
     [
      "2026-12-01",
-     327.73
+     323.93
     ]
    ],
    "quote_type": "EQUITY",
@@ -15638,7 +15642,7 @@
    },
    "sector": "Technology",
    "shares_class": 89700000.0,
-   "shares_now": 89700000.36615506,
+   "shares_now": 89699997.50563394,
    "symbol": "VRSN",
    "years": [
     {
@@ -15886,7 +15890,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:04+00:00",
+   "fetched": "2026-12-18T10:38:12+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Utilities - Independent Power Producers",
@@ -16379,7 +16383,7 @@
     ],
     [
      "2026-12-01",
-     130.27
+     135.5
     ]
    ],
    "quote_type": "EQUITY",
@@ -16389,7 +16393,7 @@
    },
    "sector": "Utilities",
    "shares_class": 339394683.0,
-   "shares_now": 339394710.9234666,
+   "shares_now": 339394680.9151291,
    "symbol": "VST",
    "years": [
     {
@@ -16586,7 +16590,7 @@
    },
    "country": "Netherlands",
    "currency": "EUR",
-   "fetched": "2026-12-17T11:00:47+00:00",
+   "fetched": "2026-12-18T10:37:55+00:00",
    "fin_currency": "EUR",
    "fx": 1.0,
    "industry": "Specialty Business Services",
@@ -17167,14 +17171,14 @@
     ],
     [
      "2026-12-01",
-     93.26
+     94.38
     ]
    ],
    "quote_type": "EQUITY",
    "sec": null,
    "sector": "Industrials",
    "shares_class": 222021051.0,
-   "shares_now": 222021053.57066265,
+   "shares_now": 222021044.56222174,
    "symbol": "WKL.AS",
    "years": [
     {
@@ -17182,7 +17186,7 @@
      "cash": 1346000000.0,
      "da": 432000000.0,
      "debt": 3615000000.0,
-     "diluted_shares": 248716153.0,
+     "diluted_shares": 255800000.0,
      "ebitda": 1708000000.0,
      "end": "2022-12-31",
      "equity": 2310000000.0,
@@ -17195,7 +17199,7 @@
      "pretax": 1276000000.0,
      "revenue": 5453000000.0,
      "sbc": 28000000.0,
-     "shares": 248716153.0,
+     "shares": 255800000.0,
      "shares_bs": 248716153.0,
      "src": "Yahoo",
      "tax": 249000000.0
@@ -17205,7 +17209,7 @@
      "cash": 1135000000.0,
      "da": 440000000.0,
      "debt": 3739000000.0,
-     "diluted_shares": 240511166.0,
+     "diluted_shares": 246000000.0,
      "ebitda": 1830000000.0,
      "end": "2023-12-31",
      "equity": 1749000000.0,
@@ -17218,7 +17222,7 @@
      "pretax": 1297000000.0,
      "revenue": 5584000000.0,
      "sbc": 31000000.0,
-     "shares": 240511166.0,
+     "shares": 246000000.0,
      "shares_bs": 240511166.0,
      "src": "Yahoo",
      "tax": 290000000.0
@@ -17228,7 +17232,7 @@
      "cash": 954000000.0,
      "da": 454000000.0,
      "debt": 4068000000.0,
-     "diluted_shares": 234366515.0,
+     "diluted_shares": 238400000.0,
      "ebitda": 2093000000.0,
      "end": "2024-12-31",
      "equity": 1545000000.0,
@@ -17241,7 +17245,7 @@
      "pretax": 1378000000.0,
      "revenue": 5916000000.0,
      "sbc": 31000000.0,
-     "shares": 234366515.0,
+     "shares": 238400000.0,
      "shares_bs": 234366515.0,
      "src": "Yahoo",
      "tax": 299000000.0
@@ -17251,7 +17255,7 @@
      "cash": 932000000.0,
      "da": 463000000.0,
      "debt": 4933000000.0,
-     "diluted_shares": 226216153.0,
+     "diluted_shares": 231800000.0,
      "ebitda": 2186000000.0,
      "end": "2025-12-31",
      "equity": 798000000.0,
@@ -17264,7 +17268,7 @@
      "pretax": 1649000000.0,
      "revenue": 6125000000.0,
      "sbc": 26000000.0,
-     "shares": 226216153.0,
+     "shares": 231800000.0,
      "shares_bs": 226216153.0,
      "src": "Yahoo",
      "tax": 341000000.0
@@ -17286,7 +17290,7 @@
    },
    "country": "United States",
    "currency": "USD",
-   "fetched": "2026-12-17T11:01:10+00:00",
+   "fetched": "2026-12-18T10:38:19+00:00",
    "fin_currency": "USD",
    "fx": 1.0,
    "industry": "Waste Management",
@@ -17867,7 +17871,7 @@
     ],
     [
      "2026-12-01",
-     234.32
+     235.2
     ]
    ],
    "quote_type": "EQUITY",
@@ -17877,7 +17881,7 @@
    },
    "sector": "Industrials",
    "shares_class": 397634916.0,
-   "shares_now": 397634932.33185387,
+   "shares_now": 397634908.29931974,
    "symbol": "WM",
    "years": [
     {
@@ -18112,5 +18116,5 @@
   }
  },
  "types": {},
- "updated": "2026-12-17T22:23:38+00:00"
+ "updated": "2026-12-18T10:38:47+00:00"
 }
