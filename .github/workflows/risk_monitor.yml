@@ -19,6 +19,8 @@ jobs:
           python-version: "3.11"
       - run: pip install yfinance pandas numpy lxml
       - run: python risk_monitor.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # free key from fred.stlouisfed.org; optional
       - name: Save the readings
         run: |
           git config user.name  "github-actions"

@@ -206,8 +206,21 @@ def fetch_long(errors: list) -> tuple[dict, dict]:
     return px, vv
 
 
+FRED_API = ("https://api.stlouisfed.org/fred/series/observations"
+            "?series_id={}&api_key={}&file_type=json")
+
+
 def _fred(series_id: str, errors: list) -> pd.Series | None:
+    """FRED's official API when a free key is set (GitHub secret FRED_API_KEY);
+    otherwise the public chart download, which FRED may refuse from cloud servers."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
     try:
+        if key:
+            with urllib.request.urlopen(FRED_API.format(series_id, key), timeout=30) as r:
+                obs = json.loads(r.read().decode())["observations"]
+            s = pd.Series(pd.to_numeric([o["value"] for o in obs], errors="coerce"),
+                          index=pd.to_datetime([o["date"] for o in obs]))
+            return s.dropna()
         with urllib.request.urlopen(FRED.format(series_id), timeout=30) as r:
             raw = r.read().decode()
         df = pd.read_csv(io.StringIO(raw))
@@ -216,7 +229,8 @@ def _fred(series_id: str, errors: list) -> pd.Series | None:
                       index=pd.to_datetime(df["date"]))
         return s.dropna()
     except Exception as exc:
-        errors.append(f"fred {series_id} failed: {exc}")
+        msg = str(exc).replace(key, "***") if key else str(exc)   # never print the key
+        errors.append(f"fred {series_id} failed ({'API' if key else 'public download'}): {msg}")
         return None
 
 
