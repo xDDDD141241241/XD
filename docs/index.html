@@ -390,6 +390,15 @@
   .nsub a:hover{color:var(--amber);background:#0d0d0d}
   .menubtn{color:var(--amber);border-color:var(--amber)}
   .side.open{box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  /* stage line on the lows page */
+  .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0 6px}
+  .stages div{border:1px solid var(--rule);background:var(--panel);padding:7px 8px;font-size:13px;color:var(--muted);line-height:1.35}
+  .stages div b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted)}
+  .stages div.done{border-color:#4a3a1a}
+  .stages div.on{border-color:var(--amber);background:#1a1204;color:var(--ink)}
+  .stages div.on b{color:var(--amber)}
+  .stagenote{border-left:4px solid var(--amber);background:var(--panel);padding:10px 12px;margin:6px 0 14px;font-size:15px}
+  @media (max-width:760px){ .stages{grid-template-columns:1fr} }
   /* bigger text everywhere (generated from the sizes above) */
   body{font-size:16.5px}
   .stamp{font-size:14px}
@@ -1185,17 +1194,36 @@ function lowsPanel(d){
     return `<tr class="${c.active?'now':''}"><td class="lbl">${c.label}${c.active?' ← today':''}</td>
       <td>${yr(c.since)}</td><td>${s.n}</td><td>${c.last || '–'}</td>
       <td>${s.undercut==null?'–':s.undercut+'%'}<span class="sub">of ${s.undercut_n}</span></td>
-      <td>${s.pos252==null?'–':s.pos252+'%'}<span class="sub">of ${s.done252}</span></td><td>${pc(s.med252)}</td></tr>`; }).join('');
+      <td>${s.pos252==null?'–':s.pos252+'%'}<span class="sub">of ${s.done252}</span></td><td>${pc(s.med252)}</td>
+      <td>${s.drop_med==null?'–':pc(s.drop_med)}</td></tr>`; }).join('');
   const libHead = `<tr><th>Condition</th><th>Since</th><th>Times</th><th>Last</th>
-      <th>Went below the low within 3m</th><th>Higher 12 months later</th><th>Typical 12-month change</th></tr>`;
+      <th>Went below the low within 3m</th><th>Higher 12 months later</th><th>Typical 12-month change</th><th>Typical further drop, 12m</th></tr>`;
   const libBase = `<tr class="base"><td>Any day since ${since}</td><td></td><td></td><td></td>
-      <td>${b.undercut}%</td><td>${b.pos252}%</td><td>${pc(b.med252)}</td></tr>`;
+      <td>${b.undercut}%</td><td>${b.pos252}%</td><td>${pc(b.med252)}</td><td>${pc(b.drop_med)}</td></tr>`;
 
   const su = L.setup_stats_up || {}, sd = L.setup_stats_down || {};
+  const S = L.stage || {}, FT = S.first_thrust_stats || {};
+  const STG = [['No sell-off', 'no 10% fall in the last 3 months'], ['At the low', 'falling or just turned, no strong up day yet'],
+    ['First thrust', 'a strong up day, low held under 5 sessions'], ['Low holding', 'held 5+ sessions, not yet confirmed'],
+    ['Confirmed', 'panic and recovery signs together']];
+  const stages = S.now == null ? '' : `<div class="stages">${STG.map((x,i) =>
+      `<div class="${i===S.now?'on':i<S.now?'done':''}"><b>${i} · ${x[0].toUpperCase()}</b>${x[1]}</div>`).join('')}</div>`;
+  const dropTxt = st => st.drop_n >= 3 ? `in <b>${st.undercut ?? '–'}%</b> of ${st.undercut_n} cases it went below that low within
+      3 months; the typical further drop within a year was <b>${pc(st.drop_med)}</b> (worst ${pc(st.drop_worst)}), and it fell another
+      5%+ in <b>${st.drop_5}%</b> of cases; the final low came a median <b>${st.dlow_med ?? '–'} sessions</b> later` : 'too few cases to judge';
+  const stageNote = S.now == null ? '' : S.now === 0 ? '' : `<div class="stagenote">
+      The S&amp;P 500's low was on <b>${S.low_date}</b>, <b>${-S.decline}%</b> below its one-year high —
+      <b>${S.days_since_low} session${S.days_since_low===1?'':'s'}</b> ago.
+      ${S.now === 2 ? `<br><b>First thrust off the low.</b> Since ${since}, after every earlier first thrust off a 10%+ low (${FT.n}):
+        ${dropTxt(FT)} (any day: further drop ${pc(b.drop_med)}, 5%+ in ${b.drop_5}%). A first strong day is the <i>start</i> of a
+        possible low, not its confirmation.` : S.now === 1 ? '<br>No strong up day since the low yet.'
+      : S.now === 3 ? '<br>The low has held for a week or more; the recovery signs below decide whether it gets confirmed.'
+      : '<br>Panic and recovery signs are both present: see the verdict below.'}</div>`;
   return `<section id="lows" style="margin-top:8px">
     <p class="lede">${L.n_conditions} yes/no price checks in the style of Milton Berg's reports.
       <b>Panic</b> signs show up at a low, <b>recovery</b> signs after it. Panic alone also happens on the
       way down — <b>what matters is both together</b>. Look at the verdict in the box.</p>
+    ${stages}${stageNote}
 
     <div class="lbox">
       ${box('Panic signs active', P, L.panic_of, L.panic_share, 'p')}
@@ -1218,6 +1246,19 @@ function lowsPanel(d){
     <p class="stamp" style="margin-top:4px">Top: the S&amp;P 500 since ${since}, green triangles where a setup
       began. Below: the share of panic signs and of recovery signs active each day; a setup needs both
       above the dashed line (${L.setup_share}%). Zoom in on any crash to see how the two lines took turns.</p>
+
+    ${S.first_thrusts && S.first_thrusts.length ? `<details class="drawer" id="sub-lows-first"><summary>Every first thrust off a 10%+ low since ${since}<span>${S.first_thrusts.length} of them · typical further drop ${pc(FT.drop_med)}</span></summary>
+      <p class="lede">The first strong up day (S&amp;P +2% or Nasdaq +3%, or one of their two best days in 350 sessions) after the
+        S&amp;P 500 fell 10%+ from its high — Milton Berg's "day 2" situation. <b>Further drop</b>: how far below that day's close the
+        S&amp;P still went within a year. <b>Final low</b>: sessions until then.</p>
+      <div class="tbl"><table><tr><th>Date</th><th>Fall before</th><th>Day after low</th><th>S&amp;P 500</th><th>Further drop, 12m</th>
+        <th>Final low after</th><th>3 months</th><th>12 months</th></tr>
+        ${S.first_thrusts.slice().reverse().map(r => `<tr><td>${r.date}</td><td>${pc(r.decline)}</td><td>${r.day ?? '–'}</td><td>${r.spx ?? '–'}</td>
+          <td>${r.dd252 == null ? '<span class="sub">not yet</span>' : pc(r.dd252)}</td><td>${r.dlow == null ? '–' : r.dlow === 0 ? 'already in' : r.dlow + ' sessions'}</td>
+          <td>${r.r63 == null ? '<span class="sub">not yet</span>' : pc(r.r63)}</td><td>${r.r252 == null ? '<span class="sub">not yet</span>' : pc(r.r252)}</td></tr>`).join('')}
+      </table></div>
+      <p class="stamp" style="margin-top:6px">Within ${L.episode_gap} sessions counts as the same event. Price only.</p>
+    </details>` : ''}
 
     <details class="drawer"><summary>Past days that looked like today<span>${(L.precedents||[]).length ? `${L.precedents.length} found · ${L.precedent_stats.undercut}% went below the low first` : 'none'}</span></summary>
     ${L.precedents && L.precedents.length ? `
@@ -1543,6 +1584,13 @@ function stressBottom(d){
 function lowsBottom(d){
   const L = d.lows; if(!L || !L.library) return '';
   const b = L.baseline, g = L.uptrend_now ? (L.setup_stats_up||{}) : (L.setup_stats_down||{}), P = L.precedent_stats || {};
+  const S = L.stage || {}, FT = S.first_thrust_stats || {};
+  if(!L.setup_now && S.now === 2 && FT.drop_n >= 3){
+    return bottomLine(`<b>First thrust off a ${-S.decline}% fall</b>, ${S.days_since_low} sessions after the low. After the ${FT.n}
+      earlier first thrusts since ${yr(L.since)}, the S&amp;P typically fell another <b>${pc(FT.drop_med)}</b> before its final low
+      (5%+ further in ${FT.drop_5}% of cases), a median ${FT.dlow_med ?? '–'} sessions later. <b>Not yet a confirmed low</b> —
+      what would change that is the low holding for a week and recovery signs adding up.`);
+  }
   if(!L.setup_now){
     return bottomLine(L.panic_now.length && !L.recovery_now.length
       ? `Panic signs are on, recovery signs are not. In the past this is where prices often <b>kept falling</b> —
@@ -1646,6 +1694,7 @@ function buildNav(d){
      subs: [['Today’s reading', 'sub-stress-read'], ['History chart', 'sub-stress-chart']]},
     L && {v: 'lows', label: 'Is a low forming?', title: 'Is a market low forming?', badge: lowsBadge,
      subs: [['Today’s signs', 'sub-lows-today'], ['Chart since ' + yr(L.since), 'zc-lows'],
+            ...(L.stage && L.stage.first_thrusts && L.stage.first_thrusts.length ? [['Every first thrust', 'sub-lows-first']] : []),
             ['Past days like today', 'sub-lows-prec'], ['Every setup', 'sub-lows-setups'], ['All checks', 'sub-lows-checks']]},
     T && {v: 'thrusts', label: 'Breadth thrusts', title: 'Has a breadth thrust fired?',
      badge: [`${C.count}/${C.of}`, C.count >= T.cluster_min ? C_CALM : T.items.some(x => x.armed) ? C_CAUTION : null],
@@ -1676,7 +1725,7 @@ function buildNav(d){
   const tag = (sel, id) => { const el = document.querySelector(sel); if(el) el.id = id; };
   tag('[data-view=stress] .read', 'sub-stress-read');
   tag('#lows .lbox', 'sub-lows-today');
-  const ld = document.querySelectorAll('#lows details.drawer');
+  const ld = document.querySelectorAll('#lows details.drawer:not(#sub-lows-first)');
   if(ld[0]) ld[0].id = 'sub-lows-prec'; if(ld[1]) ld[1].id = 'sub-lows-setups'; if(ld[2]) ld[2].id = 'sub-lows-checks';
   tag('#thrusts .conf', 'sub-thr-count');
   const td = document.querySelectorAll('#thrusts details.drawer');

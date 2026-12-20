@@ -72,12 +72,24 @@ def _days_since_low(close: pd.Series, w: int = 63) -> pd.Series:
     return pd.Series(out, index=close.index)
 
 
+def _kth_max(s: pd.Series, w: int, k: int) -> pd.Series:
+    """k-th largest value of the last w sessions (today included)."""
+    v = s.to_numpy(dtype=float)
+    out = np.full(len(v), np.nan)
+    if len(v) >= w:
+        win = np.lib.stride_tricks.sliding_window_view(np.nan_to_num(v, nan=-np.inf), w)
+        out[w - 1:] = -np.partition(-win, k - 1, axis=1)[:, k - 1]
+    out[~np.isfinite(out)] = np.nan
+    return pd.Series(out, index=s.index)
+
+
 def conditions(px: dict, vol: dict) -> list[dict]:
     """
     The condition library. Each entry: id, label (plain words), kind
     ('panic' or 'recovery'), index, on (bool series), avail (bool series).
     """
     out = []
+    RAW = {}
 
     def add(cid, label, kind, ix, on, avail):
         out.append({"id": cid, "label": label, "kind": kind, "index": ix,
@@ -92,14 +104,24 @@ def conditions(px: dict, vol: dict) -> list[dict]:
         r1, r5 = c.pct_change(fill_method=None), c.pct_change(5, fill_method=None)
         hi = c.rolling(252, min_periods=60).max()
         dd = c / hi - 1
+        # the fall measured at the recent LOW, not at today's price -- a bounce
+        # must not switch the panic reading off while the low is still fresh
+        fall = c.rolling(WIN).min() / hi - 1
         lo63 = c.rolling(63).min()
+        r10 = c.pct_change(10, fill_method=None)
+        long_ok = ok & (c.notna().cumsum() > 360)
+        weak10 = (r10 <= r10.rolling(350).min()) & (r10 < 0)
+        top2 = (r1 >= _kth_max(r1, 350, 2)) & (r1 > 0)
+        RAW[ix] = {"weak10": weak10 & long_ok, "top2": top2 & long_ok, "r1": r1}
         since = _days_since_low(c)
         low_dd = lo63 / hi - 1
 
         # ---- panic ----
         for x in ((10, 15, 20) if ix == "spx" else (10, 20)):
-            add(f"{ix}_dd{x}", f"{nm} at least {x}% below its one-year high",
-                "panic", ix, dd <= -x / 100, ok)
+            add(f"{ix}_dd{x}", f"{nm} fell {x}%+ from its one-year high (low in the last {WIN} sessions)",
+                "panic", ix, fall <= -x / 100, ok)
+        add(f"{ix}_weak10", f"{nm} had its weakest 10 days in 350 sessions (last {WIN} sessions)",
+            "panic", ix, _within(weak10), long_ok)
         d = 3.0 if ix == "spx" else 4.5
         add(f"{ix}_crash", f"{nm} fell {d:g}% or more in one day (last {WIN} sessions)",
             "panic", ix, _within(r1 <= -d / 100), ok)
@@ -120,6 +142,13 @@ def conditions(px: dict, vol: dict) -> list[dict]:
             add(f"{ix}_best5_{m}", f"{nm} 5-day gain the biggest in {m} sessions (last {WIN})",
                 "recovery", ix, _within((r5 >= r5.rolling(m).max()) & (r5 > 0)),
                 ok & (c.notna().cumsum() > m + 5))
+        add(f"{ix}_top2", f"{nm} had one of its two best days in 350 sessions (last {WIN} sessions)",
+            "recovery", ix, _within(top2), long_ok)
+        add(f"{ix}_reversal", f"{nm} reversal: weakest 10 days in 350, then within a week one of its two best days (last {WIN})",
+            "recovery", ix, _within(top2 & _within(weak10, 5)), long_ok)
+        big = 3.0 if ix == "spx" else 4.0
+        add(f"{ix}_up{big:g}", f"{nm} rose {big:g}% or more in one day (last {WIN} sessions)",
+            "recovery", ix, _within(r1 >= big / 100), ok)
         add(f"{ix}_two", f"{nm} up 1.25%+ two days in a row (last {WIN} sessions)",
             "recovery", ix, _within((r1 >= .0125) & (r1.shift(1) >= .0125)), ok)
         g5 = 5 if ix == "spx" else 8
@@ -142,8 +171,21 @@ def conditions(px: dict, vol: dict) -> list[dict]:
             add(f"{ix}_upvol", f"{nm} up 1%+ on above-normal volume (last {WIN} sessions)",
                 "recovery", ix, _within((r1 >= .01) & (v > v50)), vok)
 
+    if "spx" in RAW and "comp" in RAW:
+        both = RAW["spx"]["top2"] & RAW["comp"]["top2"]
+        add("both_top2", f"S&P 500 and Nasdaq both had one of their two best days in 350 sessions, same day (last {WIN})",
+            "recovery", "spx", _within(both), RAW["spx"]["top2"].notna() & (px["comp"].notna().cumsum() > 360))
+
     sox = px.get("sox")
     if sox is not None and not sox.dropna().empty:
+        sok = _ready(sox)
+        shi = sox.rolling(252, min_periods=60).max()
+        sfall = sox.rolling(WIN).min() / shi - 1
+        for x in (20, 30):
+            add(f"sox_dd{x}", f"Semiconductors fell {x}%+ from their one-year high (low in the last {WIN} sessions)",
+                "panic", "sox", sfall <= -x / 100, sok)
+        add("sox_roc10", f"Semiconductors lost 10%+ in 10 days (last {WIN} sessions)",
+            "panic", "sox", _within(sox.pct_change(10, fill_method=None) <= -0.10), sok)
         add("sox_gain5", f"Semiconductors gained 12%+ in 5 days (last {WIN} sessions)",
             "recovery", "sox", _within(sox.pct_change(5, fill_method=None) >= .12), _ready(sox))
     rut = px.get("rut")
@@ -177,6 +219,19 @@ def _fwd(spx: pd.Series) -> pd.DataFrame:
     f["dd"] = ((nxt / s - 1) * 100).clip(upper=0)
     prior = s.rolling(63, min_periods=20).min()
     f["undercut"] = (nxt < prior).where(nxt.notna())
+    # Berg's measure: how far below this day's close did the market still go
+    # within the next year, and how many sessions until that final low
+    v = s.to_numpy()
+    dd252 = np.full(len(v), np.nan); dlow = np.full(len(v), np.nan)
+    if len(v) > 252:
+        win = np.lib.stride_tricks.sliding_window_view(v[1:], 252)   # next 252 sessions
+        am = np.argmin(win, axis=1)
+        mn = win[np.arange(len(win)), am]
+        n = len(win)
+        dd252[:n] = np.minimum(mn / v[:n] - 1, 0) * 100
+        dlow[:n] = np.where(mn < v[:n], am + 1, 0)
+    f["dd252"] = dd252
+    f["dlow"] = dlow
     f["spx"] = s
     return f
 
@@ -193,6 +248,8 @@ def _row(date, F, extra=None):
         for h in FWD:
             row[f"r{h}"] = _r(f[f"r{h}"])
         row["dd"] = _r(f["dd"])
+        row["dd252"] = _r(f["dd252"])
+        row["dlow"] = None if f["dlow"] != f["dlow"] else int(f["dlow"])
         row["undercut"] = None if f["undercut"] != f["undercut"] else bool(f["undercut"])
     return row
 
@@ -207,6 +264,13 @@ def _stats(rows):
     u = [r["undercut"] for r in rows if r.get("undercut") is not None]
     out["undercut_n"] = len(u)
     out["undercut"] = round(100 * np.mean(u)) if u else None
+    d = [r["dd252"] for r in rows if r.get("dd252") is not None]
+    out["drop_n"] = len(d)
+    out["drop_med"] = _r(np.median(d)) if d else None
+    out["drop_worst"] = _r(min(d)) if d else None
+    out["drop_5"] = round(100 * np.mean([x <= -5 for x in d])) if d else None
+    dl = [r["dlow"] for r in rows if r.get("dlow")]
+    out["dlow_med"] = int(np.median(dl)) if dl else None
     return out
 
 
@@ -218,6 +282,9 @@ def _baseline(F):
         out[f"med{h}"] = _r(v.median()) if len(v) else None
     u = F["undercut"].dropna()
     out["undercut"] = round(100 * float(u.astype(float).mean())) if len(u) else None
+    d = F["dd252"].dropna()
+    out["drop_med"] = _r(d.median()) if len(d) else None
+    out["drop_5"] = round(100 * float((d <= -5).mean())) if len(d) else None
     return out
 
 
@@ -325,6 +392,49 @@ def report(px: dict, vol: dict) -> tuple[dict, dict]:
     else:
         prec_note = "fewer than three signs active today -- nothing to match"
 
+    # ---- stage: where in the life of a low are we? ---------------------
+    # 0 no 10% decline in the last 3 months   1 falling / at the low, no thrust yet
+    # 2 first thrust off the low (< 5 sessions held)   3 low has held 5+ sessions
+    # 4 confirmed: panic and recovery together (a setup)
+    s_ = spx.reindex(ON.index)
+    hi_ = s_.rolling(252, min_periods=60).max()
+    lo63 = s_.rolling(63).min()
+    since = _days_since_low(s_)
+    decl = lo63 / hi_ - 1
+    r1 = s_.pct_change(fill_method=None)
+    comp = px.get("comp")
+    comp = comp.reindex(ON.index) if comp is not None else None
+    thrust = (r1 >= 0.02) | (r1 >= _kth_max(r1, 350, 2))
+    if comp is not None:
+        c1 = comp.pct_change(fill_method=None)
+        thrust = thrust | (c1 >= 0.03) | (c1 >= _kth_max(c1, 350, 2))
+    thrust = thrust.fillna(False)
+    tcum = thrust.astype(int).cumsum()
+    sv = since.to_numpy()
+    # was there a thrust on or after the low? (cumsum today minus cumsum on the low day)
+    pos = np.arange(len(sv))
+    lowpos = np.where(np.isnan(sv), 0, pos - np.nan_to_num(sv).astype(int))
+    tc = tcum.to_numpy()
+    thr_since = (tc - tc[lowpos] + thrust.to_numpy()[lowpos].astype(int)) > 0
+    stage = np.where(decl.to_numpy() > -0.10, 0,
+             np.where(setup.to_numpy(), 4,
+             np.where(np.nan_to_num(sv) >= 5, 3,
+             np.where(thr_since, 2, 1))))
+    stage = pd.Series(stage, index=ON.index).where(decl.notna() & since.notna())
+    st_now = None if stage.iloc[-1] != stage.iloc[-1] else int(stage.iloc[-1])
+    # every past "first thrust off a 10%+ low", and what followed
+    first2 = (stage == 2) & (stage.shift(1) != 2)
+    hist2 = [_row(ON.index[p], F, {"decline": _r(decl.iloc[p] * 100),
+                                   "day": int(sv[p]) if sv[p] == sv[p] else None})
+             for p in _dedupe(first2, EPISODE)]
+    stage_info = {
+        "now": st_now,
+        "days_since_low": None if sv[-1] != sv[-1] else int(sv[-1]),
+        "decline": _r(decl.iloc[-1] * 100),
+        "low_date": None if sv[-1] != sv[-1] else str(ON.index[len(sv) - 1 - int(sv[-1])].date()),
+        "first_thrusts": hist2, "first_thrust_stats": _stats(hist2),
+    }
+
     def lst(kind):
         return [meta[k]["label"] for k in ON.columns
                 if meta[k]["kind"] == kind and ON[k].iloc[-1]]
@@ -348,6 +458,7 @@ def report(px: dict, vol: dict) -> tuple[dict, dict]:
         "precedents": precedents, "precedent_stats": _stats(precedents),
         "precedent_note": prec_note,
         "library": lib, "baseline": _baseline(F),
+        "stage": stage_info,
     }
     chart = {
         "dates": [str(d.date()) for d in ON.index],
