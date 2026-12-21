@@ -513,12 +513,15 @@ function recentGrowth(f){
   }
   if (!R && !N && f.q_growth && (fin(f.q_growth.revenue) || fin(f.q_growth.earnings))){
     out.sales = f.q_growth.revenue; out.eps = f.q_growth.earnings; out.kind = "yq"; out.k = 1;
+  } else if (f.q_growth){ // gaps in the quarterly figures: fill the missing half with Yahoo's one-quarter figure
+    if (!fin(out.sales) && fin(f.q_growth.revenue)) out.sales = f.q_growth.revenue;
+    if (!fin(out.eps) && !out.lossBefore && fin(f.q_growth.earnings)){ out.eps = f.q_growth.earnings; out.perShare = false; }
   }
   return (fin(out.sales) || fin(out.eps) || out.lossBefore) ? out : null;
 }
 const recPeriod = R=> R.kind==="ttm" ? (R.k===2 ? "last two half-years vs the two before" : "last 4 quarters vs the 4 before")
   : R.kind==="yoy" ? "latest quarter vs the same quarter a year earlier" : "latest quarter vs a year earlier (Yahoo's figure)";
-const recTxt = R=> `sales ${pct(R.sales,1,true)}, ${R.perShare?"profit per share":"profit"} ${fin(R.eps)?pct(R.eps,0,true):R.lossBefore?"n/a (loss a year earlier)":"—"}`;
+const recTxt = R=> `sales ${pct(R.sales,1,true)}, ${R.perShare?"profit per share":"profit"} ${fin(R.eps)?pct(R.eps,Math.abs(R.eps)<0.1?1:0,true):R.lossBefore?"n/a (loss a year earlier)":"—"}`;
 
 function histAnalyse(o, f){
   const T = TYPES[o.type]; o.histName = T.hist; o.histLong = T.histLong;
@@ -644,7 +647,7 @@ function recCell(o){
   const c = v=> !fin(v) ? "f" : v<0 ? "r" : v<o.recTh ? "y" : "g";
   const tip = esc(recPeriod(R)+(R.end?" (to "+R.end+")":"")+": "+recTxt(R));
   const tag = R.kind==="ttm" ? "" : '<span class="pill">1q</span>';
-  return `<span title="${tip}"><span class="${c(R.sales)}">sales ${pct(R.sales,1,true)}</span>${tag}<span class="sub ${c(R.eps)}">${R.perShare?"profit/sh":"profit"} ${fin(R.eps)?pct(R.eps,0,true):R.lossBefore?"n/a":"—"}</span></span>`;
+  return `<span title="${tip}"><span class="${c(R.sales)}">sales ${pct(R.sales,1,true)}</span>${tag}<span class="sub ${c(R.eps)}">${R.perShare?"profit/sh":"profit"} ${fin(R.eps)?pct(R.eps,Math.abs(R.eps)<0.1?1:0,true):R.lossBefore?"n/a":"—"}</span></span>`;
 }
 const pctCell = o=> o.pct==null ? '<span class="f">—</span>' :
   `<span class="${o.pct<=0.3?"g":o.pct>=0.7?"r":"y"}">${Math.round(o.pct*100)}<small>${ord(Math.round(o.pct*100))}</small></span> <span class="pill">${o.histName} · ${Math.round(o.histYears)}y</span>`;
