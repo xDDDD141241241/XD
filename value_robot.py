@@ -158,6 +158,8 @@ def fetch_yahoo(sym):
         if any(v is not None for k, v in y.items() if k not in ("end", "src")):
             years.append(y)
 
+    quarters = yahoo_quarters(t)
+
     px_ccy = info.get("currency") or ""
     fin_ccy = info.get("financialCurrency") or px_ccy
     px_ccy_norm, px_factor = SUBUNIT.get(px_ccy, (px_ccy, 1.0))
@@ -181,7 +183,34 @@ def fetch_yahoo(sym):
         "years": years,
         "balance": {"asof": last.get("end"), "debt": last.get("debt"), "cash": last.get("cash"),
                     "equity": last.get("equity"), "shares": last.get("shares_bs")},
+        "quarters": quarters,
+        # Yahoo's own "latest quarter vs same quarter a year earlier", used when quarterly figures are missing
+        "q_growth": {"revenue": num(info.get("revenueGrowth")), "earnings": num(info.get("earningsQuarterlyGrowth"))},
     }
+
+
+YQ_FIELDS = {"revenue": ["Total Revenue", "Operating Revenue"],
+             "net_income": ["Net Income Common Stockholders", "Net Income"],
+             "shares": ["Diluted Average Shares", "Basic Average Shares"]}
+
+
+def yahoo_quarters(t):
+    """Quarterly (or half-yearly, for companies that only report twice a year) figures from Yahoo.
+    Only needed for growth ratios, so no currency conversion."""
+    try:
+        q = retry(lambda: t.quarterly_income_stmt)
+    except Exception:
+        return []
+    if q is None or q.empty:
+        return []
+    out = []
+    for c in sorted(q.columns):
+        r = {"end": str(c.date()), "src": "Yahoo"}
+        for k, names in YQ_FIELDS.items():
+            r[k] = row(q, names, c)
+        if r["revenue"] is not None or r["net_income"] is not None:
+            out.append(r)
+    return out[-12:]
 
 
 def effective_shares(info, px_factor):
@@ -286,6 +315,44 @@ def sec_series(gaap, tags, flow=True, units=("USD",), pick="latest", agg="first"
     return dict(sorted(merged.items())[-12:])
 
 
+def _d(s):
+    return dt.date.fromisoformat(s)
+
+
+def sec_quarterly(gaap, tags, units=("USD",), flow=True):
+    """{quarter end: value} for 3-month periods. 10-Qs only report three quarters a year,
+    so the 4th is the 10-K full-year figure minus those three (per tag, so the pieces match).
+    For share counts (flow=False) the full-year average stands in for the 4th quarter."""
+    merged = {}
+    for tag in tags:
+        q, fy = {}, {}
+        for v in _sec_vals(gaap, tag, units):
+            form = str(v.get("form", ""))
+            st, end = v.get("start"), v.get("end")
+            if not (form.startswith("10-Q") or form.startswith("10-K")) or not st or not end or v.get("val") is None:
+                continue
+            days = (_d(end) - _d(st)).days
+            tgt = q if 80 <= days <= 100 else fy if 350 <= days <= 380 else None
+            if tgt is None:
+                continue
+            filed = v.get("filed", "")
+            if end not in tgt or filed > tgt[end][0]:  # latest filing = restated figure
+                tgt[end] = (filed, v["val"], st)
+        for end, (_, val, st) in fy.items():
+            if end in q:
+                continue
+            if not flow:
+                q[end] = ("", val, st)
+                continue
+            inside = [x for e, x in q.items() if x[2] and _d(st) - dt.timedelta(days=10) <= _d(x[2]) and _d(e) < _d(end) - dt.timedelta(days=45)
+                      and _d(e) > _d(st)]
+            if len(inside) == 3:
+                q[end] = ("", val - sum(x[1] for x in inside), None)
+        for end, x in q.items():
+            merged.setdefault(end, x[1])  # earlier tags in the list win
+    return dict(sorted(merged.items())[-12:])
+
+
 def fetch_sec(sym):
     cik = sec_cik(sym)
     if not cik:
@@ -296,8 +363,29 @@ def fetch_sec(sym):
     out = {k: sec_series(gaap, tags, agg=("max" if k == "revenue" else "first")) for k, tags in SEC_FLOW.items()}
     out.update({k: sec_series(gaap, tags, flow=False) for k, tags in SEC_INSTANT.items()})
     out["shares"] = sec_series(gaap, ["WeightedAverageNumberOfDilutedSharesOutstanding"], units=("shares",), pick="first")
+    out["q"] = {"revenue": sec_quarterly(gaap, SEC_FLOW["revenue"]),
+                "net_income": sec_quarterly(gaap, SEC_FLOW["net_income"]),
+                "shares": sec_quarterly(gaap, ["WeightedAverageNumberOfDilutedSharesOutstanding"], units=("shares",), flow=False)}
     out["cik"] = cik
     return out
+
+
+def merge_quarters(yahoo_q, secq):
+    """Official SEC quarters first; Yahoo fills gaps and adds quarters the SEC data doesn't have yet."""
+    rows = {}
+    for k, ser in (secq or {}).items():
+        for end, v in ser.items():
+            rows.setdefault(end, {"end": end, "src": "SEC"})[k] = v
+    for y in yahoo_q or []:
+        near = next((e for e in rows if abs((_d(e) - _d(y["end"])).days) <= 20), None)
+        if near:
+            for k in YQ_FIELDS:
+                if rows[near].get(k) is None and y.get(k) is not None:
+                    rows[near][k] = y[k]
+                    rows[near]["src"] = "SEC+Yahoo"
+        else:
+            rows[y["end"]] = dict(y)
+    return [rows[e] for e in sorted(rows)][-12:]
 
 
 def merge_years(yahoo_years, sec):
@@ -371,6 +459,7 @@ def fetch_company(sym):
             sec = fetch_sec(sym)
             if sec:
                 d["years"], d["check"] = merge_years(d["years"], sec)
+                d["quarters"] = merge_quarters(d.get("quarters"), sec.get("q"))
                 d["sec"] = {"cik": sec["cik"], "years": len(sec.get("revenue", {}))}
         except Exception as e:
             d["sec_error"] = str(e)[:200]
@@ -463,7 +552,7 @@ def refresh(symbols, fund, force):
         if cur and cur.get("fetched"):
             age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(cur["fetched"])
             age_ok = age.total_seconds() < FUND_MAX_AGE_H * 3600
-        if age_ok and not force:
+        if age_ok and not force and "quarters" in cur:
             continue
         try:
             fund["stocks"][s] = fetch_company(s)

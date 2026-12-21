@@ -50,7 +50,7 @@ input[type=range]{accent-color:var(--amber);width:130px;vertical-align:middle}
 
 /* table */
 .wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:14.5px}
+table{border-collapse:collapse;width:100%;min-width:1000px;font-size:14.5px}
 th{background:#000;color:var(--amber);font-weight:500;font-size:13px;letter-spacing:.3px;text-align:right;padding:7px 7px;border-bottom:1px solid var(--line2);cursor:pointer;white-space:normal;vertical-align:bottom;user-select:none;max-width:120px}
 th.l{text-align:left}th .s{color:var(--faint);margin-left:3px}
 th small{display:block;color:var(--faint);font-size:12px;letter-spacing:0;font-weight:400}
@@ -175,6 +175,7 @@ const TEMPLATE = `
     <th class="l" data-k="type">TYPE</th>
     <th data-k="price">PRICE<small>today</small></th>
     <th class="l" data-k="gapn">YARDSTICK<small>for this type</small></th>
+    <th data-k="recent">RECENT<small>last 4 qtrs vs year before</small></th>
     <th class="l" data-k="gapn">READING</th>
     <th data-k="pct">OWN HISTORY<small>percentile, yrs</small></th>
     <th class="l" data-k="agree">BOTH</th>
@@ -198,6 +199,8 @@ const TEMPLATE = `
     <li><b>EARLY</b>: no value number. Sales growth, cash runway and price vs. sales instead.</li>
   </ul>
   <p>The type is set automatically from the company's sector and figures. You can change it in a stock's detail view (remembered on this device), or permanently in the list file.</p>
+  <h2>RECENT</h2>
+  <p>DID in the yardstick is long-run growth (up to 10 years), which can flatter a company whose growth has just stalled. RECENT shows the last 4 quarters added up, compared with the 4 quarters before: <b>sales</b> on top, <b>profit per share</b> below (profit ÷ shares, so buybacks count). For companies that only report twice a year it compares the last two half-years. If there aren't enough periods, it shows the latest quarter vs. the same quarter a year earlier, marked <i>1q</i>. <b class="g">Green</b>: at least the growth the price needs. <b class="y">Yellow</b>: positive, but below that. <b class="r">Red</b>: shrinking. When a stock reads ASKS LITTLE but RECENT is clearly below DID, the checks say so: the cheap reading then depends on the old growth coming back.</p>
   <h2>OWN HISTORY</h2>
   <p>Like every gauge in the Risk Monitor, each stock is also ranked against its own past: "today's price ÷ profit is higher than on 84% of months in the last 10 years". That works for any kind of business, because it only asks "is this unusual for <i>this</i> company?". 10 years for US companies (official SEC filings), about 4 years for others (free data).</p>
   <h2>BOTH</h2>
@@ -229,7 +232,7 @@ function mount(host, cb){
   root.innerHTML = `<style>${CSS}</style>` + TEMPLATE;
   st = Object.assign({rr:9, tg:2.5, base:"last", sort:"gapn", dir:-1, guess:{}, types:{}}, (()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}})());
   st.guess = st.guess || {}; st.types = st.types || {};
-  if (!["sym","type","price","gapn","pct","agree","flags"].includes(st.sort)) { st.sort="gapn"; st.dir=-1; }
+  if (!["sym","type","price","gapn","recent","pct","agree","flags"].includes(st.sort)) { st.sort="gapn"; st.dir=-1; }
   wire(); syncControls(); load(); timer = setInterval(load, 5*60*1000);
 }
 const save = ()=>{try{localStorage.setItem(LS, JSON.stringify(st))}catch(e){}};
@@ -380,6 +383,7 @@ function analyse(sym){
   o.del = cagr(rev10); o.delYears = rev10.length>1 ? Math.round(yrs(rev10[0].end, rev10[rev10.length-1].end)) : 0;
   o.del3 = cagr(rev.slice(-4));
   o.delWhat = "revenue";
+  o.rec = recentGrowth(f);
 
   const T = o.type, last3 = a=>a.slice(-3);
   o.method = T; o.reading = "na"; o.gapn = null;
@@ -462,6 +466,8 @@ function analyse(sym){
     o.yard = `EV/sales ${xx(o.ps,1)} · grew ${pct(o.del3)}`;
   }
 
+  o.recTh = (fin(o.imp) && o.imp>-0.5 && o.imp<1) ? Math.max(o.imp,0) : fin(o.gUse) ? o.gUse : 0.05;
+
   /* ---- own history: today's multiple vs every month in the past ---- */
   histAnalyse(o, f);
 
@@ -475,6 +481,44 @@ function analyse(sym){
 }
 const ord = n=> (n%100>=11&&n%100<=13)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th");
 const impTxt = v=> v==null?"—": v===Infinity?">100%": v===-Infinity?"<−50%": pct(v);
+
+/* ---- recent growth: last 4 quarters (or 2 half-years) vs the same span a year earlier ---- */
+const days = (a,b)=> (new Date(b)-new Date(a))/864e5;
+function periodGrowth(pts){ // [{end,val,sh}] oldest first
+  const n = pts.length; if (n<2) return null;
+  const gaps = []; for (let i=1;i<n;i++) gaps.push(days(pts[i-1].end, pts[i].end));
+  const gap = median(gaps), k = gap<130 ? 4 : gap<260 ? 2 : 1;
+  if (n>=2*k){
+    const w = pts.slice(-2*k); let ok = true;
+    for (let i=1;i<w.length;i++){ const d = days(w[i-1].end, w[i].end); if (d>gap*1.5 || d<gap*0.5) ok = false; }
+    if (ok) return {a:w.slice(k).reduce((s,x)=>s+x.val,0), b:w.slice(0,k).reduce((s,x)=>s+x.val,0), k, kind:"ttm",
+                    end:w[w.length-1].end, lastA:w[w.length-1], lastB:w[k-1]};
+  }
+  const L = pts[n-1], P = pts.slice(0,-1).reverse().find(x=>Math.abs(days(x.end, L.end)-365)<=35);
+  return P ? {a:L.val, b:P.val, k:1, kind:"yoy", end:L.end, lastA:L, lastB:P} : null;
+}
+function recentGrowth(f){
+  const Q = (f.quarters||[]).slice().sort((a,b)=>a.end<b.end?-1:1);
+  const pick = key=> Q.filter(q=>fin(q[key])).map(q=>({end:q.end, val:q[key], sh:q.shares}));
+  const R = periodGrowth(pick("revenue")), N = periodGrowth(pick("net_income"));
+  const out = {Q};
+  if (R){ out.sales = R.b>0 ? R.a/R.b-1 : null; out.kind = R.kind; out.k = R.k; out.end = R.end; }
+  if (N){
+    out.kind = out.kind || N.kind; out.k = out.k || N.k; out.end = out.end || N.end;
+    if (N.b>0){
+      const sa = N.lastA.sh, sb = N.lastB.sh;
+      out.perShare = sa>0 && sb>0;
+      out.eps = out.perShare ? (N.a/sa)/(N.b/sb)-1 : N.a/N.b-1;
+    } else out.lossBefore = true;
+  }
+  if (!R && !N && f.q_growth && (fin(f.q_growth.revenue) || fin(f.q_growth.earnings))){
+    out.sales = f.q_growth.revenue; out.eps = f.q_growth.earnings; out.kind = "yq"; out.k = 1;
+  }
+  return (fin(out.sales) || fin(out.eps) || out.lossBefore) ? out : null;
+}
+const recPeriod = R=> R.kind==="ttm" ? (R.k===2 ? "last two half-years vs the two before" : "last 4 quarters vs the 4 before")
+  : R.kind==="yoy" ? "latest quarter vs the same quarter a year earlier" : "latest quarter vs a year earlier (Yahoo's figure)";
+const recTxt = R=> `sales ${pct(R.sales,1,true)}, ${R.perShare?"profit per share":"profit"} ${fin(R.eps)?pct(R.eps,0,true):R.lossBefore?"n/a (loss a year earlier)":"—"}`;
 
 function histAnalyse(o, f){
   const T = TYPES[o.type]; o.histName = T.hist; o.histLong = T.histLong;
@@ -559,6 +603,14 @@ function checks(o, f, Y, L, debt, cash, fcy){
   else if (ageH(o.p.time)>80) add("warn",`Price is from ${fmtDate(o.p.time)}.`);
   if (o.pct==null && o.type!=="early") add("info","Not enough history yet for the own-history ranking.");
   if (o.agree==="diff") add("warn","The yardstick and the own-history ranking point in opposite directions. Look at both before concluding anything.");
+  const R = o.rec;
+  if (R){
+    const per = recPeriod(R), txt = per[0].toUpperCase()+per.slice(1)+": "+recTxt(R);
+    const slump = (fin(R.eps) && R.eps<-0.05) || (fin(R.sales) && fin(o.del) && R.sales<o.del-0.05);
+    if (slump && o.reading==="lo") add("warn",`${txt}. That's well below the ${pct(o.del)} a year in DID: the cheap reading assumes the long-run growth comes back. Check whether the dip is temporary before trusting it.`);
+    else if (slump) add("info",`${txt}. Recent growth is running below the long-run ${pct(o.del)} a year.`);
+    if (R.end && yrs(R.end, new Date())>0.6) add("info",`Latest quarterly figures are from ${R.end}.`);
+  }
 
   const C=o.list, chk=(ok,t,na,note)=>C.push({s: na?"na": ok?"y":"n", t, note});
   const any = k=> Y.some(y=>fin(y[k]));
@@ -571,6 +623,7 @@ function checks(o, f, Y, L, debt, cash, fcy){
   chk(L.ic>0,"Invested capital", o.type!=="heavy");
   chk(L.equity>0,"Book value", o.type!=="fin");
   chk(!!o.shares,"Number of shares (all share classes)");
+  chk(!!(o.rec && o.rec.kind && o.rec.kind!=="yq"),"Recent quarterly figures", false, o.rec && o.rec.kind==="yq" ? "only Yahoo's one-quarter figure" : "");
   chk(o.delYears>=8,"Long history (8+ years)", false, o.delYears<8 ? `${o.delYears||0} yrs` : "");
   const usFiler = fcy==="USD" && !o.sym.includes(".");
   chk(!!f.check && Math.abs(f.check.yahoo/f.check.sec-1)<0.10,"Matches official filing", !usFiler, usFiler ? (f.sec?"":"SEC data missing") : "no free official source outside the US");
@@ -586,6 +639,13 @@ function dots(o){
   const w = o.bad?`<span class="r"> ${o.bad}✖</span>`:"", y = o.warn?`<span class="y"> ${o.warn}▲</span>`:"";
   return `<span class="checks ${good===total?"g":"d"}" title="${good} of ${total} inputs present">${good}/${total}✓</span>${w}${y}`;
 }
+function recCell(o){
+  const R = o.rec; if (!R) return '<span class="f">—</span>';
+  const c = v=> !fin(v) ? "f" : v<0 ? "r" : v<o.recTh ? "y" : "g";
+  const tip = esc(recPeriod(R)+(R.end?" (to "+R.end+")":"")+": "+recTxt(R));
+  const tag = R.kind==="ttm" ? "" : '<span class="pill">1q</span>';
+  return `<span title="${tip}"><span class="${c(R.sales)}">sales ${pct(R.sales,1,true)}</span>${tag}<span class="sub ${c(R.eps)}">${R.perShare?"profit/sh":"profit"} ${fin(R.eps)?pct(R.eps,0,true):R.lossBefore?"n/a":"—"}</span></span>`;
+}
 const pctCell = o=> o.pct==null ? '<span class="f">—</span>' :
   `<span class="${o.pct<=0.3?"g":o.pct>=0.7?"r":"y"}">${Math.round(o.pct*100)}<small>${ord(Math.round(o.pct*100))}</small></span> <span class="pill">${o.histName} · ${Math.round(o.histYears)}y</span>`;
 
@@ -595,7 +655,7 @@ function render(){
   ROWS = order.map((s,i)=>Object.assign(analyse(s),{i:i+1}));
   const k = st.sort, d = st.dir;
   const AG = {lo:2, mixed:0, diff:-0.5, hi:-2};
-  const key = o=> k==="sym"?o.sym : k==="type"?o.type : k==="flags"?o.score : k==="agree"?(o.agree==null?null:AG[o.agree]) : k==="pct"?(o.pct==null?null:-o.pct) : k==="price"?o.day : o[k];
+  const key = o=> k==="sym"?o.sym : k==="type"?o.type : k==="flags"?o.score : k==="agree"?(o.agree==null?null:AG[o.agree]) : k==="pct"?(o.pct==null?null:-o.pct) : k==="price"?o.day : k==="recent"?(o.rec?(fin(o.rec.eps)?o.rec.eps:o.rec.sales):null) : o[k];
   const sorted = ROWS.slice().sort((a,b)=>{ const x=key(a), y=key(b);
     if (x==null && y==null) return a.i-b.i; if (x==null) return 1; if (y==null) return -1;
     return (x<y?-1:x>y?1:0)*d; });
@@ -606,12 +666,13 @@ function render(){
       <td><span class="ty ty-${o.type}">${TYPES[o.type].short}</span>${o.type!==o.autoType?'<span class="pill" title="type changed by you">*</span>':""}</td>
       <td class="num">${pxf(o.price)} <span class="pill">${esc(o.ccy||"")}</span><span class="sub ${o.day>0?"g":o.day<0?"r":"d"}">${pct(o.day,1,true)}</span></td>
       <td class="yd">${esc(o.yard||"—")}</td>
+      <td class="num">${recCell(o)}</td>
       <td>${readTag(o.reading)}</td>
       <td class="num">${pctCell(o)}</td>
       <td>${agreeTag(o.agree)}</td>
       <td>${dots(o)}</td>
       <td><button class="x" data-rm="${esc(o.sym)}" title="Remove">×</button></td>
-    </tr>`).join("") : `<tr><td colspan="9" class="empty">No data yet. The robot fills this in on its first run.</td></tr>`;
+    </tr>`).join("") : `<tr><td colspan="10" class="empty">No data yet. The robot fills this in on its first run.</td></tr>`;
   bottomLine(); chips(); publish();
   if (SEL) renderDetail(SEL);
 }
@@ -678,7 +739,8 @@ function yardBox(o){
       your return ${st.rr}% − yield ${pct(o.yld)} ≈ <b>${pct(nap)}</b> growth needed (napkin)<br>
       careful version (10 yrs, then ${st.tg}%): <b>${impTxt(o.imp)}</b> a year</div>
       ${(fin(o.imp) && Math.abs(o.imp-nap)>0.02) ? `<p class="d">The two differ because the napkin assumes growth lasts forever; the careful version lets it last 10 years, then slow to ${st.tg}%.</p>` : ""}
-      <p>Revenue actually grew <b>${pct(o.del)}</b> a year over ${o.delYears} years${fin(o.del3)?` (last 3 years: ${pct(o.del3)})`:""}. ${verdict}</p>`;
+      <p>Revenue actually grew <b>${pct(o.del)}</b> a year over ${o.delYears} years${fin(o.del3)?` (last 3 years: ${pct(o.del3)})`:""}. ${verdict}</p>
+      ${o.rec?`<p class="d">Recently (${esc(recPeriod(o.rec))}): ${esc(recTxt(o.rec))}.</p>`:""}`;
   }
   if (T==="heavy" || T==="fin"){
     if (!(o.base>0) || !o.target || !fin(o.ret)) return `<p class="r">No positive profit or ${o.retName||"return"} to work with, so this yardstick can't explain the price.</p>`;
@@ -743,6 +805,14 @@ function guessBox(o){
   return "";
 }
 
+function quarterTable(o){
+  const Q = (o.rec && o.rec.Q) || [];
+  if (!Q.length) return "";
+  return `<table class="mini" style="margin-top:12px"><tr><th class="l">PERIOD TO</th><th>REVENUE</th><th>PROFIT</th><th>PROFIT / SHARE</th></tr>${
+    Q.slice(-8).reverse().map(q=>`<tr><td class="d">${q.end}<span class="srcy">${/SEC/.test(q.src)?"SEC":"Y"}</span></td><td class="num">${money(q.revenue)}</td><td class="num ${q.net_income<0?"r":""}">${money(q.net_income)}</td><td class="num">${(fin(q.net_income)&&q.shares>0)?(q.net_income/q.shares).toFixed(2):"—"}</td></tr>`).join("")
+  }</table><div class="src">Quarterly (or half-yearly) figures in ${esc(o.f.fin_currency||o.ccy)}, used for RECENT. A 4th quarter from the SEC is the full year minus the other three.</div>`;
+}
+
 function renderDetail(sym){
   const o = ROWS.find(x=>x.sym===sym), el = $("#detail");
   if (!o){ el.classList.remove("show"); return; }
@@ -779,6 +849,7 @@ function renderDetail(sym){
         <ul class="cl">${o.list.map(x=>`<li><span class="ic ${x.s==="y"?"g":x.s==="n"?"r":"f"}">${x.s==="y"?"✓":x.s==="n"?"✗":"–"}</span><span class="${x.s==="na"?"f":""}">${esc(x.t)}${x.note?` <span class="d">(${esc(x.note)})</span>`:x.s==="na"?" (not needed for this type)":""}</span></li>`).join("")}</ul>
       </div></div>
       <div class="box" style="margin-top:14px"><h3>THE RAW NUMBERS</h3><div class="in"><div class="hscroll">${hist}</div>
+        ${quarterTable(o)}
         <div class="src">Fetched ${fmtDate(o.f.fetched)}, price ${fmtDate(o.p&&o.p.time)}. ${o.f.sec?`Official SEC filings (CIK ${o.f.sec.cik}) plus Yahoo Finance.`:"Yahoo Finance (unofficial)."}</div></div></div>
     </div>
   </div>`;
