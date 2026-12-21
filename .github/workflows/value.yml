@@ -1,6 +1,8 @@
 name: Value section data
 
-# Feeds the "Value" section of the Risk Monitor (docs/value/). Free data, no keys.
+# Feeds the "Value" section of the Risk Monitor (docs/value/). Free data.
+# The stock list and all data are stored ENCRYPTED with the VALUE_KEY secret; the robot's
+# output is kept out of the (public) run log because it names the stocks.
 on:
   schedule:
     - cron: "*/30 6-21 * * 1-5"   # prices every 30 min, ~7:00-22:30 German time, Mon-Fri
@@ -27,16 +29,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q yfinance requests
+      - run: pip install -q yfinance requests cryptography
       - name: Fetch data
         env:
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '17 4 * * *' && 'full' || 'prices') }}
-        run: python value_robot.py "$MODE"
+          VALUE_KEY: ${{ secrets.VALUE_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          if [ -z "$VALUE_KEY" ]; then echo "VALUE_KEY secret not set yet - skipping (nothing written)."; exit 0; fi
+          python value_robot.py "$MODE" > /tmp/robot.log 2>&1 || { echo "Robot failed (log hidden: it names the stocks)."; exit 1; }
+          echo "Robot finished (log hidden: it names the stocks)."
       - name: Save
         run: |
           git config user.name "value-robot"
           git config user.email "value-robot@users.noreply.github.com"
-          git add docs/value/data inputs/value_tickers.txt
+          git add -A docs/value/data inputs
           git diff --cached --quiet && exit 0
           git commit -q -m "value data $(date -u +%F' '%H:%M)"
           git pull -q --rebase && git push -q

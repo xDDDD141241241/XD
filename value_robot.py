@@ -7,8 +7,16 @@ Runs on GitHub Actions. Modes:
   python value_robot.py remove "SAP.DE" -> remove a stock
 
 All valuation maths happens in the browser; this script only collects raw figures.
+
+Privacy: the repo is public, so the stock list and all data are stored ENCRYPTED
+(AES-256-GCM, key from the VALUE_KEY secret via PBKDF2-SHA256). The page asks for
+the same password and decrypts in the browser. Without VALUE_KEY the robot refuses
+to run, so nothing is ever written in plain text.
 """
+import base64
 import datetime as dt
+import hashlib
+import zlib
 import json
 import math
 import os
@@ -18,15 +26,23 @@ import time
 
 import requests
 import yfinance as yf
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.exceptions import InvalidTag
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DDIR = os.path.join(ROOT, "docs", "value", "data")
-TICKERS = os.path.join(ROOT, "inputs", "value_tickers.txt")
-FUND = os.path.join(DDIR, "fundamentals.json")
-PRICES = os.path.join(DDIR, "prices.json")
+TICKERS = os.path.join(ROOT, "inputs", "value_tickers.enc")
+FUND = os.path.join(DDIR, "fundamentals.enc")
+PRICES = os.path.join(DDIR, "prices.enc")
+KDF = os.path.join(DDIR, "kdf.json")          # salt + iterations only, not secret
+KDF_ITER = 310000
+# old plain-text files, migrated once and then deleted
+OLD_PLAIN = {TICKERS: os.path.join(ROOT, "inputs", "value_tickers.txt"),
+             FUND: os.path.join(DDIR, "fundamentals.json"),
+             PRICES: os.path.join(DDIR, "prices.json")}
 ACTION_TXT = os.environ.get("VALUE_ACTION_TXT", "/tmp/value_action.txt")  # not published
 
-SEC_HEADERS = {"User-Agent": "Private research value-robot contact-removed",
+SEC_HEADERS = {"User-Agent": "Private research value-robot " + os.environ.get("SEC_CONTACT", "contact-not-set"),
                "Accept-Encoding": "gzip, deflate"}
 FUND_MAX_AGE_H = 20
 SUBUNIT = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
@@ -44,44 +60,126 @@ def now_iso():
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
 
 
-def load(path, default):
+# ---------------------------------------------------------------- encryption
+def b64e(b):
+    return base64.b64encode(b).decode()
+
+
+def b64d(t):
+    return base64.b64decode(t)
+
+
+_KEY = None
+
+
+def key():
+    global _KEY
+    if _KEY is None:
+        pw = os.environ.get("VALUE_KEY", "")
+        if not pw:
+            sys.exit("VALUE_KEY secret is missing - refusing to run, so nothing is written unencrypted.")
+        try:
+            with open(KDF) as f:
+                kdf = json.load(f)
+        except Exception:
+            kdf = {"v": 1, "salt": b64e(os.urandom(16)), "iter": KDF_ITER}
+            os.makedirs(os.path.dirname(KDF), exist_ok=True)
+            with open(KDF, "w") as f:
+                json.dump(kdf, f)
+        _KEY = hashlib.pbkdf2_hmac("sha256", pw.encode(), b64d(kdf["salt"]), int(kdf["iter"]), 32)
+    return _KEY
+
+
+def seal(raw: bytes) -> dict:
+    iv = os.urandom(12)
+    return {"v": 1, "z": 1, "iv": b64e(iv), "ct": b64e(AESGCM(key()).encrypt(iv, zlib.compress(raw, 9), None))}
+
+
+def unseal(box: dict) -> bytes:
     try:
+        raw = AESGCM(key()).decrypt(b64d(box["iv"]), b64d(box["ct"]), None)
+    except InvalidTag:
+        sys.exit("VALUE_KEY does not match the stored data - stopping, nothing overwritten.")
+    return zlib.decompress(raw) if box.get("z") else raw
+
+
+def token_open(tok: str) -> str:
+    """'~' + base64url(iv + ciphertext), as made by the page for add/remove issue titles."""
+    b = base64.urlsafe_b64decode(tok[1:] + "=" * (-len(tok[1:]) % 4))
+    try:
+        return AESGCM(key()).decrypt(b[:12], b[12:], None).decode()
+    except InvalidTag:
+        return ""
+
+
+def read_text(path):
+    if os.path.exists(path):
         with open(path) as f:
-            return json.load(f)
+            return unseal(json.load(f)).decode()
+    old = OLD_PLAIN.get(path)
+    if old and os.path.exists(old):
+        with open(old) as f:
+            return f.read()
+    return None
+
+
+def write_text(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(seal(text.encode()), f)
+    os.replace(tmp, path)
+    old = OLD_PLAIN.get(path)
+    if old and os.path.exists(old):
+        os.remove(old)
+
+
+def load(path, default):
+    t = read_text(path)
+    if t is None:
+        return default
+    try:
+        return json.loads(t)
     except Exception:
         return default
 
 
 def save(path, obj):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(obj, f, indent=1, sort_keys=True, allow_nan=False)
-    os.replace(tmp, path)
+    write_text(path, json.dumps(obj, separators=(",", ":"), sort_keys=True, allow_nan=False))
+
+
+_TICK = None
+
+
+def tick_text():
+    global _TICK
+    if _TICK is None:
+        _TICK = read_text(TICKERS) or "# Value section stock list (encrypted in the repo)\n"
+    return _TICK
 
 
 def read_tickers():
     out = []
-    with open(TICKERS) as f:
-        for line in f:
-            s = line.split("#")[0].strip()
-            if s and s not in out:
-                out.append(s)
+    for line in tick_text().splitlines():
+        s = line.split("#")[0].strip()
+        if s and s not in out:
+            out.append(s)
     return out
 
 
 def write_tickers(symbols, names):
+    global _TICK
     old = {}
-    for l in open(TICKERS).read().splitlines():
+    for l in tick_text().splitlines():
         code, _, comment = l.partition("#")
         if code.strip() and "|" in comment:
             old[code.strip()] = " |" + comment.split("|", 1)[1].rstrip()
-    lines = [l for l in open(TICKERS).read().splitlines() if l.startswith("#")]
+    lines = [l for l in tick_text().splitlines() if l.startswith("#")]
     for s in symbols:
         nm = names.get(s, "")
         lines.append((f"{s:<10}# {nm}" if nm else f"{s:<10}#") + old.get(s, ""))
-    with open(TICKERS, "w") as f:
-        f.write("\n".join(lines) + "\n")
+    _TICK = "\n".join(lines) + "\n"
+    write_text(TICKERS, _TICK)
 
 
 def num(x):
@@ -576,7 +674,7 @@ def main():
     prices = load(PRICES, {"prices": {}})
     symbols = read_tickers()
     names, types = {}, {}
-    for line in open(TICKERS).read().splitlines():
+    for line in tick_text().splitlines():
         code, _, comment = line.partition("#")
         if code.strip():
             nm, _, opts = comment.partition("|")
@@ -588,6 +686,10 @@ def main():
         names[s] = fund["stocks"].get(s, {}).get("name") or names.get(s, "")
 
     msg = ""
+    if mode in ("add", "remove") and arg.strip().startswith("~"):
+        arg = token_open(arg.strip())
+        if not arg:
+            mode, msg = "noop", "Could not read the request (made with a different password?). Nothing changed."
     if mode == "add":
         sym = resolve(arg)
         if not sym:
@@ -612,7 +714,7 @@ def main():
             prices["prices"].pop(match[0], None)
             msg = f"Removed {names.get(match[0]) or match[0]} ({match[0]})."
         write_tickers(symbols, names)
-    else:
+    elif mode != "noop":
         refresh(symbols, fund, force=(mode == "full"))
     if mode in ("full", "add") or any("px_hist" not in v for v in fund["stocks"].values()):
         hist = fetch_price_history(symbols, fund["stocks"])
@@ -637,6 +739,10 @@ def main():
         prices["error_at"] = now_iso()
     prices["prices"] = {k: v for k, v in prices["prices"].items() if k in symbols}
 
+    if msg:
+        fund["last_action"] = {"at": now_iso(), "msg": msg}
+    if not os.path.exists(TICKERS):
+        write_tickers(symbols, names)          # one-time migration of the plain list
     save(FUND, fund)
     save(PRICES, prices)
     if msg:

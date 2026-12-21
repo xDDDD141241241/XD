@@ -24,27 +24,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q yfinance requests
+      - run: pip install -q yfinance requests cryptography
       - name: Change list
         env:
           TITLE: ${{ github.event.issue.title }}
+          VALUE_KEY: ${{ secrets.VALUE_KEY }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
+          if [ -z "$VALUE_KEY" ]; then echo "VALUE_KEY secret not set yet - skipping."; exit 0; fi
           MODE="${TITLE%%:*}"
           WHAT="${TITLE#*:}"
-          python value_robot.py "$MODE" "$WHAT"
+          python value_robot.py "$MODE" "$WHAT" > /tmp/robot.log 2>&1 || { echo "Robot failed (log hidden)."; exit 1; }
+          echo "Robot finished (log hidden)."
       - name: Save
         run: |
           git config user.name "value-robot"
           git config user.email "value-robot@users.noreply.github.com"
-          git add docs/value/data inputs/value_tickers.txt
+          git add -A docs/value/data inputs
           git diff --cached --quiet || { git commit -q -m "value list: ${{ github.event.issue.number }}"; git pull -q --rebase && git push -q; }
       - name: Answer and close
         env:
           GH_TOKEN: ${{ github.token }}
           NUM: ${{ github.event.issue.number }}
         run: |
-          MSG="$(cat /tmp/value_action.txt 2>/dev/null || echo 'Done.')"
-          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "$MSG"
+          # The real answer is stored encrypted and shown on the page; this public comment names nothing.
+          gh issue comment "$NUM" --repo "$GITHUB_REPOSITORY" --body "Done - the result shows on the Value page (after unlocking)."
           gh issue close "$NUM" --repo "$GITHUB_REPOSITORY"
       # (same publishing step as the nightly run)
       # Copies ONLY the finished page (docs/) into the public repo that hosts

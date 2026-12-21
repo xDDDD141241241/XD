@@ -1,6 +1,6 @@
 // Value section of the Risk Monitor.
 // Renders into <div id="valueApp"> inside its own shadow DOM, so its styles and the
-// Risk Monitor's styles can't interfere. Data: value/data/*.json, written by value_robot.py.
+// Risk Monitor's styles can't interfere. Data: value/data/*.enc (encrypted), written by value_robot.py.
 //
 // Idea: different businesses need different yardsticks. Every stock gets a business type
 // (automatic from its sector, overridable), is valued with that type's yardstick, and is
@@ -105,6 +105,13 @@ table.mini td{padding:4px 6px;font-size:14px}
 .help h2{color:var(--amber);font-size:15px;letter-spacing:.6px;margin:18px 0 6px}
 .help p,.help li{color:#bdbdbd}
 @media(max-width:700px){.nm2{display:none}table{min-width:760px}.bar{gap:12px}}
+.lock{display:none;border:1px solid var(--amber);background:#0a0a0a;padding:14px 16px;margin:10px 0}
+.lock.show{display:block}
+.lock h3{margin:0 0 6px;color:var(--amber);font-size:15px}
+.lock p{color:var(--dim);font-size:14px;margin:4px 0 10px}
+.lock input[type=password]{background:#000;border:1px solid var(--line2);color:var(--yellow);padding:6px 8px;font:inherit;font-size:16px;width:min(320px,70vw)}
+.lock .err{color:var(--red,#ff5a5a);font-size:14px;min-height:1em;margin-top:6px}
+.lockrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:20}
 .modal.show{display:flex}
 .modal .card{background:#0a0a0a;border:1px solid var(--amber);width:min(520px,92vw);padding:16px}
@@ -149,6 +156,16 @@ const TYPES = {
 };
 
 const TEMPLATE = `
+<div class="lock" id="lock">
+  <h3>VALUE SECTION IS LOCKED</h3>
+  <p>The stock list and figures are stored encrypted, so the public repo shows nothing. Enter the password to unlock them on this device.</p>
+  <div class="lockrow">
+    <input type="password" id="pw" placeholder="password" autocomplete="current-password">
+    <label style="color:var(--dim);font-size:14px"><input type="checkbox" id="pwRemember" checked> remember on this device</label>
+    <button class="btn" id="pwGo">UNLOCK</button>
+  </div>
+  <div class="err" id="pwErr"></div>
+</div>
 <div class="top">
   <span class="lede">Each stock is valued with the yardstick that fits its kind of business, and compared with its own past valuation. Where both agree, the reading is fairly reliable; where they disagree, look closer. Click a row for the workings.</span>
   <span class="spacer"></span>
@@ -156,7 +173,9 @@ const TEMPLATE = `
   <span class="chip" id="chipFig"><span class="dot"></span>FIGURES <b>—</b></span>
   <button class="linkbtn" id="howBtn">HOW TO READ</button>
   <button class="btn" id="addBtn">+ ADD</button>
+  <button class="linkbtn" id="lockBtn" title="Forget the password on this device">LOCK</button>
 </div>
+<div class="d" id="lastAction" style="font-size:13px;margin:4px 0"></div>
 <div class="bar">
   <span><label>YOUR REQUIRED RETURN / YR</label><br><input type="range" id="rr" min="5" max="13" step="0.5"> <span class="val" id="rrV"></span></span>
   <span><label>LONG-RUN GROWTH (AFTER YEAR 10)</label><br><input type="range" id="tg" min="0" max="4" step="0.5"> <span class="val" id="tgV"></span></span>
@@ -208,7 +227,7 @@ const TEMPLATE = `
   <h2>WHAT IT CANNOT DO</h2>
   <p>No formula judges whether a business is good or whether its past will continue. "Asks little" is not "buy". It shows what the price is betting on. Free data can contain errors, which is why every stock shows its checks and sources.</p>
   <h2>ADD OR REMOVE A STOCK</h2>
-  <p>Click <b class="a">+ ADD</b> and type a symbol or name (e.g. <span class="y">AAPL</span>, <span class="y">XETR:SAP</span>, <span class="y">LSE:ULVR</span>, <span class="y">Nestle</span>). GitHub opens a pre-filled form; click the green <b>Create</b> button. To remove, click a stock's <b>×</b>. The section updates within about 3 minutes. Only your own forms are acted on.</p>
+  <p>Click <b class="a">+ ADD</b> and type a symbol or name (e.g. <span class="y">AAPL</span>, <span class="y">XETR:SAP</span>, <span class="y">LSE:ULVR</span>, <span class="y">Nestle</span>). GitHub opens a pre-filled form (the stock name in it is encrypted); click the green <b>Create</b> button. To remove, click a stock's <b>×</b>. The section updates within about 3 minutes. Only your own forms are acted on.</p>
   <h2>HOW FRESH</h2>
   <p>Prices every 30 minutes on weekdays (07:00–22:30 German time), company figures every night.</p>
 </details>
@@ -222,6 +241,31 @@ const TEMPLATE = `
 let root = null, timer = null, onSummary = null;
 let FUND = null, PX = null, ROWS = [], SEL = null;
 const LS = "valuepage.v1";
+
+/* ---------- encryption (data and list are stored encrypted in the public repo) ---------- */
+const LSKEY = "valuepage.key.v1";
+let KEY = null, KDFP = null;
+const ub64 = t=>Uint8Array.from(atob(t), c=>c.charCodeAt(0));
+const b64u = b=>btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+async function keyFromRaw(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt","decrypt"]); }
+async function deriveRaw(pw, kdf){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:ub64(kdf.salt), iterations:kdf.iter}, base, 256));
+}
+function storedKey(kdf){ try{ const o=JSON.parse(localStorage.getItem(LSKEY)||"null"); return o && o.salt===kdf.salt ? ub64(o.k) : null; }catch(e){ return null; } }
+async function unseal(box, key){
+  const raw = new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM", iv:ub64(box.iv)}, key, ub64(box.ct)));
+  if (!box.z) return new TextDecoder().decode(raw);
+  const ds = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"));
+  return await new Response(ds).text();
+}
+async function sealToken(text){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, KEY, new TextEncoder().encode(text)));
+  const all = new Uint8Array(12+ct.length); all.set(iv); all.set(ct,12);
+  return "~"+b64u(all);
+}
+function showLock(on, err){ $("#lock").classList.toggle("show", !!on); $("#pwErr").textContent = err||""; if (on) setTimeout(()=>$("#pw").focus(),30); }
 let st = {};
 
 function mount(host, cb){
@@ -702,6 +746,7 @@ function chips(){
 
 function publish(){
   if (!onSummary) return;
+  if (!KEY){ onSummary({locked:true, counts:{}, total:0, red:0, rr:st.rr, bothLo:[], bothHi:[], diff:[]}); return; }
   const c = {lo:0,fair:0,hi:0,na:0}; ROWS.forEach(o=>c[o.reading]++);
   onSummary({counts:c, total:ROWS.length, red:ROWS.filter(o=>o.bad).length, rr:st.rr,
     bothLo:ROWS.filter(o=>o.agree==="lo").map(o=>o.sym), bothHi:ROWS.filter(o=>o.agree==="hi").map(o=>o.sym),
@@ -880,7 +925,7 @@ function wire(){
   $("#tb").onclick=e=>{
     const rm = e.target.closest("[data-rm]");
     if (rm){ e.stopPropagation(); const s=rm.dataset.rm;
-      if (confirm(`Remove ${s} from the Value section?\n\nGitHub opens a pre-filled form. Click the green "Create" button there.`)) openIssue("remove: "+s);
+      if (confirm(`Remove ${s} from the Value section?\n\nGitHub opens a pre-filled form. Click the green "Create" button there.\n(The stock name is sent encrypted, so the public issue doesn't show it.)`)) sealToken(s).then(t=>openIssue("remove: "+t));
       return; }
     const tr = e.target.closest("tr.row"); if(!tr) return;
     SEL = SEL===tr.dataset.s ? null : tr.dataset.s; render();
@@ -888,17 +933,39 @@ function wire(){
   };
   $("#addBtn").onclick=()=>{ $("#modal").classList.add("show"); $("#addIn").value=""; setTimeout(()=>$("#addIn").focus(),30); };
   $("#addCancel").onclick=()=>$("#modal").classList.remove("show");
-  $("#addGo").onclick=()=>{ const v=$("#addIn").value.trim(); if(!v) return; openIssue("add: "+v); $("#modal").classList.remove("show"); };
+  $("#addGo").onclick=()=>{ const v=$("#addIn").value.trim(); if(!v || !KEY) return; sealToken(v).then(t=>openIssue("add: "+t)); $("#modal").classList.remove("show"); };
   $("#addIn").onkeydown=e=>{ if(e.key==="Enter") $("#addGo").click(); if(e.key==="Escape") $("#addCancel").click(); };
+  $("#pwGo").onclick=async()=>{
+    const pw=$("#pw").value; if(!pw||!KDFP) return;
+    $("#pwErr").textContent="checking…";
+    try{
+      const raw=await deriveRaw(pw, KDFP), k=await keyFromRaw(raw);
+      const r=await fetch(BASE+"data/fundamentals.enc?t="+Date.now()); if(!r.ok) throw new Error("nodata");
+      await unseal(await r.json(), k);                       // throws if the password is wrong
+      KEY=k; $("#pw").value="";
+      if ($("#pwRemember").checked){ try{ localStorage.setItem(LSKEY, JSON.stringify({salt:KDFP.salt, k:btoa(String.fromCharCode(...raw))})); }catch(e){} }
+      showLock(false); load();
+    }catch(e){ $("#pwErr").textContent = e.message==="nodata" ? "No data yet - the robot hasn't run." : "Wrong password."; }
+  };
+  $("#pw").onkeydown=e=>{ if(e.key==="Enter") $("#pwGo").click(); };
+  $("#lockBtn").onclick=()=>{ try{localStorage.removeItem(LSKEY)}catch(e){} KEY=null; FUND={stocks:{},order:[]}; PX={prices:{}}; render(); showLock(true); };
   $("#howBtn").onclick=()=>{ const h=$("#help"); h.open=true; h.scrollIntoView({behavior:"smooth",block:"start"}); };
 }
 
 async function load(){
   const bust = "?t="+Date.now();
   try{
-    const [f,p] = await Promise.all([fetch(BASE+"data/fundamentals.json"+bust).then(r=>r.ok?r.json():null), fetch(BASE+"data/prices.json"+bust).then(r=>r.ok?r.json():null)]);
-    FUND = f || {stocks:{},order:[]}; PX = p || {prices:{}};
-  }catch(e){ FUND = FUND || {stocks:{},order:[]}; PX = PX || {prices:{}}; }
+    if (!KDFP) KDFP = await fetch(BASE+"data/kdf.json"+bust).then(r=>r.ok?r.json():null);
+    if (!KEY && KDFP){ const raw=storedKey(KDFP); if (raw) KEY = await keyFromRaw(raw); }
+    if (!KEY){ FUND = {stocks:{},order:[]}; PX = {prices:{}}; render(); showLock(true, KDFP?"":"No data yet - the robot hasn't run."); return; }
+    const [f,p] = await Promise.all([fetch(BASE+"data/fundamentals.enc"+bust).then(r=>r.ok?r.json():null), fetch(BASE+"data/prices.enc"+bust).then(r=>r.ok?r.json():null)]);
+    FUND = f ? JSON.parse(await unseal(f, KEY)) : {stocks:{},order:[]};
+    PX = p ? JSON.parse(await unseal(p, KEY)) : {prices:{}};
+    const la = FUND.last_action; $("#lastAction").textContent = la ? `Last list change (${fmtDate(la.at)}): ${la.msg}` : "";
+  }catch(e){
+    if (e && e.name==="OperationError"){ try{localStorage.removeItem(LSKEY)}catch(_){} KEY=null; showLock(true,"Stored password no longer fits - enter it again."); }
+    FUND = FUND || {stocks:{},order:[]}; PX = PX || {prices:{}};
+  }
   render();
 }
 

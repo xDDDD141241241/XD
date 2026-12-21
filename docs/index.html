@@ -1947,8 +1947,12 @@ function mountValue(){
   ValueApp.mount(document.getElementById('valueApp'), s => {
     const c = s.counts;
     const nb = document.querySelector('.nitem[data-v=value] .nb');
-    if(nb) nb.textContent = `${s.total} names`;
+    if(nb) nb.textContent = s.locked ? 'locked' : `${s.total} names`;
     const bv = document.getElementById('briefValue'); if(!bv) return;
+    if(s.locked){ bv.innerHTML = `<div class="brow"><span class="bdot" style="background:var(--dim,#666)"></span>
+      <div><div class="bq">What are my stocks priced for?</div><div class="ba">Locked on this device</div>
+      <div class="bm">Your stock list is stored encrypted. Open the Value section and enter the password once.</div></div>
+      <a class="bgo" href="#value">open →</a></div>`; return; }
     const list = a => a.slice(0,4).join(', ') + (a.length > 4 ? ` +${a.length-4} more` : '');
     bv.innerHTML = `<div class="brow">
       <span class="bdot" style="background:var(--caution)"></span>
