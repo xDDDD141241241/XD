@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30T01:09:49+00:00",
+ "updated": "2026-12-30T02:55:07+00:00",
  "build": "6aa28a21",
- "score": 37.6,
+ "score": 38.0,
  "band": "ELEVATED",
  "regime": {
-  "name": "BULL",
-  "description": "above the 200-day and participation is broad",
-  "trend_up": true,
+  "name": "CORRECTION",
+  "description": "below the 200-day, breadth not confirming damage",
+  "trend_up": false,
   "breadth_ok": true,
   "horizon": "200-day"
  },
@@ -15,33 +15,33 @@
    "span": 9,
    "kind": "ema",
    "above": true,
-   "dist_pct": 1.41
+   "dist_pct": 0.87
   },
   {
    "span": 21,
    "kind": "ema",
    "above": true,
-   "dist_pct": 1.75
+   "dist_pct": 1.3
   },
   {
    "span": 50,
    "kind": "sma",
-   "above": true,
-   "dist_pct": 0.09
+   "above": false,
+   "dist_pct": -0.15
   },
   {
    "span": 200,
    "kind": "sma",
-   "above": true,
-   "dist_pct": 0.16
+   "above": false,
+   "dist_pct": -0.2
   }
  ],
  "indicators": [
   {
    "id": "defensive_rotation",
    "label": "Defensives vs index, 63d",
-   "value": 13.8401,
-   "display": "+13.8%",
+   "value": 13.5477,
+   "display": "+13.5%",
    "percentile": 100.0,
    "weight": 4,
    "note": "utilities and staples relative to the index",
@@ -52,7 +52,7 @@
    "compare": "The index.",
    "worry": "Defensives outperforming while the index makes highs. Money is moving to safety inside the rally.",
    "ignore": "It as an early warning. It confirms far more often than it leads.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": true,
@@ -124,9 +124,9 @@
   {
    "id": "risk_appetite",
    "label": "Cross-asset risk appetite, 63d",
-   "value": -7.2098,
-   "display": "-7.2%",
-   "percentile": 80.0,
+   "value": -8.5149,
+   "display": "-8.5%",
+   "percentile": 85.5,
    "weight": 6,
    "note": "equities and gold versus dollar, yen and Swiss franc",
    "check": "Falling means money is moving to the dollar and funding currencies while equities may still look fine -- the one measure here that can see outside the stock market. Unproven: judge it on the turning-point section, not on the reasoning.",
@@ -136,7 +136,7 @@
    "compare": "The index.",
    "worry": "Falling while stocks hold up. Capital is quietly moving into safe currencies — this is the only gauge here that can see outside the stock market.",
    "ignore": "It for now. Newly added and untested. Judge it on the turning-point section before giving it weight.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -193,9 +193,9 @@
     "episodes": 1,
     "episodes_done": 1,
     "ep_lower_1m": 0,
-    "lower_1m": 36.0,
-    "med_3m": -6.0,
-    "med_dd": -9.7,
+    "lower_1m": 33.0,
+    "med_3m": -5.8,
+    "med_dd": -9.8,
     "worst_dd": -11.0,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
@@ -332,48 +332,6 @@
    }
   },
   {
-   "id": "nh_nl",
-   "label": "New 52w highs minus new lows",
-   "value": 10.0,
-   "display": "+10",
-   "percentile": 46.7,
-   "weight": 6,
-   "note": "",
-   "check": "Negative while the index is at a new high is the textbook non-confirmation. It was present at 1972, 2000, 2007 and 2021.",
-   "family": "Breadth",
-   "scored": true,
-   "plain": "How many companies hit a new 52-week high today, minus how many hit a new low.",
-   "compare": "The index when it is at a new high.",
-   "worry": "Negative while the index prints a new high. This was present at 1972, 2000, 2007 and 2021.",
-   "ignore": "Daily noise. The cumulative version below is the more reliable form of the same idea.",
-   "as_of": "2026-12-28",
-   "basis": "absolute scale",
-   "inverted": true,
-   "clipped": false,
-   "scale_lo": -150,
-   "scale_hi": 150,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "40–60",
-    "bucket_index": 2,
-    "episodes": 14,
-    "episodes_done": 14,
-    "ep_lower_1m": 5,
-    "lower_1m": 30.0,
-    "med_3m": 4.6,
-    "med_dd": -2.4,
-    "worst_dd": -33.1,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2016-01-04",
-    "lag": 0
-   }
-  },
-  {
    "id": "reserve_cushion",
    "label": "Bank cash cushion (reserves + RRP, % of bank assets)",
    "value": 11.1892,
@@ -413,6 +371,48 @@
     "enough": false,
     "since": "2015-01-09",
     "lag": 5
+   }
+  },
+  {
+   "id": "nh_nl",
+   "label": "New 52w highs minus new lows",
+   "value": 15.0,
+   "display": "+15",
+   "percentile": 45.0,
+   "weight": 6,
+   "note": "",
+   "check": "Negative while the index is at a new high is the textbook non-confirmation. It was present at 1972, 2000, 2007 and 2021.",
+   "family": "Breadth",
+   "scored": true,
+   "plain": "How many companies hit a new 52-week high today, minus how many hit a new low.",
+   "compare": "The index when it is at a new high.",
+   "worry": "Negative while the index prints a new high. This was present at 1972, 2000, 2007 and 2021.",
+   "ignore": "Daily noise. The cumulative version below is the more reliable form of the same idea.",
+   "as_of": "2026-12-29",
+   "basis": "absolute scale",
+   "inverted": true,
+   "clipped": false,
+   "scale_lo": -150,
+   "scale_hi": 150,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "40–60",
+    "bucket_index": 2,
+    "episodes": 14,
+    "episodes_done": 14,
+    "ep_lower_1m": 5,
+    "lower_1m": 30.0,
+    "med_3m": 4.6,
+    "med_dd": -2.4,
+    "worst_dd": -33.1,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2016-01-04",
+    "lag": 0
    }
   },
   {
@@ -472,7 +472,7 @@
    "compare": "Built in.",
    "worry": "A count climbing off zero and staying there. That is the November 2021 shape.",
    "ignore": "One or two days — zero is healthy, single digits are a flicker. And a count falling during a selloff: it can only add days near a high, so it fades on its own once prices drop.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -514,7 +514,7 @@
    "compare": "The junk-bond spread and the CCC-minus-BB gap in the Credit group. Those say what credit is doing now; this only says whether it disagreed with a rising market.",
    "worry": "A count climbing off zero while the index is still near highs. Since 2024 it came before the 2025 tariff drop and this autumn's fall — and also before stretches where nothing much happened.",
    "ignore": "A count falling during a selloff. It can only add days when the index is near a high, so it goes quiet on its own once prices drop. That says nothing about credit getting better.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -586,9 +586,9 @@
   {
    "id": "pct_above_20",
    "label": "% of S&P 500 above 20-day average",
-   "value": 66.004,
-   "display": "66%",
-   "percentile": 34.0,
+   "value": 65.2087,
+   "display": "65%",
+   "percentile": 34.8,
    "weight": 8,
    "note": "",
    "check": "Short-horizon. Under 15% is washout territory -- check whether price has actually broken structure or merely dipped.",
@@ -598,7 +598,7 @@
    "compare": "Whether the index has actually broken anything, or merely dipped.",
    "worry": "Under 15%. Though that is usually washout near a LOW, not a warning of one.",
    "ignore": "Anything between roughly 40 and 70. That is an ordinary market.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -628,7 +628,7 @@
   {
    "id": "corr_spy_tlt",
    "label": "Stock/bond correlation, 63d",
-   "value": -0.3311,
+   "value": -0.3319,
    "display": "-0.33",
    "percentile": 33.4,
    "weight": 6,
@@ -640,7 +640,7 @@
    "compare": "Your own hedges — not the index.",
    "worry": "Above zero. Bonds are no longer cushioning equity losses, so a drawdown costs more than the standard models assume.",
    "ignore": "It as a timing signal. It tells you what a fall would cost you, never whether one is coming.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -737,7 +737,7 @@
     "bucket": "20–40",
     "bucket_index": 1,
     "episodes": 15,
-    "episodes_done": 13,
+    "episodes_done": 14,
     "ep_lower_1m": 1,
     "lower_1m": 25.0,
     "med_3m": 5.2,
@@ -821,9 +821,9 @@
   {
    "id": "nhnl_cum_z",
    "label": "Cumulative NH-NL line, 252d z-score",
-   "value": 1.2032,
-   "display": "+1.20",
-   "percentile": 25.9,
+   "value": 1.2142,
+   "display": "+1.21",
+   "percentile": 25.7,
    "weight": 10,
    "note": "running total of net new highs, ranked against its own year",
    "check": "Below zero has marked bear regimes -- 2001-03, 2008-09, 2015-16, 2022. Treat it as a filter on whether dips are worth buying, not as a warning before a top: it turned down well after the 2000 and 2007 highs.",
@@ -833,7 +833,7 @@
    "compare": "The index against its 200-day average.",
    "worry": "Below zero. That has marked the bear phases: 2001-03, 2008-09, 2015-16, 2022.",
    "ignore": "It as a top warning. It turned down well AFTER the 2000 and 2007 highs. It tells you whether dips are worth buying, not when to sell.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -857,6 +857,48 @@
     "base_med_dd": -2.7,
     "enough": true,
     "since": "2016-12-30",
+    "lag": 0
+   }
+  },
+  {
+   "id": "breadth_ad_z",
+   "label": "Advance/decline line, 63d z-score",
+   "value": 1.4743,
+   "display": "+1.47",
+   "percentile": 20.5,
+   "weight": 5,
+   "note": "level of breadth momentum, not a divergence measure",
+   "check": "Read this as breadth strength only. For non-confirmation use the A/D confirmation gap above, which compares it against price -- this gauge does not know where price is.",
+   "family": "Breadth",
+   "scored": true,
+   "plain": "How strong day-to-day participation has been recently, measured in standard deviations.",
+   "compare": "Nothing. Read it alone, as a strength reading.",
+   "worry": "Sustained negative. But for a genuine divergence use the confirmation gap instead — this gauge does not know where price is.",
+   "ignore": "Small swings. It is a noisy series.",
+   "as_of": "2026-12-29",
+   "basis": "absolute scale",
+   "inverted": true,
+   "clipped": false,
+   "scale_lo": -2.5,
+   "scale_hi": 2.5,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "20–40",
+    "bucket_index": 1,
+    "episodes": 58,
+    "episodes_done": 57,
+    "ep_lower_1m": 21,
+    "lower_1m": 30.0,
+    "med_3m": 4.0,
+    "med_dd": -2.1,
+    "worst_dd": -33.1,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2016-04-04",
     "lag": 0
    }
   },
@@ -899,48 +941,6 @@
     "base_med_dd": -2.7,
     "enough": true,
     "since": "2015-06-24",
-    "lag": 0
-   }
-  },
-  {
-   "id": "breadth_ad_z",
-   "label": "Advance/decline line, 63d z-score",
-   "value": 1.6978,
-   "display": "+1.70",
-   "percentile": 16.0,
-   "weight": 5,
-   "note": "level of breadth momentum, not a divergence measure",
-   "check": "Read this as breadth strength only. For non-confirmation use the A/D confirmation gap above, which compares it against price -- this gauge does not know where price is.",
-   "family": "Breadth",
-   "scored": true,
-   "plain": "How strong day-to-day participation has been recently, measured in standard deviations.",
-   "compare": "Nothing. Read it alone, as a strength reading.",
-   "worry": "Sustained negative. But for a genuine divergence use the confirmation gap instead — this gauge does not know where price is.",
-   "ignore": "Small swings. It is a noisy series.",
-   "as_of": "2026-12-28",
-   "basis": "absolute scale",
-   "inverted": true,
-   "clipped": false,
-   "scale_lo": -2.5,
-   "scale_hi": 2.5,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "0–20",
-    "bucket_index": 0,
-    "episodes": 45,
-    "episodes_done": 44,
-    "ep_lower_1m": 11,
-    "lower_1m": 34.0,
-    "med_3m": 3.7,
-    "med_dd": -2.8,
-    "worst_dd": -34.1,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2016-04-04",
     "lag": 0
    }
   },
@@ -1031,7 +1031,7 @@
   {
    "id": "concentration",
    "label": "Cap-weight vs equal-weight, 63d",
-   "value": -7.0664,
+   "value": -7.1473,
    "display": "-7.1%",
    "percentile": 0.1,
    "weight": 8,
@@ -1043,7 +1043,7 @@
    "compare": "The index itself.",
    "worry": "Both rising together. The gain is coming from a handful of names rather than the market.",
    "ignore": "Negative readings. Those mean the average stock is keeping up, which is healthy.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -1199,8 +1199,8 @@
   {
    "id": "ad_confirmation",
    "label": "A/D confirmation gap, 252d",
-   "value": 41.2698,
-   "display": "+41",
+   "value": 41.6667,
+   "display": "+42",
    "percentile": 0.0,
    "weight": 12,
    "note": "A/D line's rank minus the index's rank, same window",
@@ -1211,7 +1211,7 @@
    "compare": "Built in — the comparison IS the gauge.",
    "worry": "Clearly negative. The index is high in its range while participation is not: textbook non-confirmation.",
    "ignore": "Readings near zero. Breadth is keeping up, which is exactly what you want.",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-29",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": true,
@@ -1261,7 +1261,7 @@
   {
    "id": "zweig_thrust",
    "label": "Breadth thrust",
-   "fired": true,
+   "fired": false,
    "meaning": "rare, powerful buying surge — strongly bullish"
   },
   {
@@ -1272,8 +1272,8 @@
   }
  ],
  "spx_proxy": {
-  "last": 738.58,
-  "pct_from_high": -5.2
+  "last": 736.27,
+  "pct_from_high": -5.5
  },
  "history": [
   {
@@ -17759,15 +17759,20 @@
    "spy": 738.58
   },
   {
+   "date": "2026-12-29",
+   "score": 27.7,
+   "n": 15,
+   "spy": 736.27
+  },
+  {
    "date": "2026-12-30",
-   "score": 37.6,
-   "regime": "BULL",
-   "spy": 738.58
+   "score": 38.0,
+   "regime": "CORRECTION",
+   "spy": 736.27
   }
  ],
  "notes": [
-  "breadth data lagged by 1 thinly-covered date(s), latest good 2026-12-28",
-  "score history rebuilt from 2747 sessions"
+  "score history rebuilt from 2748 sessions"
  ],
  "errors": [
   "membership history unavailable -- breadth uses today's members for the whole record (HTTPError)"
@@ -17801,7 +17806,7 @@
   {
    "date": "2026-12-24",
    "ratio": 0.657,
-   "fwd_6m_pct": -0.2
+   "fwd_6m_pct": -0.5
   }
  ],
  "plumbing": {
@@ -17877,9 +17882,9 @@
   "why": "Display only: these gauges do not change the stress score. Green most days is normal; they matter when they turn."
  },
  "topping": {
-  "score_raw": 53.4,
+  "score_raw": 52.9,
   "surface": 34.4,
-  "internals": 74.8,
+  "internals": 74.3,
   "calm_factor": 0.71,
   "drivers": [
    {
@@ -17892,11 +17897,11 @@
    },
    {
     "label": "New 52w highs minus new lows",
-    "percentile": 46.7
+    "percentile": 45.0
    }
   ],
-  "score": 30.7,
-  "percentile": 27.9
+  "score": 33.5,
+  "percentile": 33.0
  },
  "top_history": [
   {
@@ -29954,16 +29959,20 @@
   {
    "date": "2026-12-28",
    "top": 30.7
+  },
+  {
+   "date": "2026-12-29",
+   "top": 33.5
   }
  ],
  "price_state": {
   "state": "pullback",
   "label": "PULLBACK",
   "say": "5–10% below the one-year high",
-  "pct_from_high": -5.2,
-  "days_since_high": 57,
-  "range_position": 72.0,
-  "band_42d": 12.2,
+  "pct_from_high": -5.5,
+  "days_since_high": 58,
+  "range_position": 71.0,
+  "band_42d": 11.7,
   "history": {
    "table": [
     {
@@ -30002,7 +30011,7 @@
     },
     {
      "days": 528,
-     "days_done": 516,
+     "days_done": 517,
      "episodes": 32,
      "episodes_done": 30,
      "lower_1m": 21.0,
@@ -30018,7 +30027,7 @@
      "share": 20.0
     },
     {
-     "days": 365,
+     "days": 366,
      "days_done": 339,
      "episodes": 22,
      "episodes_done": 21,
@@ -30070,8 +30079,8 @@
     }
    ],
    "baseline": {
-    "days": 2633,
-    "days_done": 2570,
+    "days": 2634,
+    "days_done": 2571,
     "episodes": 1,
     "episodes_done": 1,
     "lower_1m": 31.0,
@@ -30277,8 +30286,8 @@
     },
     {
      "start": "2026-11-05",
-     "end": "2026-12-28",
-     "sessions": 36,
+     "end": "2026-12-29",
+     "sessions": 37,
      "reading": null,
      "r21": -1.6,
      "r63": null,
@@ -30290,7 +30299,7 @@
   }
  },
  "thrust_panel": {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "since": "2016-01-05",
   "universe": "S&P 500 members",
   "window": 21,
@@ -30307,14 +30316,14 @@
     "threshold": 61.5,
     "low": 40.0,
     "series_label": "10-day average share of stocks rising",
-    "value": 62.642,
-    "display": "62.6",
-    "as_of": "2026-12-28",
-    "armed": false,
-    "armed_say": null,
+    "value": 58.759,
+    "display": "58.8",
+    "as_of": "2026-12-29",
+    "armed": true,
+    "armed_say": "Set-up in place: the 10-day average was under 40% within the last ten sessions. A thrust needs it above 61.5% before that window closes.",
     "fired_today": false,
     "last_fired": "2026-12-24",
-    "sessions_since": 1,
+    "sessions_since": 2,
     "events": [
      {
       "date": "2018-02-15",
@@ -30401,14 +30410,14 @@
     "threshold": 73.66,
     "low": null,
     "series_label": "5-day share of rising stocks",
-    "value": 68.167,
-    "display": "68.2",
-    "as_of": "2026-12-28",
+    "value": 64.3,
+    "display": "64.3",
+    "as_of": "2026-12-29",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2026-12-24",
-    "sessions_since": 1,
+    "sessions_since": 2,
     "events": [
      {
       "date": "2016-07-12",
@@ -30575,14 +30584,14 @@
     "threshold": 77.88,
     "low": null,
     "series_label": "5-day share of volume in rising stocks",
-    "value": 66.102,
-    "display": "66.1",
-    "as_of": "2026-12-28",
+    "value": 58.118,
+    "display": "58.1",
+    "as_of": "2026-12-29",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2024-08-19",
-    "sessions_since": 591,
+    "sessions_since": 592,
     "events": [
      {
       "date": "2016-07-12",
@@ -30699,14 +30708,14 @@
     "threshold": 1.97,
     "low": null,
     "series_label": "10-day rising stocks ÷ falling stocks",
-    "value": 1.55,
-    "display": "1.55",
-    "as_of": "2026-12-28",
+    "value": 1.637,
+    "display": "1.64",
+    "as_of": "2026-12-29",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2025-05-05",
-    "sessions_since": 414,
+    "sessions_since": 415,
     "events": [
      {
       "date": "2016-02-26",
@@ -30873,14 +30882,14 @@
     "threshold": 90.0,
     "low": 10.0,
     "series_label": "share of the day's volume in rising stocks",
-    "value": 49.332,
-    "display": "49",
-    "as_of": "2026-12-28",
+    "value": 26.474,
+    "display": "26",
+    "as_of": "2026-12-29",
     "armed": false,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2026-12-18",
-    "sessions_since": 5,
+    "sessions_since": 6,
     "events": [
      {
       "date": "2016-02-12",
@@ -31157,14 +31166,14 @@
     "threshold": 55.0,
     "low": null,
     "series_label": "% of stocks at a new 20-day closing high",
-    "value": 9.344,
+    "value": 8.748,
     "display": "9",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2025-05-12",
-    "sessions_since": 409,
+    "sessions_since": 410,
     "events": [
      {
       "date": "2019-01-18",
@@ -34855,6 +34864,355 @@
   "symbols_downloaded": 503,
   "symbols_requested": 503
  },
+ "sectors": {
+  "as_of": "2026-12-29",
+  "total": {
+   "name": "All members",
+   "n": 503,
+   "above20": 65,
+   "above20_month_ago": 55,
+   "above200": 56,
+   "median_3m": 5.4,
+   "vs_index_3m": 9.1,
+   "new_highs_20d": 59,
+   "new_lows_20d": 46,
+   "share_of_weak": 100,
+   "share_of_index": 100
+  },
+  "index_3m": -3.7,
+  "sectors": [
+   {
+    "name": "Materials",
+    "n": 23,
+    "above20": 35,
+    "above20_month_ago": 74,
+    "above200": 48,
+    "median_3m": 3.4,
+    "vs_index_3m": 7.1,
+    "new_highs_20d": 2,
+    "new_lows_20d": 2,
+    "share_of_weak": 9,
+    "share_of_index": 5
+   },
+   {
+    "name": "Consumer Discretionary",
+    "n": 48,
+    "above20": 44,
+    "above20_month_ago": 65,
+    "above200": 52,
+    "median_3m": 7.2,
+    "vs_index_3m": 10.8,
+    "new_highs_20d": 5,
+    "new_lows_20d": 8,
+    "share_of_weak": 15,
+    "share_of_index": 10
+   },
+   {
+    "name": "Consumer Staples",
+    "n": 33,
+    "above20": 48,
+    "above20_month_ago": 73,
+    "above200": 70,
+    "median_3m": 8.8,
+    "vs_index_3m": 12.5,
+    "new_highs_20d": 4,
+    "new_lows_20d": 2,
+    "share_of_weak": 10,
+    "share_of_index": 7
+   },
+   {
+    "name": "Financials",
+    "n": 77,
+    "above20": 55,
+    "above20_month_ago": 56,
+    "above200": 47,
+    "median_3m": 0.2,
+    "vs_index_3m": 3.9,
+    "new_highs_20d": 7,
+    "new_lows_20d": 17,
+    "share_of_weak": 20,
+    "share_of_index": 15
+   },
+   {
+    "name": "Information Technology",
+    "n": 76,
+    "above20": 68,
+    "above20_month_ago": 30,
+    "above200": 50,
+    "median_3m": -8.2,
+    "vs_index_3m": -4.6,
+    "new_highs_20d": 11,
+    "new_lows_20d": 3,
+    "share_of_weak": 14,
+    "share_of_index": 15
+   },
+   {
+    "name": "Industrials",
+    "n": 84,
+    "above20": 70,
+    "above20_month_ago": 55,
+    "above200": 58,
+    "median_3m": 6.9,
+    "vs_index_3m": 10.5,
+    "new_highs_20d": 9,
+    "new_lows_20d": 5,
+    "share_of_weak": 14,
+    "share_of_index": 17
+   },
+   {
+    "name": "Health Care",
+    "n": 59,
+    "above20": 73,
+    "above20_month_ago": 58,
+    "above200": 80,
+    "median_3m": 6.5,
+    "vs_index_3m": 10.1,
+    "new_highs_20d": 11,
+    "new_lows_20d": 1,
+    "share_of_weak": 9,
+    "share_of_index": 12
+   },
+   {
+    "name": "Utilities",
+    "n": 30,
+    "above20": 73,
+    "above20_month_ago": 67,
+    "above200": 37,
+    "median_3m": 10.5,
+    "vs_index_3m": 14.1,
+    "new_highs_20d": 2,
+    "new_lows_20d": 1,
+    "share_of_weak": 5,
+    "share_of_index": 6
+   },
+   {
+    "name": "Real Estate",
+    "n": 30,
+    "above20": 80,
+    "above20_month_ago": 70,
+    "above200": 57,
+    "median_3m": 5.9,
+    "vs_index_3m": 9.5,
+    "new_highs_20d": 2,
+    "new_lows_20d": 1,
+    "share_of_weak": 3,
+    "share_of_index": 6
+   },
+   {
+    "name": "Energy",
+    "n": 21,
+    "above20": 95,
+    "above20_month_ago": 19,
+    "above200": 57,
+    "median_3m": -0.1,
+    "vs_index_3m": 3.6,
+    "new_highs_20d": 1,
+    "new_lows_20d": 4,
+    "share_of_weak": 1,
+    "share_of_index": 4
+   },
+   {
+    "name": "Communication Services",
+    "n": 22,
+    "above20": 95,
+    "above20_month_ago": 55,
+    "above200": 55,
+    "median_3m": 8.6,
+    "vs_index_3m": 12.2,
+    "new_highs_20d": 5,
+    "new_lows_20d": 2,
+    "share_of_weak": 1,
+    "share_of_index": 4
+   }
+  ],
+  "weakest_groups": [
+   {
+    "name": "Semiconductor Materials & Equipment",
+    "n": 5,
+    "above20": 0,
+    "above20_month_ago": 0,
+    "above200": 0,
+    "median_3m": -41.8,
+    "vs_index_3m": -38.1,
+    "new_highs_20d": 0,
+    "new_lows_20d": 0,
+    "share_of_weak": 3,
+    "share_of_index": 1,
+    "sector": "Information Technology"
+   },
+   {
+    "name": "Homebuilding",
+    "n": 4,
+    "above20": 0,
+    "above20_month_ago": 100,
+    "above200": 0,
+    "median_3m": -14.9,
+    "vs_index_3m": -11.3,
+    "new_highs_20d": 0,
+    "new_lows_20d": 3,
+    "share_of_weak": 2,
+    "share_of_index": 1,
+    "sector": "Consumer Discretionary"
+   },
+   {
+    "name": "Regional Banks",
+    "n": 6,
+    "above20": 0,
+    "above20_month_ago": 0,
+    "above200": 0,
+    "median_3m": -11.0,
+    "vs_index_3m": -7.3,
+    "new_highs_20d": 0,
+    "new_lows_20d": 5,
+    "share_of_weak": 3,
+    "share_of_index": 1,
+    "sector": "Financials"
+   },
+   {
+    "name": "Household Products",
+    "n": 4,
+    "above20": 0,
+    "above20_month_ago": 100,
+    "above200": 75,
+    "median_3m": 12.8,
+    "vs_index_3m": 16.4,
+    "new_highs_20d": 0,
+    "new_lows_20d": 0,
+    "share_of_weak": 2,
+    "share_of_index": 1,
+    "sector": "Consumer Staples"
+   },
+   {
+    "name": "Hotels, Resorts & Cruise Lines",
+    "n": 8,
+    "above20": 12,
+    "above20_month_ago": 38,
+    "above200": 62,
+    "median_3m": 14.5,
+    "vs_index_3m": 18.2,
+    "new_highs_20d": 1,
+    "new_lows_20d": 0,
+    "share_of_weak": 4,
+    "share_of_index": 2,
+    "sector": "Consumer Discretionary"
+   },
+   {
+    "name": "Pharmaceuticals",
+    "n": 7,
+    "above20": 14,
+    "above20_month_ago": 14,
+    "above200": 57,
+    "median_3m": -2.9,
+    "vs_index_3m": 0.8,
+    "new_highs_20d": 0,
+    "new_lows_20d": 0,
+    "share_of_weak": 3,
+    "share_of_index": 1,
+    "sector": "Health Care"
+   },
+   {
+    "name": "Building Products",
+    "n": 7,
+    "above20": 14,
+    "above20_month_ago": 71,
+    "above200": 43,
+    "median_3m": -1.9,
+    "vs_index_3m": 1.7,
+    "new_highs_20d": 2,
+    "new_lows_20d": 1,
+    "share_of_weak": 3,
+    "share_of_index": 1,
+    "sector": "Industrials"
+   },
+   {
+    "name": "Specialty Chemicals",
+    "n": 6,
+    "above20": 17,
+    "above20_month_ago": 67,
+    "above200": 50,
+    "median_3m": -1.5,
+    "vs_index_3m": 2.1,
+    "new_highs_20d": 0,
+    "new_lows_20d": 1,
+    "share_of_weak": 3,
+    "share_of_index": 1,
+    "sector": "Materials"
+   }
+  ],
+  "strongest_groups": [
+   {
+    "name": "Health Care Distributors",
+    "n": 4,
+    "above20": 100,
+    "above20_month_ago": 100,
+    "above200": 100,
+    "median_3m": 22.6,
+    "vs_index_3m": 26.3,
+    "new_highs_20d": 1,
+    "new_lows_20d": 0,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Health Care"
+   },
+   {
+    "name": "Environmental & Facilities Services",
+    "n": 4,
+    "above20": 100,
+    "above20_month_ago": 100,
+    "above200": 75,
+    "median_3m": 20.4,
+    "vs_index_3m": 24.1,
+    "new_highs_20d": 1,
+    "new_lows_20d": 0,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Industrials"
+   },
+   {
+    "name": "Movies & Entertainment",
+    "n": 5,
+    "above20": 100,
+    "above20_month_ago": 60,
+    "above200": 60,
+    "median_3m": 13.6,
+    "vs_index_3m": 17.3,
+    "new_highs_20d": 3,
+    "new_lows_20d": 0,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Communication Services"
+   },
+   {
+    "name": "Oil & Gas Storage & Transportation",
+    "n": 4,
+    "above20": 100,
+    "above20_month_ago": 25,
+    "above200": 100,
+    "median_3m": 10.9,
+    "vs_index_3m": 14.6,
+    "new_highs_20d": 1,
+    "new_lows_20d": 0,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Energy"
+   },
+   {
+    "name": "Air Freight & Logistics",
+    "n": 4,
+    "above20": 100,
+    "above20_month_ago": 75,
+    "above200": 75,
+    "median_3m": 9.2,
+    "vs_index_3m": 12.8,
+    "new_highs_20d": 1,
+    "new_lows_20d": 0,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Industrials"
+   }
+  ],
+  "classification": "GICS"
+ },
  "quality": {
   "status": "OK",
   "headline": "Readings look trustworthy.",
@@ -34897,7 +35255,7 @@
    {
     "name": "History intact",
     "status": "pass",
-    "detail": "2748 sessions, no gaps or duplicates"
+    "detail": "2749 sessions, no gaps or duplicates"
    }
   ],
   "n_failed": 0,
@@ -35029,7 +35387,7 @@
     "kind": "low",
     "measure": "stress",
     "score": 56.8,
-    "percentile": 91.0,
+    "percentile": 91.1,
     "change_before": 13.6,
     "useful": true,
     "verdict": "pegged high at the low"
@@ -35084,7 +35442,7 @@
     "kind": "top",
     "measure": "topping",
     "score": 37.0,
-    "percentile": 40.5,
+    "percentile": 40.6,
     "change_before": 5.9,
     "useful": true,
     "verdict": "rising into the top"
@@ -35114,5 +35472,5 @@
   ],
   "note": "Lows are the easy test and should be near-perfect. Tops are the hard test — judge the tool on that column."
  },
- "score_percentile": 48.7
+ "score_percentile": 50.2
 }
