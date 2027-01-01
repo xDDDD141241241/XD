@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T02:57:03+00:00",
+ "updated": "2027-01-01T03:02:19+00:00",
  "build": "6aa28a21",
- "score": 42.5,
+ "score": 46.9,
  "band": "ELEVATED",
  "regime": {
   "name": "CORRECTION",
@@ -15,33 +15,33 @@
    "span": 9,
    "kind": "ema",
    "above": false,
-   "dist_pct": -0.04
+   "dist_pct": -0.71
   },
   {
    "span": 21,
    "kind": "ema",
-   "above": true,
-   "dist_pct": 0.35
+   "above": false,
+   "dist_pct": -0.46
   },
   {
    "span": 50,
    "kind": "sma",
    "above": false,
-   "dist_pct": -0.96
+   "dist_pct": -1.68
   },
   {
    "span": 200,
    "kind": "sma",
    "above": false,
-   "dist_pct": -1.15
+   "dist_pct": -2.02
   }
  ],
  "indicators": [
   {
    "id": "defensive_rotation",
    "label": "Defensives vs index, 63d",
-   "value": 14.1065,
-   "display": "+14.1%",
+   "value": 14.4814,
+   "display": "+14.5%",
    "percentile": 100.0,
    "weight": 4,
    "note": "utilities and staples relative to the index",
@@ -52,7 +52,7 @@
    "compare": "The index.",
    "worry": "Defensives outperforming while the index makes highs. Money is moving to safety inside the rally.",
    "ignore": "It as an early warning. It confirms far more often than it leads.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": true,
@@ -82,9 +82,9 @@
   {
    "id": "hy_oas",
    "label": "High yield OAS",
-   "value": 3.51,
-   "display": "3.51",
-   "percentile": 92.4,
+   "value": 3.56,
+   "display": "3.56",
+   "percentile": 93.7,
    "weight": 12,
    "note": "credit is usually early to price real trouble",
    "check": "The level matters less than the direction. Check it every time the index prints a new high.",
@@ -94,7 +94,7 @@
    "compare": "The index, every time it prints a new high.",
    "worry": "Rising while stocks make highs. Lenders are seeing something equity holders are not.",
    "ignore": "The absolute level on its own — it drifts with the interest-rate environment.",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -107,9 +107,9 @@
     "bucket": "80–100",
     "bucket_index": 4,
     "episodes": 6,
-    "episodes_done": 5,
-    "ep_lower_1m": 2,
-    "lower_1m": 8.0,
+    "episodes_done": 6,
+    "ep_lower_1m": 3,
+    "lower_1m": 10.0,
     "med_3m": 12.8,
     "med_dd": -0.3,
     "worst_dd": -12.1,
@@ -117,16 +117,16 @@
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
     "enough": true,
-    "since": "2024-06-14",
+    "since": "2024-06-17",
     "lag": 0
    }
   },
   {
    "id": "risk_appetite",
    "label": "Cross-asset risk appetite, 63d",
-   "value": -8.9851,
-   "display": "-9.0%",
-   "percentile": 87.4,
+   "value": -8.7697,
+   "display": "-8.8%",
+   "percentile": 86.5,
    "weight": 6,
    "note": "equities and gold versus dollar, yen and Swiss franc",
    "check": "Falling means money is moving to the dollar and funding currencies while equities may still look fine -- the one measure here that can see outside the stock market. Unproven: judge it on the turning-point section, not on the reasoning.",
@@ -136,7 +136,7 @@
    "compare": "The index.",
    "worry": "Falling while stocks hold up. Capital is quietly moving into safe currencies — this is the only gauge here that can see outside the stock market.",
    "ignore": "It for now. Newly added and untested. Judge it on the turning-point section before giving it weight.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -166,9 +166,9 @@
   {
    "id": "quality_spread",
    "label": "Quality spread (CCC minus BB)",
-   "value": 11.31,
-   "display": "11.31",
-   "percentile": 77.6,
+   "value": 11.35,
+   "display": "11.35",
+   "percentile": 77.9,
    "weight": 8,
    "note": "the junk end versus the decent end of high yield",
    "check": "Widening while equities hold up means risk appetite is leaving from the bottom. The weakest borrowers crack first, and this gap opens before the index-level spread does.",
@@ -178,7 +178,7 @@
    "compare": "The headline high-yield spread directly above it.",
    "worry": "This widens while the headline spread stays tight. Trouble starts at the bottom of the credit stack and works upward.",
    "ignore": "A move driven by one sector. A few distressed energy or retail names can open this gap without meaning anything market-wide.",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -193,9 +193,9 @@
     "episodes": 1,
     "episodes_done": 1,
     "ep_lower_1m": 0,
-    "lower_1m": 31.0,
-    "med_3m": -5.6,
-    "med_dd": -9.7,
+    "lower_1m": 36.0,
+    "med_3m": -5.4,
+    "med_dd": -9.8,
     "worst_dd": -11.0,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
@@ -248,6 +248,48 @@
    }
   },
   {
+   "id": "move",
+   "label": "MOVE (rates volatility)",
+   "value": 100.2939,
+   "display": "100.3",
+   "percentile": 70.3,
+   "weight": 8,
+   "note": "",
+   "check": "If this leads VIX higher, the shock is coming from bonds or policy rather than from equities -- a different playbook.",
+   "family": "Volatility",
+   "scored": true,
+   "plain": "The VIX of the bond market: expected swings in US Treasuries.",
+   "compare": "VIX. Which of the two moves first tells you where the trouble is coming from.",
+   "worry": "This leads VIX higher. The shock is coming from rates or policy, which plays out differently from an equity scare.",
+   "ignore": "Small daily moves. Bonds are noisy.",
+   "as_of": "2026-12-31",
+   "basis": "ranked vs 756 sessions",
+   "inverted": false,
+   "clipped": false,
+   "scale_lo": null,
+   "scale_hi": null,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "60–80",
+    "bucket_index": 3,
+    "episodes": 33,
+    "episodes_done": 32,
+    "ep_lower_1m": 6,
+    "lower_1m": 26.0,
+    "med_3m": 5.1,
+    "med_dd": -2.4,
+    "worst_dd": -34.0,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2015-06-25",
+    "lag": 0
+   }
+  },
+  {
    "id": "sofr_iorb",
    "label": "Overnight funding cost vs Fed's reserve rate (5d median)",
    "value": 6.0,
@@ -262,7 +304,7 @@
    "compare": "Fed emergency repo use, just below. The two rise together when cash really is short.",
    "worry": "It sits above zero for weeks, not just at month-end. That is how September 2019 and late 2025 began.",
    "ignore": "A one-day jump on the last day of a month or quarter. The five-day median is there to absorb those.",
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -334,9 +376,9 @@
   {
    "id": "vix",
    "label": "VIX level",
-   "value": 16.82,
-   "display": "16.82",
-   "percentile": 52.4,
+   "value": 17.69,
+   "display": "17.69",
+   "percentile": 62.4,
    "weight": 8,
    "note": "",
    "check": "Direction against price is what counts. VIX rising while the index also rises is rare and is worth stopping on.",
@@ -346,7 +388,7 @@
    "compare": "The index itself. Normally the two move in opposite directions.",
    "worry": "It rises on a day the index ALSO rises. That pairing is rare and usually means someone is positioning for trouble.",
    "ignore": "A spike during an obvious selloff. That is the market reacting, not warning.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -356,15 +398,15 @@
    "stale": false,
    "excluded": false,
    "history": {
-    "bucket": "40–60",
-    "bucket_index": 2,
-    "episodes": 43,
-    "episodes_done": 42,
-    "ep_lower_1m": 15,
+    "bucket": "60–80",
+    "bucket_index": 3,
+    "episodes": 58,
+    "episodes_done": 55,
+    "ep_lower_1m": 16,
     "lower_1m": 33.0,
-    "med_3m": 3.3,
+    "med_3m": 4.1,
     "med_dd": -2.8,
-    "worst_dd": -34.1,
+    "worst_dd": -33.8,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
@@ -376,9 +418,9 @@
   {
    "id": "pct_above_20",
    "label": "% of S&P 500 above 20-day average",
-   "value": 49.9006,
-   "display": "50%",
-   "percentile": 50.1,
+   "value": 38.3698,
+   "display": "38%",
+   "percentile": 61.6,
    "weight": 8,
    "note": "",
    "check": "Short-horizon. Under 15% is washout territory -- check whether price has actually broken structure or merely dipped.",
@@ -388,7 +430,7 @@
    "compare": "Whether the index has actually broken anything, or merely dipped.",
    "worry": "Under 15%. Though that is usually washout near a LOW, not a warning of one.",
    "ignore": "Anything between roughly 40 and 70. That is an ordinary market.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -398,15 +440,15 @@
    "stale": false,
    "excluded": false,
    "history": {
-    "bucket": "40–60",
-    "bucket_index": 2,
-    "episodes": 73,
-    "episodes_done": 71,
-    "ep_lower_1m": 23,
-    "lower_1m": 33.0,
-    "med_3m": 4.1,
-    "med_dd": -2.5,
-    "worst_dd": -33.1,
+    "bucket": "60–80",
+    "bucket_index": 3,
+    "episodes": 59,
+    "episodes_done": 57,
+    "ep_lower_1m": 18,
+    "lower_1m": 26.0,
+    "med_3m": 5.7,
+    "med_dd": -3.1,
+    "worst_dd": -30.9,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
@@ -416,11 +458,95 @@
    }
   },
   {
+   "id": "hy_oas_chg",
+   "label": "HY OAS, 20-day change",
+   "value": 0.05,
+   "display": "+0.05",
+   "percentile": 54.2,
+   "weight": 8,
+   "note": "",
+   "check": "Positive while the index makes new highs is the single most reliable non-confirmation in this whole panel. Read on an absolute scale so that no change reads neutral -- ranked against its own history, a flat reading scored 60 purely because spreads have mostly been tightening.",
+   "family": "Credit",
+   "scored": true,
+   "plain": "Whether that lending premium has widened or narrowed over the past month.",
+   "compare": "The index's own last month.",
+   "worry": "Positive — widening — while the index makes new highs. This is the single most reliable disagreement signal in the whole panel.",
+   "ignore": "Widening during a selloff. Everything widens then.",
+   "as_of": "2026-12-30",
+   "basis": "absolute scale",
+   "inverted": false,
+   "clipped": false,
+   "scale_lo": -0.6,
+   "scale_hi": 0.6,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "40–60",
+    "bucket_index": 2,
+    "episodes": 16,
+    "episodes_done": 14,
+    "ep_lower_1m": 5,
+    "lower_1m": 32.0,
+    "med_3m": 3.4,
+    "med_dd": -3.0,
+    "worst_dd": -19.0,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2024-01-30",
+    "lag": 0
+   }
+  },
+  {
+   "id": "breadth_ad_z",
+   "label": "Advance/decline line, 63d z-score",
+   "value": -0.1674,
+   "display": "-0.17",
+   "percentile": 53.3,
+   "weight": 5,
+   "note": "level of breadth momentum, not a divergence measure",
+   "check": "Read this as breadth strength only. For non-confirmation use the A/D confirmation gap above, which compares it against price -- this gauge does not know where price is.",
+   "family": "Breadth",
+   "scored": true,
+   "plain": "How strong day-to-day participation has been recently, measured in standard deviations.",
+   "compare": "Nothing. Read it alone, as a strength reading.",
+   "worry": "Sustained negative. But for a genuine divergence use the confirmation gap instead — this gauge does not know where price is.",
+   "ignore": "Small swings. It is a noisy series.",
+   "as_of": "2026-12-31",
+   "basis": "absolute scale",
+   "inverted": true,
+   "clipped": false,
+   "scale_lo": -2.5,
+   "scale_hi": 2.5,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "40–60",
+    "bucket_index": 2,
+    "episodes": 49,
+    "episodes_done": 48,
+    "ep_lower_1m": 11,
+    "lower_1m": 34.0,
+    "med_3m": 5.2,
+    "med_dd": -3.2,
+    "worst_dd": -28.7,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2016-04-04",
+    "lag": 0
+   }
+  },
+  {
    "id": "nh_nl",
    "label": "New 52w highs minus new lows",
-   "value": 7.0,
-   "display": "+7",
-   "percentile": 47.7,
+   "value": -6.0,
+   "display": "-6",
+   "percentile": 52.0,
    "weight": 6,
    "note": "",
    "check": "Negative while the index is at a new high is the textbook non-confirmation. It was present at 1972, 2000, 2007 and 2021.",
@@ -430,7 +556,7 @@
    "compare": "The index when it is at a new high.",
    "worry": "Negative while the index prints a new high. This was present at 1972, 2000, 2007 and 2021.",
    "ignore": "Daily noise. The cumulative version below is the more reliable form of the same idea.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -460,9 +586,9 @@
   {
    "id": "reserve_cushion",
    "label": "Bank cash cushion (reserves + RRP, % of bank assets)",
-   "value": 11.1892,
+   "value": 11.2434,
    "display": "11.2%",
-   "percentile": 45.3,
+   "percentile": 43.9,
    "weight": 0,
    "note": "display only — not part of the stress score",
    "check": "Below 11% the Fed has historically started adding cash. Below 10% funding rates start to jump on tax days and month-ends.",
@@ -472,7 +598,7 @@
    "compare": "The Fed's monthly bill-buying pace. When this drifts toward 11% the Fed tends to add cash; if it doesn't, expect trouble on tax days.",
    "worry": "It falls below 11% and keeps going, especially ahead of mid-April or quarter-ends, when the Treasury pulls cash out of banks.",
    "ignore": "Week-to-week wobbles around tax dates. The Treasury's account swings by hundreds of billions and refills just as fast.",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-30",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -487,9 +613,9 @@
     "episodes": 4,
     "episodes_done": 3,
     "ep_lower_1m": 1,
-    "lower_1m": 73.0,
+    "lower_1m": 74.0,
     "med_3m": -4.9,
-    "med_dd": -13.6,
+    "med_dd": -13.4,
     "worst_dd": -19.7,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
@@ -497,90 +623,6 @@
     "enough": true,
     "since": "2015-01-09",
     "lag": 5
-   }
-  },
-  {
-   "id": "move",
-   "label": "MOVE (rates volatility)",
-   "value": 88.6419,
-   "display": "88.6",
-   "percentile": 42.9,
-   "weight": 8,
-   "note": "",
-   "check": "If this leads VIX higher, the shock is coming from bonds or policy rather than from equities -- a different playbook.",
-   "family": "Volatility",
-   "scored": true,
-   "plain": "The VIX of the bond market: expected swings in US Treasuries.",
-   "compare": "VIX. Which of the two moves first tells you where the trouble is coming from.",
-   "worry": "This leads VIX higher. The shock is coming from rates or policy, which plays out differently from an equity scare.",
-   "ignore": "Small daily moves. Bonds are noisy.",
-   "as_of": "2026-12-30",
-   "basis": "ranked vs 756 sessions",
-   "inverted": false,
-   "clipped": false,
-   "scale_lo": null,
-   "scale_hi": null,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "40–60",
-    "bucket_index": 2,
-    "episodes": 34,
-    "episodes_done": 33,
-    "ep_lower_1m": 8,
-    "lower_1m": 18.0,
-    "med_3m": 5.4,
-    "med_dd": -2.1,
-    "worst_dd": -32.8,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2015-06-25",
-    "lag": 0
-   }
-  },
-  {
-   "id": "hy_oas_chg",
-   "label": "HY OAS, 20-day change",
-   "value": -0.09,
-   "display": "-0.09",
-   "percentile": 42.5,
-   "weight": 8,
-   "note": "",
-   "check": "Positive while the index makes new highs is the single most reliable non-confirmation in this whole panel. Read on an absolute scale so that no change reads neutral -- ranked against its own history, a flat reading scored 60 purely because spreads have mostly been tightening.",
-   "family": "Credit",
-   "scored": true,
-   "plain": "Whether that lending premium has widened or narrowed over the past month.",
-   "compare": "The index's own last month.",
-   "worry": "Positive — widening — while the index makes new highs. This is the single most reliable disagreement signal in the whole panel.",
-   "ignore": "Widening during a selloff. Everything widens then.",
-   "as_of": "2026-12-29",
-   "basis": "absolute scale",
-   "inverted": false,
-   "clipped": false,
-   "scale_lo": -0.6,
-   "scale_hi": 0.6,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "40–60",
-    "bucket_index": 2,
-    "episodes": 16,
-    "episodes_done": 14,
-    "ep_lower_1m": 5,
-    "lower_1m": 32.0,
-    "med_3m": 3.4,
-    "med_dd": -3.0,
-    "worst_dd": -19.0,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2024-01-29",
-    "lag": 0
    }
   },
   {
@@ -598,7 +640,7 @@
    "compare": "Built in.",
    "worry": "A count climbing off zero and staying there. That is the November 2021 shape.",
    "ignore": "One or two days — zero is healthy, single digits are a flicker. And a count falling during a selloff: it can only add days near a high, so it fades on its own once prices drop.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -640,7 +682,7 @@
    "compare": "The junk-bond spread and the CCC-minus-BB gap in the Credit group. Those say what credit is doing now; this only says whether it disagreed with a rising market.",
    "worry": "A count climbing off zero while the index is still near highs. Since 2024 it came before the 2025 tariff drop and this autumn's fall — and also before stretches where nothing much happened.",
    "ignore": "A count falling during a selloff. It can only add days when the index is near a high, so it goes quiet on its own once prices drop. That says nothing about credit getting better.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -663,58 +705,16 @@
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
     "enough": true,
-    "since": "2024-04-26",
-    "lag": 0
-   }
-  },
-  {
-   "id": "breadth_ad_z",
-   "label": "Advance/decline line, 63d z-score",
-   "value": 0.6966,
-   "display": "+0.70",
-   "percentile": 36.1,
-   "weight": 5,
-   "note": "level of breadth momentum, not a divergence measure",
-   "check": "Read this as breadth strength only. For non-confirmation use the A/D confirmation gap above, which compares it against price -- this gauge does not know where price is.",
-   "family": "Breadth",
-   "scored": true,
-   "plain": "How strong day-to-day participation has been recently, measured in standard deviations.",
-   "compare": "Nothing. Read it alone, as a strength reading.",
-   "worry": "Sustained negative. But for a genuine divergence use the confirmation gap instead — this gauge does not know where price is.",
-   "ignore": "Small swings. It is a noisy series.",
-   "as_of": "2026-12-30",
-   "basis": "absolute scale",
-   "inverted": true,
-   "clipped": false,
-   "scale_lo": -2.5,
-   "scale_hi": 2.5,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "20–40",
-    "bucket_index": 1,
-    "episodes": 58,
-    "episodes_done": 57,
-    "ep_lower_1m": 21,
-    "lower_1m": 30.0,
-    "med_3m": 4.0,
-    "med_dd": -2.1,
-    "worst_dd": -33.1,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2016-04-04",
+    "since": "2024-04-29",
     "lag": 0
    }
   },
   {
    "id": "corr_spy_tlt",
    "label": "Stock/bond correlation, 63d",
-   "value": -0.3282,
-   "display": "-0.33",
-   "percentile": 33.6,
+   "value": -0.2897,
+   "display": "-0.29",
+   "percentile": 35.5,
    "weight": 6,
    "note": "above zero means bonds stop cushioning equities",
    "check": "Check this before you need the hedge, not after. It says nothing about whether a drawdown is coming, only what it will cost you.",
@@ -724,7 +724,7 @@
    "compare": "Your own hedges — not the index.",
    "worry": "Above zero. Bonds are no longer cushioning equity losses, so a drawdown costs more than the standard models assume.",
    "ignore": "It as a timing signal. It tells you what a fall would cost you, never whether one is coming.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -756,7 +756,7 @@
    "label": "Volatility floor, 126d change",
    "value": -0.5,
    "display": "-0.5",
-   "percentile": 32.8,
+   "percentile": 32.7,
    "weight": 6,
    "note": "the calmest VIX of the last quarter, versus six months ago",
    "check": "A rising floor while the index makes highs is the classic late-cycle tell: the market is no longer able to get as quiet as it used to, even as price goes up.",
@@ -766,7 +766,7 @@
    "compare": "The index. Ideally the floor falls while price rises.",
    "worry": "The floor rising while the index makes new highs. The market can no longer get as quiet as it used to — a classic late-cycle tell.",
    "ignore": "A rising floor during a correction. That is simply what corrections do.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -794,45 +794,45 @@
    }
   },
   {
-   "id": "net_liquidity",
-   "label": "Fed net liquidity, 63d change",
-   "value": 0.9465,
-   "display": "+0.9%",
-   "percentile": 32.5,
-   "weight": 4,
-   "note": "reserves less the Treasury account less reverse repo",
-   "check": "Falling while the index makes highs means the advance is running on positioning rather than on new money. Short history and contested -- treat as supporting evidence, never as a trigger.",
-   "family": "Liquidity",
+   "id": "ad_confirmation",
+   "label": "A/D confirmation gap, 252d",
+   "value": 14.4841,
+   "display": "+14",
+   "percentile": 31.9,
+   "weight": 12,
+   "note": "A/D line's rank minus the index's rank, same window",
+   "check": "Negative means the index is higher in its own range than participation is in its own -- the textbook non-confirmation. Around zero means breadth is keeping up. Positive means participation is running ahead of price, which is healthy.",
+   "family": "Divergence",
    "scored": true,
-   "plain": "Spare cash in the banking system: Fed holdings, minus the Treasury's account, minus money parked overnight.",
-   "compare": "The index.",
-   "worry": "Falling while the index makes highs. The advance is running on positioning rather than on new money.",
-   "ignore": "It as a standalone trigger. The relationship is contested and the history is short.",
-   "as_of": "2026-12-23",
-   "basis": "ranked vs 756 sessions",
+   "plain": "Where the breadth line sits within its own year, minus where the index sits within its own. Are the two agreeing?",
+   "compare": "Built in — the comparison IS the gauge.",
+   "worry": "Clearly negative. The index is high in its range while participation is not: textbook non-confirmation.",
+   "ignore": "Readings near zero. Breadth is keeping up, which is exactly what you want.",
+   "as_of": "2026-12-31",
+   "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
-   "scale_lo": null,
-   "scale_hi": null,
+   "scale_lo": -40,
+   "scale_hi": 40,
    "thin_history": false,
    "stale": false,
    "excluded": false,
    "history": {
     "bucket": "20–40",
     "bucket_index": 1,
-    "episodes": 61,
-    "episodes_done": 58,
-    "ep_lower_1m": 20,
-    "lower_1m": 32.0,
-    "med_3m": 4.9,
-    "med_dd": -2.7,
-    "worst_dd": -33.8,
+    "episodes": 35,
+    "episodes_done": 34,
+    "ep_lower_1m": 10,
+    "lower_1m": 31.0,
+    "med_3m": 5.0,
+    "med_dd": -2.4,
+    "worst_dd": -30.9,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
     "enough": true,
-    "since": "2015-01-09",
-    "lag": 5
+    "since": "2016-12-30",
+    "lag": 0
    }
   },
   {
@@ -863,9 +863,9 @@
   {
    "id": "nhnl_cum_z",
    "label": "Cumulative NH-NL line, 252d z-score",
-   "value": 1.2172,
-   "display": "+1.22",
-   "percentile": 25.7,
+   "value": 1.2069,
+   "display": "+1.21",
+   "percentile": 25.9,
    "weight": 10,
    "note": "running total of net new highs, ranked against its own year",
    "check": "Below zero has marked bear regimes -- 2001-03, 2008-09, 2015-16, 2022. Treat it as a filter on whether dips are worth buying, not as a warning before a top: it turned down well after the 2000 and 2007 highs.",
@@ -875,7 +875,7 @@
    "compare": "The index against its 200-day average.",
    "worry": "Below zero. That has marked the bear phases: 2001-03, 2008-09, 2015-16, 2022.",
    "ignore": "It as a top warning. It turned down well AFTER the 2000 and 2007 highs. It tells you whether dips are worth buying, not when to sell.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": true,
    "clipped": false,
@@ -892,7 +892,7 @@
     "ep_lower_1m": 2,
     "lower_1m": 31.0,
     "med_3m": 5.0,
-    "med_dd": -3.0,
+    "med_dd": -3.1,
     "worst_dd": -20.7,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
@@ -905,9 +905,9 @@
   {
    "id": "vvix",
    "label": "VVIX (vol of vol)",
-   "value": 85.18,
-   "display": "85.2",
-   "percentile": 16.2,
+   "value": 88.19,
+   "display": "88.2",
+   "percentile": 24.5,
    "weight": 8,
    "note": "rises when people start paying up for tail protection",
    "check": "Rising VVIX with a flat VIX means someone is buying protection before any move shows in price. This leads more often than VIX does.",
@@ -917,7 +917,7 @@
    "compare": "The VIX line just beside it.",
    "worry": "This rises while VIX stays flat. Protection is being bought before anything shows up in price.",
    "ignore": "Both rising together during a selloff. Entirely normal.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -927,15 +927,15 @@
    "stale": false,
    "excluded": false,
    "history": {
-    "bucket": "0–20",
-    "bucket_index": 0,
-    "episodes": 28,
-    "episodes_done": 27,
-    "ep_lower_1m": 7,
+    "bucket": "20–40",
+    "bucket_index": 1,
+    "episodes": 51,
+    "episodes_done": 48,
+    "ep_lower_1m": 17,
     "lower_1m": 38.0,
-    "med_3m": 3.4,
-    "med_dd": -2.6,
-    "worst_dd": -19.7,
+    "med_3m": 3.0,
+    "med_dd": -3.0,
+    "worst_dd": -32.6,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
@@ -945,23 +945,23 @@
    }
   },
   {
-   "id": "vvix_vix",
-   "label": "VVIX / VIX",
-   "value": 5.0642,
-   "display": "5.06",
-   "percentile": 16.2,
-   "weight": 6,
-   "note": "",
-   "check": "High ratio with a low VIX = complacent spot, expensive tails. Protection is cheapest to own exactly here.",
-   "family": "Volatility",
+   "id": "net_liquidity",
+   "label": "Fed net liquidity, 63d change",
+   "value": 1.8253,
+   "display": "+1.8%",
+   "percentile": 19.0,
+   "weight": 4,
+   "note": "reserves less the Treasury account less reverse repo",
+   "check": "Falling while the index makes highs means the advance is running on positioning rather than on new money. Short history and contested -- treat as supporting evidence, never as a trigger.",
+   "family": "Liquidity",
    "scored": true,
-   "plain": "How expensive crash protection is relative to everyday nervousness.",
-   "compare": "The VIX level, always. Never read this one on its own.",
-   "worry": "A high ratio while VIX is low — a calm market where tails are being priced up. Historically a complacent setup.",
-   "ignore": "The number by itself. It rises mechanically whenever VIX is very low, so a high reading can simply mean 'VIX is cheap'.",
+   "plain": "Spare cash in the banking system: Fed holdings, minus the Treasury's account, minus money parked overnight.",
+   "compare": "The index.",
+   "worry": "Falling while the index makes highs. The advance is running on positioning rather than on new money.",
+   "ignore": "It as a standalone trigger. The relationship is contested and the history is short.",
    "as_of": "2026-12-30",
    "basis": "ranked vs 756 sessions",
-   "inverted": false,
+   "inverted": true,
    "clipped": false,
    "scale_lo": null,
    "scale_hi": null,
@@ -971,27 +971,27 @@
    "history": {
     "bucket": "0–20",
     "bucket_index": 0,
-    "episodes": 23,
-    "episodes_done": 22,
-    "ep_lower_1m": 11,
-    "lower_1m": 25.0,
-    "med_3m": 6.0,
-    "med_dd": -2.6,
-    "worst_dd": -30.9,
+    "episodes": 36,
+    "episodes_done": 36,
+    "ep_lower_1m": 14,
+    "lower_1m": 23.0,
+    "med_3m": 5.9,
+    "med_dd": -1.7,
+    "worst_dd": -34.1,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
     "enough": true,
-    "since": "2015-06-24",
-    "lag": 0
+    "since": "2015-01-09",
+    "lag": 5
    }
   },
   {
    "id": "ts_vix_vix3m",
    "label": "VIX / VIX3M term structure",
-   "value": 0.8797,
-   "display": "0.880",
-   "percentile": 11.9,
+   "value": 0.8934,
+   "display": "0.893",
+   "percentile": 17.4,
    "weight": 12,
    "note": "above 1.00 = backwardation, the classic risk-off trigger",
    "check": "Crossing 1.00 while the index is still near its highs is the meaningful case. Above 1.00 during an active selloff is normal and usually marks the panic, not the start of one.",
@@ -1001,7 +1001,7 @@
    "compare": "Where the index is trading — near a high, or already falling.",
    "worry": "It crosses above 1.00 while the index is STILL near a high. Traders are paying more for protection now than for later.",
    "ignore": "Above 1.00 during a selloff already underway. That is usually the panic, and often near the low.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -1029,53 +1029,95 @@
    }
   },
   {
-   "id": "ad_confirmation",
-   "label": "A/D confirmation gap, 252d",
-   "value": 30.9524,
-   "display": "+31",
-   "percentile": 11.3,
-   "weight": 12,
-   "note": "A/D line's rank minus the index's rank, same window",
-   "check": "Negative means the index is higher in its own range than participation is in its own -- the textbook non-confirmation. Around zero means breadth is keeping up. Positive means participation is running ahead of price, which is healthy.",
-   "family": "Divergence",
-   "scored": true,
-   "plain": "Where the breadth line sits within its own year, minus where the index sits within its own. Are the two agreeing?",
-   "compare": "Built in — the comparison IS the gauge.",
-   "worry": "Clearly negative. The index is high in its range while participation is not: textbook non-confirmation.",
-   "ignore": "Readings near zero. Breadth is keeping up, which is exactly what you want.",
-   "as_of": "2026-12-30",
+   "id": "srf_usage",
+   "label": "Fed emergency repo use (5-day average)",
+   "value": 4.0,
+   "display": "$4.0bn",
+   "percentile": 16.0,
+   "weight": 0,
+   "note": "display only — not part of the stress score",
+   "check": "Normally zero. Regular use outside month- and quarter-ends means banks cannot get cash in the market at the Fed's rate.",
+   "family": "Liquidity",
+   "scored": false,
+   "plain": "How much banks borrow from the Fed's standing repo window — the backstop they only use when the market won't lend at a normal price.",
+   "compare": "Overnight funding cost, just above. Use of the window with funding costs calm is usually just a month-end quirk.",
+   "worry": "Use on ordinary days, several weeks in a row. It means the system is running short of cash.",
+   "ignore": "A spike on a quarter-end or year-end date. Banks shrink their books for regulators on those days.",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
-   "inverted": true,
+   "inverted": false,
    "clipped": false,
-   "scale_lo": -40,
-   "scale_hi": 40,
+   "scale_lo": 0.0,
+   "scale_hi": 25.0,
    "thin_history": false,
    "stale": false,
    "excluded": false,
    "history": {
     "bucket": "0–20",
     "bucket_index": 0,
-    "episodes": 19,
-    "episodes_done": 16,
-    "ep_lower_1m": 6,
-    "lower_1m": 38.0,
-    "med_3m": 5.8,
-    "med_dd": -4.2,
-    "worst_dd": -25.1,
+    "episodes": 13,
+    "episodes_done": 13,
+    "ep_lower_1m": 5,
+    "lower_1m": 33.0,
+    "med_3m": 4.4,
+    "med_dd": -2.8,
+    "worst_dd": -20.7,
     "base_lower_1m": 33.0,
     "base_med_3m": 3.8,
     "base_med_dd": -2.7,
     "enough": true,
-    "since": "2016-12-30",
+    "since": "2015-01-02",
+    "lag": 0
+   }
+  },
+  {
+   "id": "vvix_vix",
+   "label": "VVIX / VIX",
+   "value": 4.9853,
+   "display": "4.99",
+   "percentile": 13.8,
+   "weight": 6,
+   "note": "",
+   "check": "High ratio with a low VIX = complacent spot, expensive tails. Protection is cheapest to own exactly here.",
+   "family": "Volatility",
+   "scored": true,
+   "plain": "How expensive crash protection is relative to everyday nervousness.",
+   "compare": "The VIX level, always. Never read this one on its own.",
+   "worry": "A high ratio while VIX is low — a calm market where tails are being priced up. Historically a complacent setup.",
+   "ignore": "The number by itself. It rises mechanically whenever VIX is very low, so a high reading can simply mean 'VIX is cheap'.",
+   "as_of": "2026-12-31",
+   "basis": "ranked vs 756 sessions",
+   "inverted": false,
+   "clipped": false,
+   "scale_lo": null,
+   "scale_hi": null,
+   "thin_history": false,
+   "stale": false,
+   "excluded": false,
+   "history": {
+    "bucket": "0–20",
+    "bucket_index": 0,
+    "episodes": 23,
+    "episodes_done": 22,
+    "ep_lower_1m": 11,
+    "lower_1m": 25.0,
+    "med_3m": 6.0,
+    "med_dd": -2.6,
+    "worst_dd": -30.9,
+    "base_lower_1m": 33.0,
+    "base_med_3m": 3.8,
+    "base_med_dd": -2.7,
+    "enough": true,
+    "since": "2015-06-24",
     "lag": 0
    }
   },
   {
    "id": "ts_vix9d_vix",
    "label": "VIX9D / VIX near-term stress",
-   "value": 0.8799,
-   "display": "0.880",
-   "percentile": 10.0,
+   "value": 0.8638,
+   "display": "0.864",
+   "percentile": 4.6,
    "weight": 8,
    "note": "",
    "check": "Rising while price is flat means a dated event is being priced -- look for what is on the calendar rather than on the chart.",
@@ -1085,7 +1127,7 @@
    "compare": "The calendar, not the chart.",
    "worry": "Rising while price is flat — something specific is being priced in, like a Fed meeting or a big earnings date.",
    "ignore": "Movement during a broad selloff. It is just following VIX.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -1115,7 +1157,7 @@
   {
    "id": "swap_lines",
    "label": "Fed dollar swap lines to other central banks",
-   "value": 0.349,
+   "value": 0.347,
    "display": "$0.3bn",
    "percentile": 0.7,
    "weight": 0,
@@ -1127,7 +1169,7 @@
    "compare": "The EUR/USD basis. The basis shows strain building; swap lines show it got bad enough for central banks to step in.",
    "worry": "A jump from the usual near-zero into the tens of billions. That happened in 2008 and March 2020.",
    "ignore": "Small routine weekly amounts. The ECB and others test the lines regularly.",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-30",
    "basis": "absolute scale",
    "inverted": false,
    "clipped": false,
@@ -1157,9 +1199,9 @@
   {
    "id": "concentration",
    "label": "Cap-weight vs equal-weight, 63d",
-   "value": -7.599,
-   "display": "-7.6%",
-   "percentile": 0.1,
+   "value": -7.2292,
+   "display": "-7.2%",
+   "percentile": 0.2,
    "weight": 8,
    "note": "rising = the index is being carried by fewer names",
    "check": "Compare directly with the index. Both rising together means the gain is narrowing into a handful of names.",
@@ -1169,7 +1211,7 @@
    "compare": "The index itself.",
    "worry": "Both rising together. The gain is coming from a handful of names rather than the market.",
    "ignore": "Negative readings. Those mean the average stock is keeping up, which is healthy.",
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "basis": "ranked vs 756 sessions",
    "inverted": false,
    "clipped": false,
@@ -1193,48 +1235,6 @@
     "base_med_dd": -2.7,
     "enough": true,
     "since": "2015-09-23",
-    "lag": 0
-   }
-  },
-  {
-   "id": "srf_usage",
-   "label": "Fed emergency repo use (5-day average)",
-   "value": 0.0002,
-   "display": "$0.0bn",
-   "percentile": 0.0,
-   "weight": 0,
-   "note": "display only — not part of the stress score",
-   "check": "Normally zero. Regular use outside month- and quarter-ends means banks cannot get cash in the market at the Fed's rate.",
-   "family": "Liquidity",
-   "scored": false,
-   "plain": "How much banks borrow from the Fed's standing repo window — the backstop they only use when the market won't lend at a normal price.",
-   "compare": "Overnight funding cost, just above. Use of the window with funding costs calm is usually just a month-end quirk.",
-   "worry": "Use on ordinary days, several weeks in a row. It means the system is running short of cash.",
-   "ignore": "A spike on a quarter-end or year-end date. Banks shrink their books for regulators on those days.",
-   "as_of": "2026-12-30",
-   "basis": "absolute scale",
-   "inverted": false,
-   "clipped": false,
-   "scale_lo": 0.0,
-   "scale_hi": 25.0,
-   "thin_history": false,
-   "stale": false,
-   "excluded": false,
-   "history": {
-    "bucket": "0–20",
-    "bucket_index": 0,
-    "episodes": 13,
-    "episodes_done": 13,
-    "ep_lower_1m": 5,
-    "lower_1m": 33.0,
-    "med_3m": 4.4,
-    "med_dd": -2.8,
-    "worst_dd": -20.7,
-    "base_lower_1m": 33.0,
-    "base_med_3m": 3.8,
-    "base_med_dd": -2.7,
-    "enough": true,
-    "since": "2015-01-02",
     "lag": 0
    }
   }
@@ -1272,8 +1272,8 @@
   }
  ],
  "spx_proxy": {
-  "last": 729.61,
-  "pct_from_high": -6.35
+  "last": 723.41,
+  "pct_from_high": -7.15
  },
  "history": [
   {
@@ -13368,8 +13368,8 @@
   },
   {
    "date": "2024-01-29",
-   "score": 33.6,
-   "n": 18,
+   "score": 32.4,
+   "n": 17,
    "spy": 491.27
   },
   {
@@ -13944,8 +13944,8 @@
   },
   {
    "date": "2024-06-14",
-   "score": 43.9,
-   "n": 20,
+   "score": 42.3,
+   "n": 19,
    "spy": 542.78
   },
   {
@@ -13956,19 +13956,19 @@
   },
   {
    "date": "2024-06-18",
-   "score": 39.8,
+   "score": 39.9,
    "n": 19,
    "spy": 548.49
   },
   {
    "date": "2024-06-20",
-   "score": 41.1,
+   "score": 41.2,
    "n": 19,
    "spy": 547.0
   },
   {
    "date": "2024-06-21",
-   "score": 40.3,
+   "score": 40.4,
    "n": 20,
    "spy": 544.51
   },
@@ -13986,19 +13986,19 @@
   },
   {
    "date": "2024-06-26",
-   "score": 37.8,
+   "score": 37.9,
    "n": 19,
    "spy": 545.51
   },
   {
    "date": "2024-06-27",
-   "score": 38.1,
+   "score": 38.2,
    "n": 19,
    "spy": 546.37
   },
   {
    "date": "2024-06-28",
-   "score": 38.8,
+   "score": 38.9,
    "n": 20,
    "spy": 544.22
   },
@@ -14046,7 +14046,7 @@
   },
   {
    "date": "2024-07-11",
-   "score": 35.5,
+   "score": 35.6,
    "n": 19,
    "spy": 556.48
   },
@@ -14100,7 +14100,7 @@
   },
   {
    "date": "2024-07-24",
-   "score": 47.0,
+   "score": 47.1,
    "n": 19,
    "spy": 541.23
   },
@@ -14196,7 +14196,7 @@
   },
   {
    "date": "2024-08-15",
-   "score": 44.3,
+   "score": 44.4,
    "n": 19,
    "spy": 553.07
   },
@@ -14220,7 +14220,7 @@
   },
   {
    "date": "2024-08-21",
-   "score": 44.4,
+   "score": 44.5,
    "n": 19,
    "spy": 560.62
   },
@@ -14280,7 +14280,7 @@
   },
   {
    "date": "2024-09-05",
-   "score": 46.6,
+   "score": 46.7,
    "n": 19,
    "spy": 549.61
   },
@@ -14292,7 +14292,7 @@
   },
   {
    "date": "2024-09-09",
-   "score": 45.4,
+   "score": 45.5,
    "n": 19,
    "spy": 546.41
   },
@@ -14358,19 +14358,19 @@
   },
   {
    "date": "2024-09-24",
-   "score": 33.2,
+   "score": 33.3,
    "n": 19,
    "spy": 571.3
   },
   {
    "date": "2024-09-25",
-   "score": 33.8,
+   "score": 33.9,
    "n": 19,
    "spy": 570.04
   },
   {
    "date": "2024-09-26",
-   "score": 31.9,
+   "score": 32.0,
    "n": 19,
    "spy": 572.3
   },
@@ -14886,7 +14886,7 @@
   },
   {
    "date": "2025-01-31",
-   "score": 38.0,
+   "score": 38.1,
    "n": 20,
    "spy": 601.82
   },
@@ -14988,7 +14988,7 @@
   },
   {
    "date": "2025-02-26",
-   "score": 45.5,
+   "score": 45.6,
    "n": 19,
    "spy": 594.54
   },
@@ -15000,7 +15000,7 @@
   },
   {
    "date": "2025-02-28",
-   "score": 47.3,
+   "score": 47.4,
    "n": 20,
    "spy": 594.18
   },
@@ -15102,7 +15102,7 @@
   },
   {
    "date": "2025-03-25",
-   "score": 40.2,
+   "score": 40.3,
    "n": 19,
    "spy": 575.46
   },
@@ -15228,7 +15228,7 @@
   },
   {
    "date": "2025-04-24",
-   "score": 56.3,
+   "score": 56.2,
    "n": 19,
    "spy": 546.69
   },
@@ -15306,7 +15306,7 @@
   },
   {
    "date": "2025-05-13",
-   "score": 35.7,
+   "score": 35.8,
    "n": 19,
    "spy": 586.84
   },
@@ -15378,7 +15378,7 @@
   },
   {
    "date": "2025-05-30",
-   "score": 43.4,
+   "score": 43.5,
    "n": 20,
    "spy": 589.39
   },
@@ -15450,13 +15450,13 @@
   },
   {
    "date": "2025-06-17",
-   "score": 52.3,
+   "score": 52.4,
    "n": 19,
    "spy": 597.53
   },
   {
    "date": "2025-06-18",
-   "score": 47.9,
+   "score": 48.0,
    "n": 19,
    "spy": 597.44
   },
@@ -15768,7 +15768,7 @@
   },
   {
    "date": "2025-09-03",
-   "score": 37.7,
+   "score": 37.8,
    "n": 19,
    "spy": 643.74
   },
@@ -15894,7 +15894,7 @@
   },
   {
    "date": "2025-10-02",
-   "score": 33.0,
+   "score": 33.1,
    "n": 19,
    "spy": 669.22
   },
@@ -16080,7 +16080,7 @@
   },
   {
    "date": "2025-11-14",
-   "score": 42.6,
+   "score": 42.7,
    "n": 20,
    "spy": 671.93
   },
@@ -16206,7 +16206,7 @@
   },
   {
    "date": "2025-12-16",
-   "score": 30.8,
+   "score": 30.9,
    "n": 19,
    "spy": 678.87
   },
@@ -16266,7 +16266,7 @@
   },
   {
    "date": "2025-12-31",
-   "score": 28.6,
+   "score": 28.7,
    "n": 19,
    "spy": 681.92
   },
@@ -16296,7 +16296,7 @@
   },
   {
    "date": "2026-01-08",
-   "score": 22.9,
+   "score": 23.0,
    "n": 19,
    "spy": 689.51
   },
@@ -16458,7 +16458,7 @@
   },
   {
    "date": "2026-02-18",
-   "score": 36.4,
+   "score": 36.5,
    "n": 19,
    "spy": 686.29
   },
@@ -16530,7 +16530,7 @@
   },
   {
    "date": "2026-03-06",
-   "score": 51.3,
+   "score": 51.4,
    "n": 20,
    "spy": 672.38
   },
@@ -16590,7 +16590,7 @@
   },
   {
    "date": "2026-03-20",
-   "score": 57.0,
+   "score": 57.1,
    "n": 20,
    "spy": 648.57
   },
@@ -16614,7 +16614,7 @@
   },
   {
    "date": "2026-03-26",
-   "score": 56.8,
+   "score": 56.9,
    "n": 19,
    "spy": 645.09
   },
@@ -16734,7 +16734,7 @@
   },
   {
    "date": "2026-04-24",
-   "score": 36.3,
+   "score": 36.4,
    "n": 20,
    "spy": 713.94
   },
@@ -17046,7 +17046,7 @@
   },
   {
    "date": "2026-07-10",
-   "score": 31.2,
+   "score": 31.3,
    "n": 20,
    "spy": 754.95
   },
@@ -17382,7 +17382,7 @@
   },
   {
    "date": "2026-09-29",
-   "score": 50.6,
+   "score": 50.7,
    "n": 19,
    "spy": 764.2
   },
@@ -17448,7 +17448,7 @@
   },
   {
    "date": "2026-10-14",
-   "score": 49.4,
+   "score": 49.5,
    "n": 19,
    "spy": 769.6
   },
@@ -17568,7 +17568,7 @@
   },
   {
    "date": "2026-11-11",
-   "score": 43.0,
+   "score": 43.1,
    "n": 18,
    "spy": 759.81
   },
@@ -17586,7 +17586,7 @@
   },
   {
    "date": "2026-11-16",
-   "score": 55.6,
+   "score": 55.7,
    "n": 19,
    "spy": 739.95
   },
@@ -17748,37 +17748,43 @@
   },
   {
    "date": "2026-12-24",
-   "score": 35.4,
-   "n": 18,
+   "score": 35.3,
+   "n": 19,
    "spy": 740.23
   },
   {
    "date": "2026-12-28",
-   "score": 36.4,
-   "n": 18,
+   "score": 36.3,
+   "n": 19,
    "spy": 738.58
   },
   {
    "date": "2026-12-29",
-   "score": 37.2,
-   "n": 18,
+   "score": 37.0,
+   "n": 19,
    "spy": 736.27
   },
   {
    "date": "2026-12-30",
-   "score": 33.6,
-   "n": 15,
+   "score": 42.0,
+   "n": 19,
    "spy": 729.61
   },
   {
    "date": "2026-12-31",
-   "score": 42.5,
+   "score": 39.0,
+   "n": 15,
+   "spy": 723.41
+  },
+  {
+   "date": "2027-01-01",
+   "score": 46.9,
    "regime": "CORRECTION",
-   "spy": 729.61
+   "spy": 723.41
   }
  ],
  "notes": [
-  "score history rebuilt from 2749 sessions"
+  "score history rebuilt from 2750 sessions"
  ],
  "errors": [
   "empty series: ^VIX3M",
@@ -17813,18 +17819,18 @@
   {
    "date": "2026-12-24",
    "ratio": 0.657,
-   "fwd_6m_pct": -1.4
+   "fwd_6m_pct": -2.3
   }
  ],
  "plumbing": {
-  "summary": "Funding plumbing is under strain: France is paying a wide premium over Germany. Also on watch: overnight cash costs more than the Fed pays on reserves. Out of date: EUR/USD 3-month cross-currency basis.",
+  "summary": "Funding plumbing is under strain: France is paying a wide premium over Germany. Also on watch: overnight cash costs more than the Fed pays on reserves; banks are using the Fed's emergency repo window. Out of date: EUR/USD 3-month cross-currency basis.",
   "tone": "red",
   "items": [
    {
     "id": "reserve_cushion",
     "label": "Bank cash cushion (reserves + RRP, % of bank assets)",
     "display": "11.2%",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-30",
     "stale": false,
     "light": "green",
     "rule": "green at 11% or more, amber 10–11%, red under 10%"
@@ -17833,7 +17839,7 @@
     "id": "sofr_iorb",
     "label": "Overnight funding cost vs Fed's reserve rate (5d median)",
     "display": "+6 bp",
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "stale": false,
     "light": "amber",
     "rule": "green at or below the Fed's rate, amber up to +10 bp, red above"
@@ -17841,17 +17847,17 @@
    {
     "id": "srf_usage",
     "label": "Fed emergency repo use (5-day average)",
-    "display": "$0.0bn",
-    "as_of": "2026-12-30",
+    "display": "$4.0bn",
+    "as_of": "2026-12-31",
     "stale": false,
-    "light": "green",
+    "light": "amber",
     "rule": "green under $2bn a day, amber $2–10bn, red above $10bn"
    },
    {
     "id": "swap_lines",
     "label": "Fed dollar swap lines to other central banks",
     "display": "$0.3bn",
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-30",
     "stale": false,
     "light": "green",
     "rule": "green under $5bn, amber $5–25bn, red above $25bn"
@@ -17889,10 +17895,10 @@
   "why": "Display only: these gauges do not change the stress score. Green most days is normal; they matter when they turn."
  },
  "topping": {
-  "score_raw": 44.9,
-  "surface": 40.1,
-  "internals": 75.1,
-  "calm_factor": 0.6,
+  "score_raw": 36.3,
+  "surface": 46.5,
+  "internals": 77.1,
+  "calm_factor": 0.47,
   "drivers": [
    {
     "label": "Defensives vs index, 63d",
@@ -17900,15 +17906,15 @@
    },
    {
     "label": "Quality spread (CCC minus BB)",
-    "percentile": 77.6
+    "percentile": 77.9
    },
    {
-    "label": "New 52w highs minus new lows",
-    "percentile": 47.7
+    "label": "Advance/decline line, 63d z-score",
+    "percentile": 53.3
    }
   ],
-  "score": 35.2,
-  "percentile": 36.8
+  "score": 35.8,
+  "percentile": 38.2
  },
  "top_history": [
   {
@@ -27041,59 +27047,59 @@
   },
   {
    "date": "2024-01-29",
-   "top": 45.4
+   "top": 45.7
   },
   {
    "date": "2024-01-30",
-   "top": 45.2
+   "top": 45.5
   },
   {
    "date": "2024-01-31",
-   "top": 44.4
+   "top": 44.7
   },
   {
    "date": "2024-02-01",
-   "top": 44.1
+   "top": 44.3
   },
   {
    "date": "2024-02-02",
-   "top": 44.1
+   "top": 44.3
   },
   {
    "date": "2024-02-05",
-   "top": 44.5
+   "top": 44.7
   },
   {
    "date": "2024-02-06",
-   "top": 45.3
+   "top": 45.5
   },
   {
    "date": "2024-02-07",
-   "top": 46.0
+   "top": 46.1
   },
   {
    "date": "2024-02-08",
-   "top": 46.4
+   "top": 46.5
   },
   {
    "date": "2024-02-09",
-   "top": 46.7
+   "top": 46.8
   },
   {
    "date": "2024-02-12",
-   "top": 46.4
+   "top": 46.6
   },
   {
    "date": "2024-02-13",
-   "top": 45.3
-  },
-  {
-   "date": "2024-02-14",
    "top": 45.4
   },
   {
+   "date": "2024-02-14",
+   "top": 45.5
+  },
+  {
    "date": "2024-02-15",
-   "top": 45.6
+   "top": 45.7
   },
   {
    "date": "2024-02-16",
@@ -27101,15 +27107,15 @@
   },
   {
    "date": "2024-02-20",
-   "top": 45.2
+   "top": 45.3
   },
   {
    "date": "2024-02-21",
-   "top": 44.3
+   "top": 44.4
   },
   {
    "date": "2024-02-22",
-   "top": 44.4
+   "top": 44.5
   },
   {
    "date": "2024-02-23",
@@ -27137,7 +27143,7 @@
   },
   {
    "date": "2024-03-04",
-   "top": 45.8
+   "top": 45.9
   },
   {
    "date": "2024-03-05",
@@ -27153,7 +27159,7 @@
   },
   {
    "date": "2024-03-08",
-   "top": 44.6
+   "top": 44.7
   },
   {
    "date": "2024-03-11",
@@ -27165,7 +27171,7 @@
   },
   {
    "date": "2024-03-13",
-   "top": 43.8
+   "top": 43.9
   },
   {
    "date": "2024-03-14",
@@ -27181,7 +27187,7 @@
   },
   {
    "date": "2024-03-19",
-   "top": 45.6
+   "top": 45.7
   },
   {
    "date": "2024-03-20",
@@ -27193,7 +27199,7 @@
   },
   {
    "date": "2024-03-22",
-   "top": 51.6
+   "top": 51.7
   },
   {
    "date": "2024-03-25",
@@ -27205,7 +27211,7 @@
   },
   {
    "date": "2024-03-27",
-   "top": 56.1
+   "top": 56.2
   },
   {
    "date": "2024-03-28",
@@ -27221,7 +27227,7 @@
   },
   {
    "date": "2024-04-03",
-   "top": 57.8
+   "top": 57.9
   },
   {
    "date": "2024-04-04",
@@ -27425,75 +27431,75 @@
   },
   {
    "date": "2024-06-14",
-   "top": 60.1
+   "top": 60.8
   },
   {
    "date": "2024-06-17",
-   "top": 59.6
+   "top": 60.2
   },
   {
    "date": "2024-06-18",
-   "top": 59.8
-  },
-  {
-   "date": "2024-06-20",
-   "top": 59.0
-  },
-  {
-   "date": "2024-06-21",
-   "top": 58.9
-  },
-  {
-   "date": "2024-06-24",
-   "top": 59.0
-  },
-  {
-   "date": "2024-06-25",
-   "top": 59.5
-  },
-  {
-   "date": "2024-06-26",
    "top": 60.3
   },
   {
+   "date": "2024-06-20",
+   "top": 59.5
+  },
+  {
+   "date": "2024-06-21",
+   "top": 59.4
+  },
+  {
+   "date": "2024-06-24",
+   "top": 59.4
+  },
+  {
+   "date": "2024-06-25",
+   "top": 59.8
+  },
+  {
+   "date": "2024-06-26",
+   "top": 60.6
+  },
+  {
    "date": "2024-06-27",
-   "top": 61.1
+   "top": 61.4
   },
   {
    "date": "2024-06-28",
-   "top": 62.0
+   "top": 62.3
   },
   {
    "date": "2024-07-01",
-   "top": 62.5
+   "top": 62.7
   },
   {
    "date": "2024-07-02",
-   "top": 62.8
+   "top": 63.0
   },
   {
    "date": "2024-07-03",
-   "top": 62.9
+   "top": 63.1
   },
   {
    "date": "2024-07-05",
-   "top": 62.6
+   "top": 62.8
   },
   {
    "date": "2024-07-08",
-   "top": 63.5
+   "top": 63.6
   },
   {
    "date": "2024-07-09",
-   "top": 64.2
+   "top": 64.3
   },
   {
    "date": "2024-07-10",
-   "top": 64.6
+   "top": 64.7
   },
   {
    "date": "2024-07-11",
-   "top": 65.1
+   "top": 65.2
   },
   {
    "date": "2024-07-12",
@@ -27525,11 +27531,11 @@
   },
   {
    "date": "2024-07-23",
-   "top": 62.9
+   "top": 63.0
   },
   {
    "date": "2024-07-24",
-   "top": 60.4
+   "top": 60.5
   },
   {
    "date": "2024-07-25",
@@ -27609,15 +27615,15 @@
   },
   {
    "date": "2024-08-21",
-   "top": 28.8
+   "top": 28.7
   },
   {
    "date": "2024-08-22",
-   "top": 29.1
+   "top": 29.0
   },
   {
    "date": "2024-08-23",
-   "top": 30.4
+   "top": 30.3
   },
   {
    "date": "2024-08-26",
@@ -27625,19 +27631,19 @@
   },
   {
    "date": "2024-08-27",
-   "top": 33.6
+   "top": 33.5
   },
   {
    "date": "2024-08-28",
-   "top": 33.9
+   "top": 33.8
   },
   {
    "date": "2024-08-29",
-   "top": 35.7
+   "top": 35.6
   },
   {
    "date": "2024-08-30",
-   "top": 37.8
+   "top": 37.7
   },
   {
    "date": "2024-09-03",
@@ -27657,7 +27663,7 @@
   },
   {
    "date": "2024-09-09",
-   "top": 30.8
+   "top": 30.7
   },
   {
    "date": "2024-09-10",
@@ -27665,7 +27671,7 @@
   },
   {
    "date": "2024-09-11",
-   "top": 29.3
+   "top": 29.2
   },
   {
    "date": "2024-09-12",
@@ -27673,7 +27679,7 @@
   },
   {
    "date": "2024-09-13",
-   "top": 29.7
+   "top": 29.6
   },
   {
    "date": "2024-09-16",
@@ -27681,7 +27687,7 @@
   },
   {
    "date": "2024-09-17",
-   "top": 30.1
+   "top": 30.0
   },
   {
    "date": "2024-09-18",
@@ -27697,11 +27703,11 @@
   },
   {
    "date": "2024-09-23",
-   "top": 36.4
+   "top": 36.3
   },
   {
    "date": "2024-09-24",
-   "top": 37.8
+   "top": 37.7
   },
   {
    "date": "2024-09-25",
@@ -27713,15 +27719,15 @@
   },
   {
    "date": "2024-09-27",
-   "top": 42.6
+   "top": 42.5
   },
   {
    "date": "2024-09-30",
-   "top": 44.3
+   "top": 44.2
   },
   {
    "date": "2024-10-01",
-   "top": 44.6
+   "top": 44.5
   },
   {
    "date": "2024-10-02",
@@ -27729,7 +27735,7 @@
   },
   {
    "date": "2024-10-03",
-   "top": 45.4
+   "top": 45.3
   },
   {
    "date": "2024-10-04",
@@ -27741,7 +27747,7 @@
   },
   {
    "date": "2024-10-08",
-   "top": 45.9
+   "top": 45.8
   },
   {
    "date": "2024-10-09",
@@ -27749,7 +27755,7 @@
   },
   {
    "date": "2024-10-10",
-   "top": 45.5
+   "top": 45.4
   },
   {
    "date": "2024-10-11",
@@ -27833,7 +27839,7 @@
   },
   {
    "date": "2024-11-08",
-   "top": 37.6
+   "top": 37.5
   },
   {
    "date": "2024-11-11",
@@ -27897,7 +27903,7 @@
   },
   {
    "date": "2024-12-03",
-   "top": 52.2
+   "top": 52.1
   },
   {
    "date": "2024-12-04",
@@ -27949,7 +27955,7 @@
   },
   {
    "date": "2024-12-20",
-   "top": 50.0
+   "top": 49.9
   },
   {
    "date": "2024-12-23",
@@ -27965,7 +27971,7 @@
   },
   {
    "date": "2024-12-27",
-   "top": 52.8
+   "top": 52.7
   },
   {
    "date": "2024-12-30",
@@ -27993,7 +27999,7 @@
   },
   {
    "date": "2025-01-08",
-   "top": 52.6
+   "top": 52.5
   },
   {
    "date": "2025-01-10",
@@ -28009,7 +28015,7 @@
   },
   {
    "date": "2025-01-15",
-   "top": 49.4
+   "top": 49.3
   },
   {
    "date": "2025-01-16",
@@ -28081,7 +28087,7 @@
   },
   {
    "date": "2025-02-11",
-   "top": 49.1
+   "top": 49.0
   },
   {
    "date": "2025-02-12",
@@ -28097,7 +28103,7 @@
   },
   {
    "date": "2025-02-18",
-   "top": 52.3
+   "top": 52.2
   },
   {
    "date": "2025-02-19",
@@ -28169,7 +28175,7 @@
   },
   {
    "date": "2025-03-14",
-   "top": 20.6
+   "top": 20.5
   },
   {
    "date": "2025-03-17",
@@ -28185,7 +28191,7 @@
   },
   {
    "date": "2025-03-20",
-   "top": 21.2
+   "top": 21.1
   },
   {
    "date": "2025-03-21",
@@ -28201,7 +28207,7 @@
   },
   {
    "date": "2025-03-26",
-   "top": 25.4
+   "top": 25.3
   },
   {
    "date": "2025-03-27",
@@ -28217,7 +28223,7 @@
   },
   {
    "date": "2025-04-01",
-   "top": 19.6
+   "top": 19.5
   },
   {
    "date": "2025-04-02",
@@ -28225,7 +28231,7 @@
   },
   {
    "date": "2025-04-03",
-   "top": 16.2
+   "top": 16.1
   },
   {
    "date": "2025-04-04",
@@ -28233,7 +28239,7 @@
   },
   {
    "date": "2025-04-07",
-   "top": 13.4
+   "top": 13.3
   },
   {
    "date": "2025-04-08",
@@ -28261,7 +28267,7 @@
   },
   {
    "date": "2025-04-16",
-   "top": 6.9
+   "top": 6.8
   },
   {
    "date": "2025-04-17",
@@ -28273,7 +28279,7 @@
   },
   {
    "date": "2025-04-22",
-   "top": 5.2
+   "top": 5.1
   },
   {
    "date": "2025-04-23",
@@ -28345,7 +28351,7 @@
   },
   {
    "date": "2025-05-16",
-   "top": 30.0
+   "top": 29.9
   },
   {
    "date": "2025-05-19",
@@ -28357,7 +28363,7 @@
   },
   {
    "date": "2025-05-21",
-   "top": 35.0
+   "top": 34.9
   },
   {
    "date": "2025-05-22",
@@ -28369,7 +28375,7 @@
   },
   {
    "date": "2025-05-27",
-   "top": 35.7
+   "top": 35.6
   },
   {
    "date": "2025-05-28",
@@ -28377,11 +28383,11 @@
   },
   {
    "date": "2025-05-29",
-   "top": 38.1
+   "top": 38.0
   },
   {
    "date": "2025-05-30",
-   "top": 39.3
+   "top": 39.2
   },
   {
    "date": "2025-06-02",
@@ -28401,7 +28407,7 @@
   },
   {
    "date": "2025-06-06",
-   "top": 45.4
+   "top": 45.3
   },
   {
    "date": "2025-06-09",
@@ -28425,7 +28431,7 @@
   },
   {
    "date": "2025-06-16",
-   "top": 49.8
+   "top": 49.7
   },
   {
    "date": "2025-06-17",
@@ -28433,7 +28439,7 @@
   },
   {
    "date": "2025-06-18",
-   "top": 48.1
+   "top": 48.0
   },
   {
    "date": "2025-06-20",
@@ -28453,7 +28459,7 @@
   },
   {
    "date": "2025-06-26",
-   "top": 52.1
+   "top": 52.0
   },
   {
    "date": "2025-06-27",
@@ -28461,15 +28467,15 @@
   },
   {
    "date": "2025-06-30",
-   "top": 56.3
+   "top": 56.2
   },
   {
    "date": "2025-07-01",
-   "top": 57.5
+   "top": 57.4
   },
   {
    "date": "2025-07-02",
-   "top": 58.8
+   "top": 58.7
   },
   {
    "date": "2025-07-03",
@@ -28509,11 +28515,11 @@
   },
   {
    "date": "2025-07-17",
-   "top": 62.5
+   "top": 62.4
   },
   {
    "date": "2025-07-18",
-   "top": 62.8
+   "top": 62.7
   },
   {
    "date": "2025-07-21",
@@ -28545,11 +28551,11 @@
   },
   {
    "date": "2025-07-30",
-   "top": 63.6
+   "top": 63.5
   },
   {
    "date": "2025-07-31",
-   "top": 62.9
+   "top": 62.8
   },
   {
    "date": "2025-08-01",
@@ -28557,7 +28563,7 @@
   },
   {
    "date": "2025-08-04",
-   "top": 58.5
+   "top": 58.4
   },
   {
    "date": "2025-08-05",
@@ -28581,7 +28587,7 @@
   },
   {
    "date": "2025-08-12",
-   "top": 58.3
+   "top": 58.2
   },
   {
    "date": "2025-08-13",
@@ -28597,7 +28603,7 @@
   },
   {
    "date": "2025-08-18",
-   "top": 58.7
+   "top": 58.6
   },
   {
    "date": "2025-08-19",
@@ -28605,7 +28611,7 @@
   },
   {
    "date": "2025-08-20",
-   "top": 57.1
+   "top": 57.0
   },
   {
    "date": "2025-08-21",
@@ -28613,7 +28619,7 @@
   },
   {
    "date": "2025-08-22",
-   "top": 56.6
+   "top": 56.5
   },
   {
    "date": "2025-08-25",
@@ -28625,7 +28631,7 @@
   },
   {
    "date": "2025-08-27",
-   "top": 58.4
+   "top": 58.3
   },
   {
    "date": "2025-08-28",
@@ -28725,7 +28731,7 @@
   },
   {
    "date": "2025-10-02",
-   "top": 63.7
+   "top": 63.6
   },
   {
    "date": "2025-10-03",
@@ -28841,7 +28847,7 @@
   },
   {
    "date": "2025-11-12",
-   "top": 48.1
+   "top": 48.0
   },
   {
    "date": "2025-11-13",
@@ -28861,7 +28867,7 @@
   },
   {
    "date": "2025-11-19",
-   "top": 39.2
+   "top": 39.1
   },
   {
    "date": "2025-11-20",
@@ -28881,7 +28887,7 @@
   },
   {
    "date": "2025-11-26",
-   "top": 37.8
+   "top": 37.7
   },
   {
    "date": "2025-11-28",
@@ -28905,7 +28911,7 @@
   },
   {
    "date": "2025-12-05",
-   "top": 46.6
+   "top": 46.5
   },
   {
    "date": "2025-12-08",
@@ -28949,7 +28955,7 @@
   },
   {
    "date": "2025-12-22",
-   "top": 46.1
+   "top": 46.0
   },
   {
    "date": "2025-12-23",
@@ -29009,7 +29015,7 @@
   },
   {
    "date": "2026-01-14",
-   "top": 44.3
+   "top": 44.2
   },
   {
    "date": "2026-01-15",
@@ -29109,7 +29115,7 @@
   },
   {
    "date": "2026-02-20",
-   "top": 31.8
+   "top": 31.7
   },
   {
    "date": "2026-02-23",
@@ -29133,7 +29139,7 @@
   },
   {
    "date": "2026-03-02",
-   "top": 29.8
+   "top": 29.7
   },
   {
    "date": "2026-03-03",
@@ -29161,7 +29167,7 @@
   },
   {
    "date": "2026-03-11",
-   "top": 22.9
+   "top": 22.8
   },
   {
    "date": "2026-03-12",
@@ -29177,15 +29183,15 @@
   },
   {
    "date": "2026-03-17",
-   "top": 19.1
+   "top": 19.0
   },
   {
    "date": "2026-03-18",
-   "top": 18.6
+   "top": 18.5
   },
   {
    "date": "2026-03-19",
-   "top": 18.1
+   "top": 18.0
   },
   {
    "date": "2026-03-20",
@@ -29193,7 +29199,7 @@
   },
   {
    "date": "2026-03-23",
-   "top": 15.9
+   "top": 15.8
   },
   {
    "date": "2026-03-24",
@@ -29201,7 +29207,7 @@
   },
   {
    "date": "2026-03-25",
-   "top": 14.5
+   "top": 14.4
   },
   {
    "date": "2026-03-26",
@@ -29241,7 +29247,7 @@
   },
   {
    "date": "2026-04-09",
-   "top": 20.6
+   "top": 20.5
   },
   {
    "date": "2026-04-10",
@@ -29261,7 +29267,7 @@
   },
   {
    "date": "2026-04-16",
-   "top": 33.8
+   "top": 33.7
   },
   {
    "date": "2026-04-17",
@@ -29269,7 +29275,7 @@
   },
   {
    "date": "2026-04-20",
-   "top": 36.8
+   "top": 36.7
   },
   {
    "date": "2026-04-21",
@@ -29293,7 +29299,7 @@
   },
   {
    "date": "2026-04-28",
-   "top": 44.4
+   "top": 44.3
   },
   {
    "date": "2026-04-29",
@@ -29337,7 +29343,7 @@
   },
   {
    "date": "2026-05-13",
-   "top": 60.1
+   "top": 60.0
   },
   {
    "date": "2026-05-14",
@@ -29365,7 +29371,7 @@
   },
   {
    "date": "2026-05-22",
-   "top": 66.8
+   "top": 66.7
   },
   {
    "date": "2026-05-26",
@@ -29533,7 +29539,7 @@
   },
   {
    "date": "2026-07-24",
-   "top": 50.4
+   "top": 50.3
   },
   {
    "date": "2026-07-27",
@@ -29721,7 +29727,7 @@
   },
   {
    "date": "2026-09-30",
-   "top": 64.0
+   "top": 63.9
   },
   {
    "date": "2026-10-01",
@@ -29749,7 +29755,7 @@
   },
   {
    "date": "2026-10-09",
-   "top": 59.4
+   "top": 59.3
   },
   {
    "date": "2026-10-12",
@@ -29757,15 +29763,15 @@
   },
   {
    "date": "2026-10-13",
-   "top": 58.6
+   "top": 58.5
   },
   {
    "date": "2026-10-14",
-   "top": 56.1
+   "top": 56.0
   },
   {
    "date": "2026-10-15",
-   "top": 53.8
+   "top": 53.7
   },
   {
    "date": "2026-10-16",
@@ -29845,7 +29851,7 @@
   },
   {
    "date": "2026-11-12",
-   "top": 22.8
+   "top": 22.7
   },
   {
    "date": "2026-11-13",
@@ -29889,7 +29895,7 @@
   },
   {
    "date": "2026-11-30",
-   "top": 10.3
+   "top": 10.2
   },
   {
    "date": "2026-12-01",
@@ -29913,7 +29919,7 @@
   },
   {
    "date": "2026-12-08",
-   "top": 13.7
+   "top": 13.6
   },
   {
    "date": "2026-12-09",
@@ -29973,16 +29979,20 @@
   },
   {
    "date": "2026-12-30",
-   "top": 35.2
+   "top": 34.2
+  },
+  {
+   "date": "2026-12-31",
+   "top": 35.8
   }
  ],
  "price_state": {
   "state": "pullback",
   "label": "PULLBACK",
   "say": "5–10% below the one-year high",
-  "pct_from_high": -6.35,
-  "days_since_high": 59,
-  "range_position": 66.0,
+  "pct_from_high": -7.15,
+  "days_since_high": 60,
+  "range_position": 62.0,
   "band_42d": 11.4,
   "history": {
    "table": [
@@ -30022,10 +30032,10 @@
     },
     {
      "days": 528,
-     "days_done": 518,
+     "days_done": 519,
      "episodes": 32,
      "episodes_done": 30,
-     "lower_1m": 20.0,
+     "lower_1m": 21.0,
      "med_1w": 0.5,
      "med_1m": 2.5,
      "med_3m": 5.1,
@@ -30038,7 +30048,7 @@
      "share": 20.0
     },
     {
-     "days": 367,
+     "days": 368,
      "days_done": 339,
      "episodes": 22,
      "episodes_done": 21,
@@ -30090,8 +30100,8 @@
     }
    ],
    "baseline": {
-    "days": 2635,
-    "days_done": 2572,
+    "days": 2636,
+    "days_done": 2573,
     "episodes": 1,
     "episodes_done": 1,
     "lower_1m": 31.0,
@@ -30297,8 +30307,8 @@
     },
     {
      "start": "2026-11-05",
-     "end": "2026-12-30",
-     "sessions": 38,
+     "end": "2026-12-31",
+     "sessions": 39,
      "reading": null,
      "r21": -1.6,
      "r63": null,
@@ -30310,7 +30320,7 @@
   }
  },
  "thrust_panel": {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "since": "2016-01-05",
   "universe": "S&P 500 members",
   "window": 21,
@@ -30327,14 +30337,14 @@
     "threshold": 61.5,
     "low": 40.0,
     "series_label": "10-day average share of stocks rising",
-    "value": 50.533,
-    "display": "50.5",
-    "as_of": "2026-12-30",
-    "armed": true,
-    "armed_say": "Set-up in place: the 10-day average was under 40% within the last ten sessions. A thrust needs it above 61.5% before that window closes.",
+    "value": 43.45,
+    "display": "43.5",
+    "as_of": "2026-12-31",
+    "armed": false,
+    "armed_say": null,
     "fired_today": false,
     "last_fired": "2026-12-24",
-    "sessions_since": 3,
+    "sessions_since": 4,
     "events": [
      {
       "date": "2018-02-15",
@@ -30421,14 +30431,14 @@
     "threshold": 73.66,
     "low": null,
     "series_label": "5-day share of rising stocks",
-    "value": 54.661,
-    "display": "54.7",
-    "as_of": "2026-12-30",
+    "value": 40.67,
+    "display": "40.7",
+    "as_of": "2026-12-31",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2026-12-24",
-    "sessions_since": 3,
+    "sessions_since": 4,
     "events": [
      {
       "date": "2016-07-12",
@@ -30595,14 +30605,14 @@
     "threshold": 77.88,
     "low": null,
     "series_label": "5-day share of volume in rising stocks",
-    "value": 50.208,
-    "display": "50.2",
-    "as_of": "2026-12-30",
+    "value": 33.568,
+    "display": "33.6",
+    "as_of": "2026-12-31",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2024-08-19",
-    "sessions_since": 593,
+    "sessions_since": 594,
     "events": [
      {
       "date": "2016-07-12",
@@ -30719,14 +30729,14 @@
     "threshold": 1.97,
     "low": null,
     "series_label": "10-day rising stocks ÷ falling stocks",
-    "value": 1.624,
-    "display": "1.62",
-    "as_of": "2026-12-30",
+    "value": 1.328,
+    "display": "1.33",
+    "as_of": "2026-12-31",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2025-05-05",
-    "sessions_since": 416,
+    "sessions_since": 417,
     "events": [
      {
       "date": "2016-02-26",
@@ -30893,14 +30903,14 @@
     "threshold": 90.0,
     "low": 10.0,
     "series_label": "share of the day's volume in rising stocks",
-    "value": 14.314,
-    "display": "14",
-    "as_of": "2026-12-30",
+    "value": 15.897,
+    "display": "16",
+    "as_of": "2026-12-31",
     "armed": false,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2026-12-18",
-    "sessions_since": 7,
+    "sessions_since": 8,
     "events": [
      {
       "date": "2016-02-12",
@@ -31177,14 +31187,14 @@
     "threshold": 55.0,
     "low": null,
     "series_label": "% of stocks at a new 20-day closing high",
-    "value": 4.771,
-    "display": "5",
-    "as_of": "2026-12-30",
+    "value": 1.59,
+    "display": "2",
+    "as_of": "2026-12-31",
     "armed": null,
     "armed_say": null,
     "fired_today": false,
     "last_fired": "2025-05-12",
-    "sessions_since": 411,
+    "sessions_since": 412,
     "events": [
      {
       "date": "2019-01-18",
@@ -31545,7 +31555,7 @@
   }
  },
  "lows": {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "since": "1950-01-03",
   "window": 10,
   "setup_share": 33,
@@ -31553,7 +31563,6 @@
   "sim_min": 50,
   "n_conditions": 62,
   "panic_now": [
-   "S&P 500 fell 10%+ from its one-year high (low in the last 10 sessions)",
    "Nasdaq fell 10%+ from its one-year high (low in the last 10 sessions)",
    "Nasdaq 100 fell 10%+ from its one-year high (low in the last 10 sessions)",
    "Semiconductors fell 20%+ from their one-year high (low in the last 10 sessions)",
@@ -31581,7 +31590,7 @@
   ],
   "panic_of": 26,
   "recovery_of": 36,
-  "panic_share": 19.0,
+  "panic_share": 15.0,
   "recovery_share": 50.0,
   "setup_now": false,
   "setups": [
@@ -32277,9 +32286,9 @@
   "precedents": [
    {
     "date": "2025-05-14",
-    "similarity": 70,
+    "similarity": 73,
     "shared": 16,
-    "of": 23,
+    "of": 22,
     "spx": 5892.58,
     "r21": 1.4,
     "r63": 9.8,
@@ -32292,9 +32301,9 @@
    },
    {
     "date": "1997-11-10",
-    "similarity": 65,
+    "similarity": 67,
     "shared": 20,
-    "of": 23,
+    "of": 22,
     "spx": 921.13,
     "r21": 5.3,
     "r63": 10.7,
@@ -32307,9 +32316,9 @@
    },
    {
     "date": "2000-12-14",
-    "similarity": 61,
-    "shared": 20,
-    "of": 23,
+    "similarity": 58,
+    "shared": 19,
+    "of": 22,
     "spx": 1340.93,
     "r21": -0.9,
     "r63": -12.7,
@@ -32321,25 +32330,10 @@
     "undercut": true
    },
    {
-    "date": "2019-01-17",
-    "similarity": 61,
-    "shared": 17,
-    "of": 23,
-    "spx": 2635.96,
-    "r21": 5.5,
-    "r63": 10.2,
-    "r126": 12.9,
-    "r252": 26.3,
-    "dd": -0.1,
-    "dd252": -0.1,
-    "dlow": 2,
-    "undercut": false
-   },
-   {
     "date": "2022-11-23",
-    "similarity": 61,
-    "shared": 19,
-    "of": 23,
+    "similarity": 58,
+    "shared": 18,
+    "of": 22,
     "spx": 4027.26,
     "r21": -4.5,
     "r63": -1.1,
@@ -32351,10 +32345,25 @@
     "undercut": false
    },
    {
+    "date": "2019-01-17",
+    "similarity": 57,
+    "shared": 16,
+    "of": 22,
+    "spx": 2635.96,
+    "r21": 5.5,
+    "r63": 10.2,
+    "r126": 12.9,
+    "r252": 26.3,
+    "dd": -0.1,
+    "dd252": -0.1,
+    "dlow": 2,
+    "undercut": false
+   },
+   {
     "date": "2008-03-24",
-    "similarity": 58,
-    "shared": 19,
-    "of": 23,
+    "similarity": 55,
+    "shared": 18,
+    "of": 22,
     "spx": 1349.88,
     "r21": 1.9,
     "r63": -2.4,
@@ -32366,10 +32375,25 @@
     "undercut": false
    },
    {
+    "date": "1999-11-05",
+    "similarity": 54,
+    "shared": 13,
+    "of": 22,
+    "spx": 1370.23,
+    "r21": 2.8,
+    "r63": 3.9,
+    "r126": 3.9,
+    "r252": 4.1,
+    "dd": -0.7,
+    "dd252": -3.0,
+    "dlow": 236,
+    "undercut": false
+   },
+   {
     "date": "2015-09-09",
-    "similarity": 56,
-    "shared": 19,
-    "of": 23,
+    "similarity": 53,
+    "shared": 18,
+    "of": 22,
     "spx": 1942.04,
     "r21": 3.7,
     "r63": 6.3,
@@ -32382,9 +32406,9 @@
    },
    {
     "date": "1998-09-24",
-    "similarity": 54,
-    "shared": 14,
-    "of": 23,
+    "similarity": 50,
+    "shared": 13,
+    "of": 22,
     "spx": 1042.72,
     "r21": 2.7,
     "r63": 17.8,
@@ -32396,84 +32420,39 @@
     "undercut": false
    },
    {
-    "date": "1999-11-05",
-    "similarity": 52,
-    "shared": 13,
-    "of": 23,
-    "spx": 1370.23,
-    "r21": 2.8,
-    "r63": 3.9,
-    "r126": 3.9,
-    "r252": 4.1,
-    "dd": -0.7,
-    "dd252": -3.0,
-    "dlow": 236,
-    "undercut": false
-   },
-   {
-    "date": "2001-04-27",
-    "similarity": 52,
-    "shared": 17,
-    "of": 23,
-    "spx": 1253.05,
-    "r21": 1.2,
-    "r63": -3.8,
-    "r126": -15.4,
-    "r252": -14.3,
-    "dd": -6.5,
-    "dd252": -22.9,
-    "dlow": 98,
-    "undercut": false
-   },
-   {
-    "date": "2022-08-01",
-    "similarity": 52,
-    "shared": 14,
-    "of": 23,
-    "spx": 4118.63,
-    "r21": -3.2,
-    "r63": -5.3,
-    "r126": -1.0,
-    "r252": 9.6,
-    "dd": -13.2,
-    "dd252": -13.2,
-    "dlow": 51,
-    "undercut": true
-   },
-   {
-    "date": "1990-10-09",
+    "date": "2000-03-22",
     "similarity": 50,
-    "shared": 12,
-    "of": 23,
-    "spx": 305.1,
-    "r21": 0.3,
-    "r63": 2.1,
-    "r126": 22.3,
-    "r252": 24.8,
-    "dd": -3.2,
-    "dd252": -3.2,
-    "dlow": 2,
-    "undercut": true
+    "shared": 13,
+    "of": 22,
+    "spx": 1500.64,
+    "r21": -4.4,
+    "r63": -1.4,
+    "r126": -3.3,
+    "r252": -25.5,
+    "dd": -9.6,
+    "dd252": -25.5,
+    "dlow": 252,
+    "undercut": false
    }
   ],
   "precedent_stats": {
-   "n": 12,
-   "done63": 12,
-   "pos63": 58,
-   "med63": 3.0,
-   "done126": 12,
-   "pos126": 67,
+   "n": 10,
+   "done63": 10,
+   "pos63": 60,
+   "med63": 5.1,
+   "done126": 10,
+   "pos126": 70,
    "med126": 4.2,
-   "done252": 12,
-   "pos252": 75,
+   "done252": 10,
+   "pos252": 70,
    "med252": 12.7,
-   "undercut_n": 12,
-   "undercut": 25,
-   "drop_n": 12,
+   "undercut_n": 10,
+   "undercut": 10,
+   "drop_n": 10,
    "drop_med": -5.9,
    "drop_worst": -49.9,
-   "drop_5": 58,
-   "dlow_med": 37
+   "drop_5": 60,
+   "dlow_med": 65
   },
   "precedent_note": null,
   "library": [
@@ -32483,7 +32462,7 @@
     "kind": "panic",
     "index": "S&P 500",
     "since": "1951-01-17",
-    "active": true,
+    "active": false,
     "last": "2026-11-20",
     "stats": {
      "n": 60,
@@ -34227,7 +34206,7 @@
   },
   "stage": {
    "now": 3,
-   "days_since_low": 10,
+   "days_since_low": 11,
    "decline": -11.8,
    "low_date": "2026-12-15",
    "first_thrusts": [
@@ -34905,162 +34884,162 @@
   "symbols_requested": 503
  },
  "sectors": {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "total": {
    "name": "All members",
    "n": 503,
-   "above20": 50,
-   "above20_month_ago": 53,
-   "above200": 53,
-   "median_3m": 5.4,
-   "vs_index_3m": 9.7,
-   "new_highs_20d": 60,
-   "new_lows_20d": 46,
+   "above20": 38,
+   "above20_month_ago": 54,
+   "above200": 50,
+   "median_3m": 4.3,
+   "vs_index_3m": 9.6,
+   "new_highs_20d": 59,
+   "new_lows_20d": 47,
    "share_of_weak": 100,
    "share_of_index": 100
   },
-  "index_3m": -4.3,
+  "index_3m": -5.3,
   "sectors": [
    {
     "name": "Utilities",
     "n": 30,
-    "above20": 20,
-    "above20_month_ago": 53,
-    "above200": 27,
-    "median_3m": 9.6,
-    "vs_index_3m": 13.9,
+    "above20": 13,
+    "above20_month_ago": 63,
+    "above200": 20,
+    "median_3m": 7.8,
+    "vs_index_3m": 13.1,
     "new_highs_20d": 2,
     "new_lows_20d": 1,
-    "share_of_weak": 10,
+    "share_of_weak": 8,
     "share_of_index": 6
    },
    {
     "name": "Materials",
     "n": 23,
-    "above20": 22,
-    "above20_month_ago": 65,
-    "above200": 39,
-    "median_3m": 0.8,
-    "vs_index_3m": 5.2,
+    "above20": 13,
+    "above20_month_ago": 61,
+    "above200": 30,
+    "median_3m": -1.7,
+    "vs_index_3m": 3.6,
     "new_highs_20d": 2,
     "new_lows_20d": 2,
-    "share_of_weak": 7,
+    "share_of_weak": 6,
     "share_of_index": 5
+   },
+   {
+    "name": "Real Estate",
+    "n": 30,
+    "above20": 20,
+    "above20_month_ago": 33,
+    "above200": 43,
+    "median_3m": 3.8,
+    "vs_index_3m": 9.1,
+    "new_highs_20d": 2,
+    "new_lows_20d": 1,
+    "share_of_weak": 8,
+    "share_of_index": 6
    },
    {
     "name": "Consumer Staples",
     "n": 33,
-    "above20": 24,
-    "above20_month_ago": 42,
-    "above200": 61,
-    "median_3m": 9.3,
-    "vs_index_3m": 13.6,
+    "above20": 21,
+    "above20_month_ago": 27,
+    "above200": 58,
+    "median_3m": 10.7,
+    "vs_index_3m": 16.0,
     "new_highs_20d": 4,
     "new_lows_20d": 2,
-    "share_of_weak": 10,
+    "share_of_weak": 8,
     "share_of_index": 7
    },
    {
     "name": "Consumer Discretionary",
     "n": 48,
-    "above20": 33,
-    "above20_month_ago": 54,
-    "above200": 48,
-    "median_3m": 7.2,
-    "vs_index_3m": 11.6,
-    "new_highs_20d": 5,
-    "new_lows_20d": 8,
-    "share_of_weak": 13,
+    "above20": 25,
+    "above20_month_ago": 58,
+    "above200": 44,
+    "median_3m": 6.9,
+    "vs_index_3m": 12.2,
+    "new_highs_20d": 4,
+    "new_lows_20d": 9,
+    "share_of_weak": 12,
     "share_of_index": 10
    },
    {
     "name": "Financials",
     "n": 77,
-    "above20": 35,
-    "above20_month_ago": 47,
-    "above200": 45,
-    "median_3m": 1.2,
-    "vs_index_3m": 5.5,
+    "above20": 27,
+    "above20_month_ago": 39,
+    "above200": 43,
+    "median_3m": -0.7,
+    "vs_index_3m": 4.6,
     "new_highs_20d": 7,
     "new_lows_20d": 17,
-    "share_of_weak": 20,
+    "share_of_weak": 18,
     "share_of_index": 15
-   },
-   {
-    "name": "Real Estate",
-    "n": 30,
-    "above20": 57,
-    "above20_month_ago": 40,
-    "above200": 47,
-    "median_3m": 6.1,
-    "vs_index_3m": 10.4,
-    "new_highs_20d": 2,
-    "new_lows_20d": 1,
-    "share_of_weak": 5,
-    "share_of_index": 6
-   },
-   {
-    "name": "Health Care",
-    "n": 59,
-    "above20": 59,
-    "above20_month_ago": 47,
-    "above200": 80,
-    "median_3m": 7.5,
-    "vs_index_3m": 11.8,
-    "new_highs_20d": 11,
-    "new_lows_20d": 1,
-    "share_of_weak": 10,
-    "share_of_index": 12
    },
    {
     "name": "Industrials",
     "n": 84,
-    "above20": 61,
-    "above20_month_ago": 67,
-    "above200": 58,
-    "median_3m": 7.3,
-    "vs_index_3m": 11.6,
+    "above20": 39,
+    "above20_month_ago": 75,
+    "above200": 50,
+    "median_3m": 5.5,
+    "vs_index_3m": 10.8,
     "new_highs_20d": 9,
     "new_lows_20d": 5,
-    "share_of_weak": 13,
+    "share_of_weak": 16,
     "share_of_index": 17
+   },
+   {
+    "name": "Health Care",
+    "n": 59,
+    "above20": 53,
+    "above20_month_ago": 25,
+    "above200": 80,
+    "median_3m": 9.1,
+    "vs_index_3m": 14.4,
+    "new_highs_20d": 11,
+    "new_lows_20d": 1,
+    "share_of_weak": 9,
+    "share_of_index": 12
    },
    {
     "name": "Information Technology",
     "n": 76,
-    "above20": 62,
-    "above20_month_ago": 47,
-    "above200": 50,
-    "median_3m": -8.5,
-    "vs_index_3m": -4.2,
+    "above20": 54,
+    "above20_month_ago": 68,
+    "above200": 49,
+    "median_3m": -10.6,
+    "vs_index_3m": -5.3,
     "new_highs_20d": 12,
     "new_lows_20d": 3,
-    "share_of_weak": 12,
+    "share_of_weak": 11,
     "share_of_index": 15
+   },
+   {
+    "name": "Communication Services",
+    "n": 22,
+    "above20": 73,
+    "above20_month_ago": 77,
+    "above200": 55,
+    "median_3m": 7.8,
+    "vs_index_3m": 13.1,
+    "new_highs_20d": 5,
+    "new_lows_20d": 2,
+    "share_of_weak": 2,
+    "share_of_index": 4
    },
    {
     "name": "Energy",
     "n": 21,
     "above20": 90,
-    "above20_month_ago": 57,
+    "above20_month_ago": 81,
     "above200": 57,
-    "median_3m": -1.6,
-    "vs_index_3m": 2.8,
+    "median_3m": -2.4,
+    "vs_index_3m": 2.9,
     "new_highs_20d": 1,
     "new_lows_20d": 4,
-    "share_of_weak": 1,
-    "share_of_index": 4
-   },
-   {
-    "name": "Communication Services",
-    "n": 22,
-    "above20": 91,
-    "above20_month_ago": 77,
-    "above200": 55,
-    "median_3m": 7.2,
-    "vs_index_3m": 11.5,
-    "new_highs_20d": 5,
-    "new_lows_20d": 2,
     "share_of_weak": 1,
     "share_of_index": 4
    }
@@ -35070,10 +35049,10 @@
     "name": "Semiconductor Materials & Equipment",
     "n": 5,
     "above20": 0,
-    "above20_month_ago": 20,
+    "above20_month_ago": 60,
     "above200": 0,
-    "median_3m": -43.1,
-    "vs_index_3m": -38.7,
+    "median_3m": -45.9,
+    "vs_index_3m": -40.6,
     "new_highs_20d": 0,
     "new_lows_20d": 0,
     "share_of_weak": 2,
@@ -35084,13 +35063,13 @@
     "name": "Homebuilding",
     "n": 4,
     "above20": 0,
-    "above20_month_ago": 50,
+    "above20_month_ago": 0,
     "above200": 0,
-    "median_3m": -15.3,
-    "vs_index_3m": -11.0,
+    "median_3m": -16.4,
+    "vs_index_3m": -11.1,
     "new_highs_20d": 0,
-    "new_lows_20d": 3,
-    "share_of_weak": 2,
+    "new_lows_20d": 4,
+    "share_of_weak": 1,
     "share_of_index": 1,
     "sector": "Consumer Discretionary"
    },
@@ -35100,8 +35079,8 @@
     "above20": 0,
     "above20_month_ago": 0,
     "above200": 0,
-    "median_3m": -12.0,
-    "vs_index_3m": -7.7,
+    "median_3m": -12.2,
+    "vs_index_3m": -6.9,
     "new_highs_20d": 0,
     "new_lows_20d": 5,
     "share_of_weak": 2,
@@ -35109,13 +35088,55 @@
     "sector": "Financials"
    },
    {
+    "name": "Investment Banking & Brokerage",
+    "n": 6,
+    "above20": 0,
+    "above20_month_ago": 17,
+    "above200": 0,
+    "median_3m": -10.4,
+    "vs_index_3m": -5.0,
+    "new_highs_20d": 0,
+    "new_lows_20d": 1,
+    "share_of_weak": 2,
+    "share_of_index": 1,
+    "sector": "Financials"
+   },
+   {
+    "name": "Building Products",
+    "n": 7,
+    "above20": 0,
+    "above20_month_ago": 86,
+    "above200": 29,
+    "median_3m": -7.7,
+    "vs_index_3m": -2.4,
+    "new_highs_20d": 2,
+    "new_lows_20d": 1,
+    "share_of_weak": 2,
+    "share_of_index": 1,
+    "sector": "Industrials"
+   },
+   {
+    "name": "Asset Management & Custody Banks",
+    "n": 12,
+    "above20": 0,
+    "above20_month_ago": 58,
+    "above200": 17,
+    "median_3m": -4.3,
+    "vs_index_3m": 1.0,
+    "new_highs_20d": 0,
+    "new_lows_20d": 0,
+    "share_of_weak": 4,
+    "share_of_index": 2,
+    "sector": "Financials"
+   },
+   {
     "name": "Paper & Plastic Packaging Products & Materials",
     "n": 5,
     "above20": 0,
-    "above20_month_ago": 80,
+    "above20_month_ago": 20,
     "above200": 20,
-    "median_3m": -2.7,
-    "vs_index_3m": 1.6,
+    "median_3m": -4.1,
+    "vs_index_3m": 1.2,
     "new_highs_20d": 0,
     "new_lows_20d": 1,
     "share_of_weak": 2,
@@ -35126,96 +35147,26 @@
     "name": "Life & Health Insurance",
     "n": 5,
     "above20": 0,
-    "above20_month_ago": 60,
+    "above20_month_ago": 20,
     "above200": 20,
-    "median_3m": -2.3,
-    "vs_index_3m": 2.1,
+    "median_3m": -2.6,
+    "vs_index_3m": 2.7,
     "new_highs_20d": 0,
     "new_lows_20d": 0,
     "share_of_weak": 2,
     "share_of_index": 1,
     "sector": "Financials"
-   },
-   {
-    "name": "Specialty Chemicals",
-    "n": 6,
-    "above20": 0,
-    "above20_month_ago": 67,
-    "above200": 50,
-    "median_3m": -0.9,
-    "vs_index_3m": 3.5,
-    "new_highs_20d": 0,
-    "new_lows_20d": 1,
-    "share_of_weak": 2,
-    "share_of_index": 1,
-    "sector": "Materials"
-   },
-   {
-    "name": "Retail REITs",
-    "n": 5,
-    "above20": 0,
-    "above20_month_ago": 60,
-    "above200": 40,
-    "median_3m": 8.5,
-    "vs_index_3m": 12.8,
-    "new_highs_20d": 0,
-    "new_lows_20d": 0,
-    "share_of_weak": 2,
-    "share_of_index": 1,
-    "sector": "Real Estate"
-   },
-   {
-    "name": "Household Products",
-    "n": 4,
-    "above20": 0,
-    "above20_month_ago": 50,
-    "above200": 75,
-    "median_3m": 12.2,
-    "vs_index_3m": 16.5,
-    "new_highs_20d": 0,
-    "new_lows_20d": 0,
-    "share_of_weak": 2,
-    "share_of_index": 1,
-    "sector": "Consumer Staples"
    }
   ],
   "strongest_groups": [
-   {
-    "name": "Environmental & Facilities Services",
-    "n": 4,
-    "above20": 100,
-    "above20_month_ago": 75,
-    "above200": 75,
-    "median_3m": 22.0,
-    "vs_index_3m": 26.3,
-    "new_highs_20d": 1,
-    "new_lows_20d": 0,
-    "share_of_weak": 0,
-    "share_of_index": 1,
-    "sector": "Industrials"
-   },
-   {
-    "name": "Movies & Entertainment",
-    "n": 5,
-    "above20": 100,
-    "above20_month_ago": 60,
-    "above200": 60,
-    "median_3m": 14.1,
-    "vs_index_3m": 18.4,
-    "new_highs_20d": 3,
-    "new_lows_20d": 0,
-    "share_of_weak": 0,
-    "share_of_index": 1,
-    "sector": "Communication Services"
-   },
    {
     "name": "Oil & Gas Storage & Transportation",
     "n": 4,
     "above20": 100,
     "above20_month_ago": 100,
     "above200": 100,
-    "median_3m": 12.1,
-    "vs_index_3m": 16.4,
+    "median_3m": 8.0,
+    "vs_index_3m": 13.3,
     "new_highs_20d": 1,
     "new_lows_20d": 0,
     "share_of_weak": 0,
@@ -35226,10 +35177,10 @@
     "name": "Air Freight & Logistics",
     "n": 4,
     "above20": 100,
-    "above20_month_ago": 75,
-    "above200": 75,
-    "median_3m": 9.7,
-    "vs_index_3m": 14.0,
+    "above20_month_ago": 100,
+    "above200": 50,
+    "median_3m": 7.9,
+    "vs_index_3m": 13.2,
     "new_highs_20d": 1,
     "new_lows_20d": 0,
     "share_of_weak": 0,
@@ -35237,18 +35188,46 @@
     "sector": "Industrials"
    },
    {
-    "name": "Multi-Family Residential REITs",
+    "name": "Systems Software",
+    "n": 7,
+    "above20": 86,
+    "above20_month_ago": 57,
+    "above200": 71,
+    "median_3m": 1.3,
+    "vs_index_3m": 6.6,
+    "new_highs_20d": 3,
+    "new_lows_20d": 1,
+    "share_of_weak": 0,
+    "share_of_index": 1,
+    "sector": "Information Technology"
+   },
+   {
+    "name": "Movies & Entertainment",
     "n": 5,
-    "above20": 100,
-    "above20_month_ago": 40,
+    "above20": 80,
+    "above20_month_ago": 60,
     "above200": 60,
-    "median_3m": 2.6,
-    "vs_index_3m": 7.0,
-    "new_highs_20d": 0,
+    "median_3m": 11.9,
+    "vs_index_3m": 17.2,
+    "new_highs_20d": 3,
     "new_lows_20d": 0,
     "share_of_weak": 0,
     "share_of_index": 1,
-    "sector": "Real Estate"
+    "sector": "Communication Services"
+   },
+   {
+    "name": "Technology Hardware, Storage & Peripherals",
+    "n": 10,
+    "above20": 80,
+    "above20_month_ago": 80,
+    "above200": 50,
+    "median_3m": -24.9,
+    "vs_index_3m": -19.6,
+    "new_highs_20d": 0,
+    "new_lows_20d": 0,
+    "share_of_weak": 1,
+    "share_of_index": 2,
+    "sector": "Information Technology"
    }
   ],
   "classification": "GICS"
@@ -35285,7 +35264,7 @@
    {
     "name": "Score change explainable",
     "status": "pass",
-    "detail": "score moved +4.5 overnight"
+    "detail": "score moved +4.4 overnight"
    },
    {
     "name": "Enough gauges reporting",
@@ -35295,7 +35274,7 @@
    {
     "name": "History intact",
     "status": "pass",
-    "detail": "2750 sessions, no gaps or duplicates"
+    "detail": "2751 sessions, no gaps or duplicates"
    }
   ],
   "n_failed": 0,
@@ -35306,7 +35285,7 @@
   "baseline_away_share": 0.8,
   "window_days": 10,
   "history_from": "2016-01-08",
-  "history_to": "2026-12-31",
+  "history_to": "2027-01-01",
   "threshold_p80": 49.6,
   "threshold_p90": 56.2,
   "episodes_testable": 9,
@@ -35427,7 +35406,7 @@
     "kind": "low",
     "measure": "stress",
     "score": 56.8,
-    "percentile": 91.1,
+    "percentile": 91.0,
     "change_before": 13.6,
     "useful": true,
     "verdict": "pegged high at the low"
@@ -35471,7 +35450,7 @@
     "kind": "top",
     "measure": "topping",
     "score": 27.6,
-    "percentile": 21.6,
+    "percentile": 21.5,
     "change_before": -7.6,
     "useful": false,
     "verdict": "asleep at the top"
@@ -35482,7 +35461,7 @@
     "kind": "top",
     "measure": "topping",
     "score": 37.0,
-    "percentile": 40.6,
+    "percentile": 40.7,
     "change_before": 5.9,
     "useful": true,
     "verdict": "rising into the top"
@@ -35512,5 +35491,5 @@
   ],
   "note": "Lows are the easy test and should be near-perfect. Tops are the hard test — judge the tool on that column."
  },
- "score_percentile": 64.8
+ "score_percentile": 75.3
 }
