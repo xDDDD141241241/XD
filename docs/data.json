@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:02:19+00:00",
+ "updated": "2027-01-02T02:50:19+00:00",
  "build": "6aa28a21",
  "score": 46.9,
  "band": "ELEVATED",
@@ -250,7 +250,7 @@
   {
    "id": "move",
    "label": "MOVE (rates volatility)",
-   "value": 100.2939,
+   "value": 100.29,
    "display": "100.3",
    "percentile": 70.3,
    "weight": 8,
@@ -9870,7 +9870,7 @@
   },
   {
    "date": "2021-10-01",
-   "score": 42.7,
+   "score": 42.8,
    "n": 17,
    "spy": 434.24
   },
@@ -17777,7 +17777,7 @@
    "spy": 723.41
   },
   {
-   "date": "2027-01-01",
+   "date": "2027-01-02",
    "score": 46.9,
    "regime": "CORRECTION",
    "spy": 723.41
@@ -17787,7 +17787,6 @@
   "score history rebuilt from 2750 sessions"
  ],
  "errors": [
-  "empty series: ^VIX3M",
   "membership history unavailable -- breadth uses today's members for the whole record (HTTPError)"
  ],
  "thrusts": [
@@ -24715,11 +24714,11 @@
   },
   {
    "date": "2021-10-01",
-   "top": 29.6
+   "top": 29.5
   },
   {
    "date": "2021-10-04",
-   "top": 28.5
+   "top": 28.4
   },
   {
    "date": "2021-10-05",
@@ -24731,7 +24730,7 @@
   },
   {
    "date": "2021-10-07",
-   "top": 28.5
+   "top": 28.4
   },
   {
    "date": "2021-10-08",
@@ -35264,7 +35263,7 @@
    {
     "name": "Score change explainable",
     "status": "pass",
-    "detail": "score moved +4.4 overnight"
+    "detail": "score moved +0.0 overnight"
    },
    {
     "name": "Enough gauges reporting",
@@ -35285,7 +35284,7 @@
   "baseline_away_share": 0.8,
   "window_days": 10,
   "history_from": "2016-01-08",
-  "history_to": "2027-01-01",
+  "history_to": "2027-01-02",
   "threshold_p80": 49.6,
   "threshold_p90": 56.2,
   "episodes_testable": 9,
